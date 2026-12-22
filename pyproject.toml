@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wttrsi"
+version = "0.1.0"
+description = "World-task decision trees and GATES scoring for RSI of digital employees (ACL 2027 submission artefact)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Anonymous (review copy)" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["wttrsi*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,14 @@
+{
+  "format": "dlrsi.manifest/v2",
+  "kind": "deployment",
+  "experiment": "E1",
+  "manifest_id": "<run-id>",
+  "snapshot_id": "<approved immutable bundle identifier>",
+  "tree_version": "<tree version>",
+  "params_sha256": "<64-character SHA-256 of frozen run parameters>",
+  "git_commit": "<full code commit ID>",
+  "artifacts": {
+    "E1/<run-id>/records.jsonl": "<64-character SHA-256 of the artifact>",
+    "E1/<run-id>/manifest-export.json": "<64-character SHA-256 of the snapshot export manifest>"
+  }
+}

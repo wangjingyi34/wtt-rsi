@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the benchmark or reference implementation."
+title: "WTT-RSI Reference Implementation and Inventory Benchmark"
+type: software
+authors:
+  - name: "WTT-RSI Artifact Contributors"
+version: 0.1.0
+license: Apache-2.0

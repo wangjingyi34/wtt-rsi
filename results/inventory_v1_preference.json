@@ -1,0 +1,342 @@
+{
+  "is_deployment": false,
+  "kind": "synthetic_public_inventory_matched_reward_diagnostic",
+  "manifest": {
+    "benchmark_manifest_sha256": "e46aa00ffc04d638635de9dd344d3550e04fe5f0ea616e85212477e025c35d8b",
+    "code_sha256": {
+      "experiments/preference_micro.py": "be457a86b6c1e63df57a39ac2a654d4687a81c5ada695e2aec4a1380dcb662d8",
+      "experiments/score_micro.py": "7dda6b132bd6a266d84a0a608070cb7cf267add88e13c374428c1371a23d9f73",
+      "wttrsi/__init__.py": "d3fbf32d2488e76d1db4100038fa86be621b0b9550776796b2bc5d755030093a",
+      "wttrsi/benchmark.py": "85ee4be6a17c4f307669004341663c628b299232a339cdf8e61ed6d806001e49",
+      "wttrsi/io.py": "e84dbcc677c037b4c797233c889511dd21a3f780363f9fed654458383c6af913",
+      "wttrsi/scorer.py": "ee11e71142a800c4481d458f667ccecf77214e73116380140f83c7b143b8f985",
+      "wttrsi/shapley.py": "20727117e87d9732d880dd8a685fcc1bf52aa9b9d00fd7e364f1745e58e3438b",
+      "wttrsi/templates.py": "ae2fd875b8e1073650e507bc895220b652fc97e60e0257904f035e35d0b6650f",
+      "wttrsi/tree.py": "33380511725aaa201eb35a44c01e10fc7312f8c856a15cd74c81c9518d66ca1e"
+    },
+    "kappa": 0.2
+  },
+  "method": "Each exact action and its four independently oracle-verified alternatives share one underlying inventory state and draw-level proxy noise. This checks reward ordering before policy training. The symbolic binary outcome is a wiring control. Local segment outcomes for shaping are supplied by the same symbolic oracle.",
+  "perturbations_per_state": 4,
+  "seeds": {
+    "13": {
+      "overfill": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.041546015909022654,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.12121584241936345,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.24936650248137138,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      },
+      "underfill": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.041546015909022654,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.12121584241936345,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.24936650248137138,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      },
+      "wrong-sku": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.1201253861564432,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.4433383736408738,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.6077021437234746,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      },
+      "wrong-sku-and-overfill": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.1840831292348971,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.51031910186023,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.6778985016356345,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      }
+    },
+    "29": {
+      "overfill": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.043180862707265594,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.1710972746826109,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.30909987372969455,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      },
+      "underfill": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.043180862707265594,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.1710972746826109,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.30909987372969455,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      },
+      "wrong-sku": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.12410542913849186,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.48244093867881016,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.6493176609024233,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      },
+      "wrong-sku-and-overfill": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.18614126118045135,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.5032193529451616,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.6700960751687748,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      }
+    },
+    "47": {
+      "overfill": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.04041708762343908,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.13557579489045288,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.2691116443095086,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      },
+      "underfill": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.04041708762343908,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.13557579489045288,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.2691116443095086,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      },
+      "wrong-sku": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.11784008574751222,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.506119857588016,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.6729123011754304,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      },
+      "wrong-sku-and-overfill": {
+        "binary-outcome": {
+          "mean_margin": 1.0,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "flat-proxy": {
+          "mean_margin": 0.17948540303008442,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "gated-score": {
+          "mean_margin": 0.506119857588016,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        },
+        "shaped-gated-score": {
+          "mean_margin": 0.6729123011754304,
+          "prefers_exact": 36,
+          "prefers_wrong": 0,
+          "ties": 0
+        }
+      }
+    }
+  },
+  "states": 36
+}

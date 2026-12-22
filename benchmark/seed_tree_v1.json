@@ -1,0 +1,1294 @@
+{
+ "format": "dlrsi.tree/v1",
+ "meta": {
+  "leaves": 44,
+  "levels": 6,
+  "nodes": 124
+ },
+ "roots": [
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "data-query: accept stage 0",
+           "critical": false,
+           "entities": [
+            "sql"
+           ],
+           "id": "gold/data-query/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "data-query: accept stage 1",
+             "critical": false,
+             "entities": [
+              "catalog"
+             ],
+             "id": "gold/data-query/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of data-query",
+           "critical": false,
+           "entities": [],
+           "id": "gold/data-query/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of data-query",
+         "critical": true,
+         "entities": [],
+         "id": "gold/data-query/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "gold/data-query/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "data-query: accept stage 0",
+           "critical": false,
+           "entities": [
+            "trino"
+           ],
+           "id": "gold/data-query/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "data-query: accept stage 1",
+             "critical": false,
+             "entities": [
+              "schema"
+             ],
+             "id": "gold/data-query/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of data-query",
+           "critical": false,
+           "entities": [],
+           "id": "gold/data-query/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of data-query",
+         "critical": true,
+         "entities": [],
+         "id": "gold/data-query/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "gold/data-query/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "data-query",
+     "critical": false,
+     "entities": [],
+     "id": "gold/data-query",
+     "kind": "task",
+     "weight": 0.25
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "report-gen: accept stage 0",
+           "critical": false,
+           "entities": [
+            "flink"
+           ],
+           "id": "gold/report-gen/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "report-gen: accept stage 1",
+             "critical": false,
+             "entities": [
+              "checkpoint"
+             ],
+             "id": "gold/report-gen/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of report-gen",
+           "critical": false,
+           "entities": [],
+           "id": "gold/report-gen/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of report-gen",
+         "critical": true,
+         "entities": [],
+         "id": "gold/report-gen/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "gold/report-gen/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "report-gen: accept stage 0",
+           "critical": false,
+           "entities": [
+            "judge"
+           ],
+           "id": "gold/report-gen/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "report-gen: accept stage 1",
+             "critical": false,
+             "entities": [
+              "rubric"
+             ],
+             "id": "gold/report-gen/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of report-gen",
+           "critical": false,
+           "entities": [],
+           "id": "gold/report-gen/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of report-gen",
+         "critical": true,
+         "entities": [],
+         "id": "gold/report-gen/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "gold/report-gen/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "report-gen",
+     "critical": false,
+     "entities": [],
+     "id": "gold/report-gen",
+     "kind": "task",
+     "weight": 0.25
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "schema-edit: accept stage 0",
+           "critical": false,
+           "entities": [
+            "pytest"
+           ],
+           "id": "gold/schema-edit/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "schema-edit: accept stage 1",
+             "critical": false,
+             "entities": [
+              "policy"
+             ],
+             "id": "gold/schema-edit/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of schema-edit",
+           "critical": false,
+           "entities": [],
+           "id": "gold/schema-edit/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of schema-edit",
+         "critical": true,
+         "entities": [],
+         "id": "gold/schema-edit/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "gold/schema-edit/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "schema-edit: accept stage 0",
+           "critical": false,
+           "entities": [
+            "retrieval"
+           ],
+           "id": "gold/schema-edit/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "schema-edit: accept stage 1",
+             "critical": false,
+             "entities": [
+              "rerank"
+             ],
+             "id": "gold/schema-edit/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of schema-edit",
+           "critical": false,
+           "entities": [],
+           "id": "gold/schema-edit/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of schema-edit",
+         "critical": true,
+         "entities": [],
+         "id": "gold/schema-edit/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "gold/schema-edit/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "schema-edit",
+     "critical": false,
+     "entities": [],
+     "id": "gold/schema-edit",
+     "kind": "task",
+     "weight": 0.25
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "code-fix: accept stage 0",
+           "critical": false,
+           "entities": [
+            "alert"
+           ],
+           "id": "gold/code-fix/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "code-fix: accept stage 1",
+             "critical": false,
+             "entities": [
+              "runbook"
+             ],
+             "id": "gold/code-fix/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of code-fix",
+           "critical": false,
+           "entities": [],
+           "id": "gold/code-fix/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of code-fix",
+         "critical": true,
+         "entities": [],
+         "id": "gold/code-fix/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "gold/code-fix/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "code-fix: accept stage 0",
+           "critical": false,
+           "entities": [
+            "billing"
+           ],
+           "id": "gold/code-fix/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "code-fix: accept stage 1",
+             "critical": false,
+             "entities": [
+              "quota"
+             ],
+             "id": "gold/code-fix/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of code-fix",
+           "critical": false,
+           "entities": [],
+           "id": "gold/code-fix/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of code-fix",
+         "critical": true,
+         "entities": [],
+         "id": "gold/code-fix/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "gold/code-fix/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "code-fix",
+     "critical": false,
+     "entities": [],
+     "id": "gold/code-fix",
+     "kind": "task",
+     "weight": 0.25
+    }
+   ],
+   "crit": "",
+   "critical": false,
+   "entities": [],
+   "id": "gold",
+   "kind": "root",
+   "weight": 1.0
+  },
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "rubric-judge: accept stage 0",
+           "critical": false,
+           "entities": [
+            "spark"
+           ],
+           "id": "eval/rubric-judge/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "rubric-judge: accept stage 1",
+             "critical": false,
+             "entities": [
+              "iceberg"
+             ],
+             "id": "eval/rubric-judge/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of rubric-judge",
+           "critical": false,
+           "entities": [],
+           "id": "eval/rubric-judge/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of rubric-judge",
+         "critical": true,
+         "entities": [],
+         "id": "eval/rubric-judge/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "eval/rubric-judge/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "rubric-judge: accept stage 0",
+           "critical": false,
+           "entities": [
+            "sql"
+           ],
+           "id": "eval/rubric-judge/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "rubric-judge: accept stage 1",
+             "critical": false,
+             "entities": [
+              "catalog"
+             ],
+             "id": "eval/rubric-judge/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of rubric-judge",
+           "critical": false,
+           "entities": [],
+           "id": "eval/rubric-judge/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of rubric-judge",
+         "critical": true,
+         "entities": [],
+         "id": "eval/rubric-judge/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "eval/rubric-judge/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "rubric-judge",
+     "critical": false,
+     "entities": [],
+     "id": "eval/rubric-judge",
+     "kind": "task",
+     "weight": 0.25
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "unit-test: accept stage 0",
+           "critical": false,
+           "entities": [
+            "trino"
+           ],
+           "id": "eval/unit-test/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "unit-test: accept stage 1",
+             "critical": false,
+             "entities": [
+              "schema"
+             ],
+             "id": "eval/unit-test/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of unit-test",
+           "critical": false,
+           "entities": [],
+           "id": "eval/unit-test/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of unit-test",
+         "critical": true,
+         "entities": [],
+         "id": "eval/unit-test/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "eval/unit-test/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "unit-test: accept stage 0",
+           "critical": false,
+           "entities": [
+            "flink"
+           ],
+           "id": "eval/unit-test/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "unit-test: accept stage 1",
+             "critical": false,
+             "entities": [
+              "checkpoint"
+             ],
+             "id": "eval/unit-test/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of unit-test",
+           "critical": false,
+           "entities": [],
+           "id": "eval/unit-test/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of unit-test",
+         "critical": true,
+         "entities": [],
+         "id": "eval/unit-test/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "eval/unit-test/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "unit-test",
+     "critical": false,
+     "entities": [],
+     "id": "eval/unit-test",
+     "kind": "task",
+     "weight": 0.25
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "compliance: accept stage 0",
+           "critical": false,
+           "entities": [
+            "judge"
+           ],
+           "id": "eval/compliance/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "compliance: accept stage 1",
+             "critical": false,
+             "entities": [
+              "rubric"
+             ],
+             "id": "eval/compliance/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of compliance",
+           "critical": false,
+           "entities": [],
+           "id": "eval/compliance/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of compliance",
+         "critical": true,
+         "entities": [],
+         "id": "eval/compliance/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "eval/compliance/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "compliance: accept stage 0",
+           "critical": false,
+           "entities": [
+            "pytest"
+           ],
+           "id": "eval/compliance/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "compliance: accept stage 1",
+             "critical": false,
+             "entities": [
+              "policy"
+             ],
+             "id": "eval/compliance/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of compliance",
+           "critical": false,
+           "entities": [],
+           "id": "eval/compliance/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of compliance",
+         "critical": true,
+         "entities": [],
+         "id": "eval/compliance/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "eval/compliance/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "compliance",
+     "critical": false,
+     "entities": [],
+     "id": "eval/compliance",
+     "kind": "task",
+     "weight": 0.25
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "retrieval: accept stage 0",
+           "critical": false,
+           "entities": [
+            "retrieval"
+           ],
+           "id": "eval/retrieval/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "retrieval: accept stage 1",
+             "critical": false,
+             "entities": [
+              "rerank"
+             ],
+             "id": "eval/retrieval/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of retrieval",
+           "critical": false,
+           "entities": [],
+           "id": "eval/retrieval/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of retrieval",
+         "critical": true,
+         "entities": [],
+         "id": "eval/retrieval/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "eval/retrieval/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "retrieval: accept stage 0",
+           "critical": false,
+           "entities": [
+            "alert"
+           ],
+           "id": "eval/retrieval/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "retrieval: accept stage 1",
+             "critical": false,
+             "entities": [
+              "runbook"
+             ],
+             "id": "eval/retrieval/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of retrieval",
+           "critical": false,
+           "entities": [],
+           "id": "eval/retrieval/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of retrieval",
+         "critical": true,
+         "entities": [],
+         "id": "eval/retrieval/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "eval/retrieval/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "retrieval",
+     "critical": false,
+     "entities": [],
+     "id": "eval/retrieval",
+     "kind": "task",
+     "weight": 0.25
+    }
+   ],
+   "crit": "",
+   "critical": false,
+   "entities": [],
+   "id": "eval",
+   "kind": "root",
+   "weight": 1.0
+  },
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "triage: accept stage 0",
+           "critical": false,
+           "entities": [
+            "billing"
+           ],
+           "id": "ops/triage/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "triage: accept stage 1",
+             "critical": false,
+             "entities": [
+              "quota"
+             ],
+             "id": "ops/triage/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of triage",
+           "critical": false,
+           "entities": [],
+           "id": "ops/triage/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of triage",
+         "critical": true,
+         "entities": [],
+         "id": "ops/triage/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "ops/triage/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "triage: accept stage 0",
+           "critical": false,
+           "entities": [
+            "spark"
+           ],
+           "id": "ops/triage/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "triage: accept stage 1",
+             "critical": false,
+             "entities": [
+              "iceberg"
+             ],
+             "id": "ops/triage/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of triage",
+           "critical": false,
+           "entities": [],
+           "id": "ops/triage/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of triage",
+         "critical": true,
+         "entities": [],
+         "id": "ops/triage/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "ops/triage/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "triage",
+     "critical": false,
+     "entities": [],
+     "id": "ops/triage",
+     "kind": "task",
+     "weight": 0.3333333333333333
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "oncall: accept stage 0",
+           "critical": false,
+           "entities": [
+            "sql"
+           ],
+           "id": "ops/oncall/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "oncall: accept stage 1",
+             "critical": false,
+             "entities": [
+              "catalog"
+             ],
+             "id": "ops/oncall/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of oncall",
+           "critical": false,
+           "entities": [],
+           "id": "ops/oncall/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of oncall",
+         "critical": true,
+         "entities": [],
+         "id": "ops/oncall/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "ops/oncall/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "oncall: accept stage 0",
+           "critical": false,
+           "entities": [
+            "trino"
+           ],
+           "id": "ops/oncall/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "oncall: accept stage 1",
+             "critical": false,
+             "entities": [
+              "schema"
+             ],
+             "id": "ops/oncall/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of oncall",
+           "critical": false,
+           "entities": [],
+           "id": "ops/oncall/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of oncall",
+         "critical": true,
+         "entities": [],
+         "id": "ops/oncall/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "ops/oncall/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "oncall",
+     "critical": false,
+     "entities": [],
+     "id": "ops/oncall",
+     "kind": "task",
+     "weight": 0.3333333333333333
+    },
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "billing: accept stage 0",
+           "critical": false,
+           "entities": [
+            "flink"
+           ],
+           "id": "ops/billing/b0/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "billing: accept stage 1",
+             "critical": false,
+             "entities": [
+              "checkpoint"
+             ],
+             "id": "ops/billing/b0/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of billing",
+           "critical": false,
+           "entities": [],
+           "id": "ops/billing/b0/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of billing",
+         "critical": true,
+         "entities": [],
+         "id": "ops/billing/b0/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 0",
+       "critical": false,
+       "entities": [],
+       "id": "ops/billing/b0",
+       "kind": "branch",
+       "weight": 0.5
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [],
+           "crit": "billing: accept stage 0",
+           "critical": false,
+           "entities": [
+            "judge"
+           ],
+           "id": "ops/billing/b1/s0/l",
+           "kind": "leaf",
+           "weight": 0.5
+          },
+          {
+           "children": [
+            {
+             "children": [],
+             "crit": "billing: accept stage 1",
+             "critical": false,
+             "entities": [
+              "rubric"
+             ],
+             "id": "ops/billing/b1/s1/l",
+             "kind": "leaf",
+             "weight": 1.0
+            }
+           ],
+           "crit": "stage 1 of billing",
+           "critical": false,
+           "entities": [],
+           "id": "ops/billing/b1/s1",
+           "kind": "step",
+           "weight": 0.5
+          }
+         ],
+         "crit": "stage 0 of billing",
+         "critical": true,
+         "entities": [],
+         "id": "ops/billing/b1/s0",
+         "kind": "step",
+         "weight": 1.0
+        }
+       ],
+       "crit": "strategy 1",
+       "critical": false,
+       "entities": [],
+       "id": "ops/billing/b1",
+       "kind": "branch",
+       "weight": 0.5
+      }
+     ],
+     "crit": "billing",
+     "critical": false,
+     "entities": [],
+     "id": "ops/billing",
+     "kind": "task",
+     "weight": 0.3333333333333333
+    }
+   ],
+   "crit": "",
+   "critical": false,
+   "entities": [],
+   "id": "ops",
+   "kind": "root",
+   "weight": 1.0
+  }
+ ]
+}
