@@ -53,3 +53,12 @@ See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff) for reuse and citation.
 Qwen model judgments, matched task granularity, output-head adaptation,
 ten-round replay, attribution, cost, and public APB transfer. It preserves
 the separation between controlled evidence and production deployment results.
+
+### Preparing a new authorized holdout
+
+`wttrsi.splits.candidate_groups` groups otherwise eligible holdout rows by
+template, normalized prompt, trace, session and any supplied near-duplicate
+group. It excludes the entire connected component of a candidate when any
+member is linked to the training cohort. Run against approved metadata before
+stratified sampling or freezing. Preserve the original record IDs and verify
+the resulting immutable export using `wttrsi.lake.load_authorized_export`.

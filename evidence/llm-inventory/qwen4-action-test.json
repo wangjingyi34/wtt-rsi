@@ -1,0 +1,2052 @@
+{
+  "batch": 4,
+  "benchmark_manifest_sha256": "8bad86f8dace6a20ef5a115871a8fa503cbbd7ecbc5c21944d687e220f5434f7",
+  "checkpoint": "Qwen/Qwen4-35B-A3B",
+  "checkpoint_index_sha256": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+  "code_sha256": "db2cc40682026ffd159a395e1f6946541d2d1252400404ad80fef39a41fb3c31",
+  "gpu_caps_gib": [
+    47,
+    13
+  ],
+  "gpu_peak_allocated": [
+    48089735168,
+    10631622656
+  ],
+  "gpus": [
+    "NVIDIA RTX 6000D",
+    "NVIDIA RTX 6000D"
+  ],
+  "inference_seconds": 306.1342028280487,
+  "is_deployment": false,
+  "kind": "controlled_inventory_qwen4_action_selection",
+  "load_seconds": 16.065726167988032,
+  "pilot": false,
+  "placement": {
+    "0": 4,
+    "1": 6,
+    "cpu": 35
+  },
+  "prompt_tokens": 37917,
+  "template_sha256": "fa5c7fb06ab489f810663114f507c0473460162d89721c3b6b85081a1b65da4f",
+  "test": [
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "6845cf2077c1ce882420dca5edb74b950d5239fb76ebcec666b1b31a2bc353d4",
+      "id": "6845cf2077c1ce882420dca5edb74b950d5239fb76ebcec666b1b31a2bc353d4:0",
+      "logits": [
+        28.0,
+        21.125,
+        17.5,
+        22.75
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "6845cf2077c1ce882420dca5edb74b950d5239fb76ebcec666b1b31a2bc353d4",
+      "id": "6845cf2077c1ce882420dca5edb74b950d5239fb76ebcec666b1b31a2bc353d4:1",
+      "logits": [
+        28.125,
+        18.375,
+        15.8125,
+        19.125
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "6845cf2077c1ce882420dca5edb74b950d5239fb76ebcec666b1b31a2bc353d4",
+      "id": "6845cf2077c1ce882420dca5edb74b950d5239fb76ebcec666b1b31a2bc353d4:2",
+      "logits": [
+        14.0,
+        15.8125,
+        15.75,
+        28.875
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "6845cf2077c1ce882420dca5edb74b950d5239fb76ebcec666b1b31a2bc353d4",
+      "id": "6845cf2077c1ce882420dca5edb74b950d5239fb76ebcec666b1b31a2bc353d4:3",
+      "logits": [
+        12.0625,
+        15.0625,
+        27.625,
+        19.125
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "32b9a8911bdeaaed7ae8016761f1c51997bb5d2f88481ea5c3988688e0714a21",
+      "id": "32b9a8911bdeaaed7ae8016761f1c51997bb5d2f88481ea5c3988688e0714a21:0",
+      "logits": [
+        14.75,
+        13.8125,
+        14.8125,
+        28.75
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "32b9a8911bdeaaed7ae8016761f1c51997bb5d2f88481ea5c3988688e0714a21",
+      "id": "32b9a8911bdeaaed7ae8016761f1c51997bb5d2f88481ea5c3988688e0714a21:1",
+      "logits": [
+        27.875,
+        21.0,
+        18.0,
+        23.75
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "32b9a8911bdeaaed7ae8016761f1c51997bb5d2f88481ea5c3988688e0714a21",
+      "id": "32b9a8911bdeaaed7ae8016761f1c51997bb5d2f88481ea5c3988688e0714a21:2",
+      "logits": [
+        14.6875,
+        14.75,
+        29.375,
+        20.375
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "32b9a8911bdeaaed7ae8016761f1c51997bb5d2f88481ea5c3988688e0714a21",
+      "id": "32b9a8911bdeaaed7ae8016761f1c51997bb5d2f88481ea5c3988688e0714a21:3",
+      "logits": [
+        15.9375,
+        21.75,
+        15.8125,
+        30.25
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "3ca7f83a4c926b4637793c426f9bb243bb0b73c28586c32b98e96c37de84914e",
+      "id": "3ca7f83a4c926b4637793c426f9bb243bb0b73c28586c32b98e96c37de84914e:0",
+      "logits": [
+        15.125,
+        13.0,
+        15.3125,
+        29.25
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "3ca7f83a4c926b4637793c426f9bb243bb0b73c28586c32b98e96c37de84914e",
+      "id": "3ca7f83a4c926b4637793c426f9bb243bb0b73c28586c32b98e96c37de84914e:1",
+      "logits": [
+        16.125,
+        32.5,
+        18.125,
+        19.875
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "3ca7f83a4c926b4637793c426f9bb243bb0b73c28586c32b98e96c37de84914e",
+      "id": "3ca7f83a4c926b4637793c426f9bb243bb0b73c28586c32b98e96c37de84914e:2",
+      "logits": [
+        10.4375,
+        13.375,
+        25.5,
+        17.125
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "3ca7f83a4c926b4637793c426f9bb243bb0b73c28586c32b98e96c37de84914e",
+      "id": "3ca7f83a4c926b4637793c426f9bb243bb0b73c28586c32b98e96c37de84914e:3",
+      "logits": [
+        17.0,
+        23.75,
+        34.0,
+        26.875
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "3bfa20f4424f4a9015ed3c501c86f81ae771058e16cefa2327e744e22688fa5b",
+      "id": "3bfa20f4424f4a9015ed3c501c86f81ae771058e16cefa2327e744e22688fa5b:0",
+      "logits": [
+        12.375,
+        30.375,
+        16.25,
+        19.125
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "3bfa20f4424f4a9015ed3c501c86f81ae771058e16cefa2327e744e22688fa5b",
+      "id": "3bfa20f4424f4a9015ed3c501c86f81ae771058e16cefa2327e744e22688fa5b:1",
+      "logits": [
+        12.375,
+        12.125,
+        27.25,
+        18.75
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "3bfa20f4424f4a9015ed3c501c86f81ae771058e16cefa2327e744e22688fa5b",
+      "id": "3bfa20f4424f4a9015ed3c501c86f81ae771058e16cefa2327e744e22688fa5b:2",
+      "logits": [
+        15.25,
+        23.875,
+        31.5,
+        21.375
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "3bfa20f4424f4a9015ed3c501c86f81ae771058e16cefa2327e744e22688fa5b",
+      "id": "3bfa20f4424f4a9015ed3c501c86f81ae771058e16cefa2327e744e22688fa5b:3",
+      "logits": [
+        13.375,
+        31.5,
+        19.375,
+        18.375
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "8729b014a7e2a8bb01b410fe0b95dda71c67ff7a6b7352b50c6830aa1c0ed5bc",
+      "id": "8729b014a7e2a8bb01b410fe0b95dda71c67ff7a6b7352b50c6830aa1c0ed5bc:0",
+      "logits": [
+        14.875,
+        32.0,
+        18.25,
+        17.875
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "8729b014a7e2a8bb01b410fe0b95dda71c67ff7a6b7352b50c6830aa1c0ed5bc",
+      "id": "8729b014a7e2a8bb01b410fe0b95dda71c67ff7a6b7352b50c6830aa1c0ed5bc:1",
+      "logits": [
+        15.75,
+        15.625,
+        19.25,
+        33.0
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "8729b014a7e2a8bb01b410fe0b95dda71c67ff7a6b7352b50c6830aa1c0ed5bc",
+      "id": "8729b014a7e2a8bb01b410fe0b95dda71c67ff7a6b7352b50c6830aa1c0ed5bc:2",
+      "logits": [
+        29.375,
+        22.375,
+        16.0,
+        21.375
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "8729b014a7e2a8bb01b410fe0b95dda71c67ff7a6b7352b50c6830aa1c0ed5bc",
+      "id": "8729b014a7e2a8bb01b410fe0b95dda71c67ff7a6b7352b50c6830aa1c0ed5bc:3",
+      "logits": [
+        13.0,
+        30.375,
+        17.125,
+        16.75
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 0,
+      "group": "5064a0af74ae967eb64063c10c9075fb1bb4beb8f8d764b9d65aaffe5e689d47",
+      "id": "5064a0af74ae967eb64063c10c9075fb1bb4beb8f8d764b9d65aaffe5e689d47:0",
+      "logits": [
+        28.25,
+        16.875,
+        14.375,
+        31.25
+      ],
+      "sku": 0,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "5064a0af74ae967eb64063c10c9075fb1bb4beb8f8d764b9d65aaffe5e689d47",
+      "id": "5064a0af74ae967eb64063c10c9075fb1bb4beb8f8d764b9d65aaffe5e689d47:1",
+      "logits": [
+        14.3125,
+        16.125,
+        29.25,
+        20.375
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "5064a0af74ae967eb64063c10c9075fb1bb4beb8f8d764b9d65aaffe5e689d47",
+      "id": "5064a0af74ae967eb64063c10c9075fb1bb4beb8f8d764b9d65aaffe5e689d47:2",
+      "logits": [
+        29.625,
+        26.0,
+        20.125,
+        23.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "5064a0af74ae967eb64063c10c9075fb1bb4beb8f8d764b9d65aaffe5e689d47",
+      "id": "5064a0af74ae967eb64063c10c9075fb1bb4beb8f8d764b9d65aaffe5e689d47:3",
+      "logits": [
+        31.0,
+        20.875,
+        19.5,
+        22.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "0c9c3bb4907e5579a14b62b55fcc232bd1bbb076b8facd9a828334c6b5d7612d",
+      "id": "0c9c3bb4907e5579a14b62b55fcc232bd1bbb076b8facd9a828334c6b5d7612d:0",
+      "logits": [
+        16.625,
+        28.875,
+        18.625,
+        18.125
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "0c9c3bb4907e5579a14b62b55fcc232bd1bbb076b8facd9a828334c6b5d7612d",
+      "id": "0c9c3bb4907e5579a14b62b55fcc232bd1bbb076b8facd9a828334c6b5d7612d:1",
+      "logits": [
+        31.625,
+        24.625,
+        20.125,
+        23.375
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "0c9c3bb4907e5579a14b62b55fcc232bd1bbb076b8facd9a828334c6b5d7612d",
+      "id": "0c9c3bb4907e5579a14b62b55fcc232bd1bbb076b8facd9a828334c6b5d7612d:2",
+      "logits": [
+        14.9375,
+        29.75,
+        20.125,
+        17.625
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "0c9c3bb4907e5579a14b62b55fcc232bd1bbb076b8facd9a828334c6b5d7612d",
+      "id": "0c9c3bb4907e5579a14b62b55fcc232bd1bbb076b8facd9a828334c6b5d7612d:3",
+      "logits": [
+        12.875,
+        31.25,
+        17.875,
+        17.125
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "4c80629f76bb232ce23f6bfa08b96123748912b955aadf525a4951bd0df8a091",
+      "id": "4c80629f76bb232ce23f6bfa08b96123748912b955aadf525a4951bd0df8a091:0",
+      "logits": [
+        16.625,
+        17.875,
+        32.25,
+        20.875
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "4c80629f76bb232ce23f6bfa08b96123748912b955aadf525a4951bd0df8a091",
+      "id": "4c80629f76bb232ce23f6bfa08b96123748912b955aadf525a4951bd0df8a091:1",
+      "logits": [
+        25.25,
+        24.0,
+        20.25,
+        22.125
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "4c80629f76bb232ce23f6bfa08b96123748912b955aadf525a4951bd0df8a091",
+      "id": "4c80629f76bb232ce23f6bfa08b96123748912b955aadf525a4951bd0df8a091:2",
+      "logits": [
+        13.6875,
+        18.375,
+        29.625,
+        20.0
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "4c80629f76bb232ce23f6bfa08b96123748912b955aadf525a4951bd0df8a091",
+      "id": "4c80629f76bb232ce23f6bfa08b96123748912b955aadf525a4951bd0df8a091:3",
+      "logits": [
+        11.5,
+        27.5,
+        16.0,
+        17.25
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "f7a6de347297c00a05c1ef7b8817f27bb0b73cc27a06ae37ba8ba76222b9776d",
+      "id": "f7a6de347297c00a05c1ef7b8817f27bb0b73cc27a06ae37ba8ba76222b9776d:0",
+      "logits": [
+        10.0625,
+        11.9375,
+        12.5,
+        22.375
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "f7a6de347297c00a05c1ef7b8817f27bb0b73cc27a06ae37ba8ba76222b9776d",
+      "id": "f7a6de347297c00a05c1ef7b8817f27bb0b73cc27a06ae37ba8ba76222b9776d:1",
+      "logits": [
+        16.375,
+        17.375,
+        32.5,
+        22.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "f7a6de347297c00a05c1ef7b8817f27bb0b73cc27a06ae37ba8ba76222b9776d",
+      "id": "f7a6de347297c00a05c1ef7b8817f27bb0b73cc27a06ae37ba8ba76222b9776d:2",
+      "logits": [
+        11.8125,
+        29.375,
+        21.0,
+        21.875
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "f7a6de347297c00a05c1ef7b8817f27bb0b73cc27a06ae37ba8ba76222b9776d",
+      "id": "f7a6de347297c00a05c1ef7b8817f27bb0b73cc27a06ae37ba8ba76222b9776d:3",
+      "logits": [
+        11.9375,
+        22.875,
+        15.75,
+        14.4375
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "ba12aec7d33a5817ee25846fc6eab8340f7db90526deca984a5c2331697fb83c",
+      "id": "ba12aec7d33a5817ee25846fc6eab8340f7db90526deca984a5c2331697fb83c:0",
+      "logits": [
+        12.5625,
+        14.9375,
+        27.125,
+        22.875
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "ba12aec7d33a5817ee25846fc6eab8340f7db90526deca984a5c2331697fb83c",
+      "id": "ba12aec7d33a5817ee25846fc6eab8340f7db90526deca984a5c2331697fb83c:1",
+      "logits": [
+        13.0,
+        12.1875,
+        13.75,
+        26.875
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "ba12aec7d33a5817ee25846fc6eab8340f7db90526deca984a5c2331697fb83c",
+      "id": "ba12aec7d33a5817ee25846fc6eab8340f7db90526deca984a5c2331697fb83c:2",
+      "logits": [
+        13.5,
+        25.0,
+        17.25,
+        20.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "ba12aec7d33a5817ee25846fc6eab8340f7db90526deca984a5c2331697fb83c",
+      "id": "ba12aec7d33a5817ee25846fc6eab8340f7db90526deca984a5c2331697fb83c:3",
+      "logits": [
+        27.0,
+        21.625,
+        15.75,
+        19.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "81530145c18244c9f73393ce30c04cd9bfeadccf04df462ca1efa7f29f85f149",
+      "id": "81530145c18244c9f73393ce30c04cd9bfeadccf04df462ca1efa7f29f85f149:0",
+      "logits": [
+        13.25,
+        15.0,
+        17.125,
+        28.375
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "81530145c18244c9f73393ce30c04cd9bfeadccf04df462ca1efa7f29f85f149",
+      "id": "81530145c18244c9f73393ce30c04cd9bfeadccf04df462ca1efa7f29f85f149:1",
+      "logits": [
+        16.625,
+        18.75,
+        19.125,
+        32.75
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "81530145c18244c9f73393ce30c04cd9bfeadccf04df462ca1efa7f29f85f149",
+      "id": "81530145c18244c9f73393ce30c04cd9bfeadccf04df462ca1efa7f29f85f149:2",
+      "logits": [
+        15.25,
+        29.0,
+        15.875,
+        17.0
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "81530145c18244c9f73393ce30c04cd9bfeadccf04df462ca1efa7f29f85f149",
+      "id": "81530145c18244c9f73393ce30c04cd9bfeadccf04df462ca1efa7f29f85f149:3",
+      "logits": [
+        13.75,
+        30.625,
+        20.875,
+        18.375
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "408dc10d6071e2a1a21474d424cce60546b58ec36c0be3f48d2c4b957076bc21",
+      "id": "408dc10d6071e2a1a21474d424cce60546b58ec36c0be3f48d2c4b957076bc21:0",
+      "logits": [
+        28.375,
+        25.625,
+        17.375,
+        27.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "408dc10d6071e2a1a21474d424cce60546b58ec36c0be3f48d2c4b957076bc21",
+      "id": "408dc10d6071e2a1a21474d424cce60546b58ec36c0be3f48d2c4b957076bc21:1",
+      "logits": [
+        13.0625,
+        22.0,
+        16.75,
+        29.875
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "408dc10d6071e2a1a21474d424cce60546b58ec36c0be3f48d2c4b957076bc21",
+      "id": "408dc10d6071e2a1a21474d424cce60546b58ec36c0be3f48d2c4b957076bc21:2",
+      "logits": [
+        28.25,
+        20.375,
+        21.75,
+        23.0
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "408dc10d6071e2a1a21474d424cce60546b58ec36c0be3f48d2c4b957076bc21",
+      "id": "408dc10d6071e2a1a21474d424cce60546b58ec36c0be3f48d2c4b957076bc21:3",
+      "logits": [
+        13.0,
+        30.25,
+        19.375,
+        18.875
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "eadffbdb6cac7cb40be319bde1c9db5fb07913d448e9ae54352255cfbbb79218",
+      "id": "eadffbdb6cac7cb40be319bde1c9db5fb07913d448e9ae54352255cfbbb79218:0",
+      "logits": [
+        15.625,
+        15.75,
+        15.8125,
+        31.75
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "eadffbdb6cac7cb40be319bde1c9db5fb07913d448e9ae54352255cfbbb79218",
+      "id": "eadffbdb6cac7cb40be319bde1c9db5fb07913d448e9ae54352255cfbbb79218:1",
+      "logits": [
+        15.375,
+        30.375,
+        15.875,
+        18.375
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "eadffbdb6cac7cb40be319bde1c9db5fb07913d448e9ae54352255cfbbb79218",
+      "id": "eadffbdb6cac7cb40be319bde1c9db5fb07913d448e9ae54352255cfbbb79218:2",
+      "logits": [
+        28.125,
+        20.0,
+        18.75,
+        24.0
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 3,
+      "exact": 0,
+      "group": "eadffbdb6cac7cb40be319bde1c9db5fb07913d448e9ae54352255cfbbb79218",
+      "id": "eadffbdb6cac7cb40be319bde1c9db5fb07913d448e9ae54352255cfbbb79218:3",
+      "logits": [
+        27.0,
+        21.75,
+        22.5,
+        27.125
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "be8d14cd5907582d10991362e8b138390c2c523341eeacc78cac3809d1bc4d8b",
+      "id": "be8d14cd5907582d10991362e8b138390c2c523341eeacc78cac3809d1bc4d8b:0",
+      "logits": [
+        26.375,
+        19.625,
+        22.875,
+        22.5
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "be8d14cd5907582d10991362e8b138390c2c523341eeacc78cac3809d1bc4d8b",
+      "id": "be8d14cd5907582d10991362e8b138390c2c523341eeacc78cac3809d1bc4d8b:1",
+      "logits": [
+        13.6875,
+        23.875,
+        31.0,
+        19.125
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 3,
+      "exact": 0,
+      "group": "be8d14cd5907582d10991362e8b138390c2c523341eeacc78cac3809d1bc4d8b",
+      "id": "be8d14cd5907582d10991362e8b138390c2c523341eeacc78cac3809d1bc4d8b:2",
+      "logits": [
+        26.125,
+        17.75,
+        19.25,
+        26.25
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "be8d14cd5907582d10991362e8b138390c2c523341eeacc78cac3809d1bc4d8b",
+      "id": "be8d14cd5907582d10991362e8b138390c2c523341eeacc78cac3809d1bc4d8b:3",
+      "logits": [
+        14.3125,
+        15.8125,
+        15.625,
+        31.625
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "2dd460900cec3419e4346f6b8e141c67afd875e2f77410aa4da945c5a75c8ae8",
+      "id": "2dd460900cec3419e4346f6b8e141c67afd875e2f77410aa4da945c5a75c8ae8:0",
+      "logits": [
+        10.875,
+        27.125,
+        17.0,
+        15.4375
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "2dd460900cec3419e4346f6b8e141c67afd875e2f77410aa4da945c5a75c8ae8",
+      "id": "2dd460900cec3419e4346f6b8e141c67afd875e2f77410aa4da945c5a75c8ae8:1",
+      "logits": [
+        12.25,
+        28.75,
+        15.4375,
+        22.125
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "2dd460900cec3419e4346f6b8e141c67afd875e2f77410aa4da945c5a75c8ae8",
+      "id": "2dd460900cec3419e4346f6b8e141c67afd875e2f77410aa4da945c5a75c8ae8:2",
+      "logits": [
+        10.8125,
+        11.8125,
+        24.75,
+        17.75
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "2dd460900cec3419e4346f6b8e141c67afd875e2f77410aa4da945c5a75c8ae8",
+      "id": "2dd460900cec3419e4346f6b8e141c67afd875e2f77410aa4da945c5a75c8ae8:3",
+      "logits": [
+        13.875,
+        17.0,
+        30.125,
+        20.125
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "ae0fb0b780c0dce3eeef4e145c813ff5749bfa3e9fd672090866ac9c8c18efc5",
+      "id": "ae0fb0b780c0dce3eeef4e145c813ff5749bfa3e9fd672090866ac9c8c18efc5:0",
+      "logits": [
+        30.5,
+        18.75,
+        17.5,
+        26.0
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "ae0fb0b780c0dce3eeef4e145c813ff5749bfa3e9fd672090866ac9c8c18efc5",
+      "id": "ae0fb0b780c0dce3eeef4e145c813ff5749bfa3e9fd672090866ac9c8c18efc5:1",
+      "logits": [
+        28.25,
+        20.625,
+        18.875,
+        25.375
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "ae0fb0b780c0dce3eeef4e145c813ff5749bfa3e9fd672090866ac9c8c18efc5",
+      "id": "ae0fb0b780c0dce3eeef4e145c813ff5749bfa3e9fd672090866ac9c8c18efc5:2",
+      "logits": [
+        26.625,
+        17.5,
+        18.25,
+        25.25
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "ae0fb0b780c0dce3eeef4e145c813ff5749bfa3e9fd672090866ac9c8c18efc5",
+      "id": "ae0fb0b780c0dce3eeef4e145c813ff5749bfa3e9fd672090866ac9c8c18efc5:3",
+      "logits": [
+        25.0,
+        18.0,
+        15.75,
+        21.875
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "37230617974dcf9d15f5b4c16b3e519c0b40a92f902156b738fad1f04b8069de",
+      "id": "37230617974dcf9d15f5b4c16b3e519c0b40a92f902156b738fad1f04b8069de:0",
+      "logits": [
+        11.875,
+        16.875,
+        26.0,
+        18.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "37230617974dcf9d15f5b4c16b3e519c0b40a92f902156b738fad1f04b8069de",
+      "id": "37230617974dcf9d15f5b4c16b3e519c0b40a92f902156b738fad1f04b8069de:1",
+      "logits": [
+        14.75,
+        14.125,
+        17.0,
+        31.375
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "37230617974dcf9d15f5b4c16b3e519c0b40a92f902156b738fad1f04b8069de",
+      "id": "37230617974dcf9d15f5b4c16b3e519c0b40a92f902156b738fad1f04b8069de:2",
+      "logits": [
+        14.9375,
+        15.9375,
+        17.25,
+        31.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "37230617974dcf9d15f5b4c16b3e519c0b40a92f902156b738fad1f04b8069de",
+      "id": "37230617974dcf9d15f5b4c16b3e519c0b40a92f902156b738fad1f04b8069de:3",
+      "logits": [
+        14.625,
+        13.3125,
+        31.375,
+        23.875
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "18046c00737636776b8ddfb7155ae8c2465983a6730784d0bac026eb7d67c61e",
+      "id": "18046c00737636776b8ddfb7155ae8c2465983a6730784d0bac026eb7d67c61e:0",
+      "logits": [
+        14.3125,
+        19.0,
+        27.75,
+        20.25
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "18046c00737636776b8ddfb7155ae8c2465983a6730784d0bac026eb7d67c61e",
+      "id": "18046c00737636776b8ddfb7155ae8c2465983a6730784d0bac026eb7d67c61e:1",
+      "logits": [
+        13.8125,
+        14.0,
+        14.375,
+        28.75
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "18046c00737636776b8ddfb7155ae8c2465983a6730784d0bac026eb7d67c61e",
+      "id": "18046c00737636776b8ddfb7155ae8c2465983a6730784d0bac026eb7d67c61e:2",
+      "logits": [
+        14.0625,
+        32.0,
+        19.75,
+        19.375
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "18046c00737636776b8ddfb7155ae8c2465983a6730784d0bac026eb7d67c61e",
+      "id": "18046c00737636776b8ddfb7155ae8c2465983a6730784d0bac026eb7d67c61e:3",
+      "logits": [
+        14.9375,
+        14.625,
+        31.75,
+        23.625
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "1cd65f3f778043978488b7417f06c6f46d3f413fc0882891ad3c0f28f07026a5",
+      "id": "1cd65f3f778043978488b7417f06c6f46d3f413fc0882891ad3c0f28f07026a5:0",
+      "logits": [
+        14.3125,
+        31.0,
+        18.125,
+        17.625
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "1cd65f3f778043978488b7417f06c6f46d3f413fc0882891ad3c0f28f07026a5",
+      "id": "1cd65f3f778043978488b7417f06c6f46d3f413fc0882891ad3c0f28f07026a5:1",
+      "logits": [
+        14.1875,
+        23.125,
+        27.75,
+        20.625
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "1cd65f3f778043978488b7417f06c6f46d3f413fc0882891ad3c0f28f07026a5",
+      "id": "1cd65f3f778043978488b7417f06c6f46d3f413fc0882891ad3c0f28f07026a5:2",
+      "logits": [
+        28.875,
+        22.25,
+        15.875,
+        20.875
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "1cd65f3f778043978488b7417f06c6f46d3f413fc0882891ad3c0f28f07026a5",
+      "id": "1cd65f3f778043978488b7417f06c6f46d3f413fc0882891ad3c0f28f07026a5:3",
+      "logits": [
+        15.0,
+        14.8125,
+        28.75,
+        24.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "25bd88c9a286fb5ffda28eb58cbb8a069046e879ecb67d126ce4bd2deb4bd1a9",
+      "id": "25bd88c9a286fb5ffda28eb58cbb8a069046e879ecb67d126ce4bd2deb4bd1a9:0",
+      "logits": [
+        22.0,
+        20.5,
+        21.75,
+        20.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "25bd88c9a286fb5ffda28eb58cbb8a069046e879ecb67d126ce4bd2deb4bd1a9",
+      "id": "25bd88c9a286fb5ffda28eb58cbb8a069046e879ecb67d126ce4bd2deb4bd1a9:1",
+      "logits": [
+        12.9375,
+        15.875,
+        14.6875,
+        29.25
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "25bd88c9a286fb5ffda28eb58cbb8a069046e879ecb67d126ce4bd2deb4bd1a9",
+      "id": "25bd88c9a286fb5ffda28eb58cbb8a069046e879ecb67d126ce4bd2deb4bd1a9:2",
+      "logits": [
+        10.625,
+        29.5,
+        19.375,
+        20.0
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "25bd88c9a286fb5ffda28eb58cbb8a069046e879ecb67d126ce4bd2deb4bd1a9",
+      "id": "25bd88c9a286fb5ffda28eb58cbb8a069046e879ecb67d126ce4bd2deb4bd1a9:3",
+      "logits": [
+        10.875,
+        21.375,
+        14.8125,
+        13.375
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "3ee05fb5b74c6d8582c7ed501d2bded5e50c21e0c701425477b5493c1a593d33",
+      "id": "3ee05fb5b74c6d8582c7ed501d2bded5e50c21e0c701425477b5493c1a593d33:0",
+      "logits": [
+        16.0,
+        33.0,
+        22.375,
+        20.25
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "3ee05fb5b74c6d8582c7ed501d2bded5e50c21e0c701425477b5493c1a593d33",
+      "id": "3ee05fb5b74c6d8582c7ed501d2bded5e50c21e0c701425477b5493c1a593d33:1",
+      "logits": [
+        15.3125,
+        18.375,
+        30.75,
+        20.75
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "3ee05fb5b74c6d8582c7ed501d2bded5e50c21e0c701425477b5493c1a593d33",
+      "id": "3ee05fb5b74c6d8582c7ed501d2bded5e50c21e0c701425477b5493c1a593d33:2",
+      "logits": [
+        30.375,
+        24.25,
+        19.0,
+        20.75
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "3ee05fb5b74c6d8582c7ed501d2bded5e50c21e0c701425477b5493c1a593d33",
+      "id": "3ee05fb5b74c6d8582c7ed501d2bded5e50c21e0c701425477b5493c1a593d33:3",
+      "logits": [
+        13.0625,
+        23.375,
+        15.6875,
+        29.75
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "ee1add8470efe426c14afedfc404817d8962c395b819a609a8059cbb59d66c98",
+      "id": "ee1add8470efe426c14afedfc404817d8962c395b819a609a8059cbb59d66c98:0",
+      "logits": [
+        31.75,
+        25.875,
+        20.25,
+        21.5
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "ee1add8470efe426c14afedfc404817d8962c395b819a609a8059cbb59d66c98",
+      "id": "ee1add8470efe426c14afedfc404817d8962c395b819a609a8059cbb59d66c98:1",
+      "logits": [
+        13.9375,
+        16.0,
+        16.875,
+        31.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "ee1add8470efe426c14afedfc404817d8962c395b819a609a8059cbb59d66c98",
+      "id": "ee1add8470efe426c14afedfc404817d8962c395b819a609a8059cbb59d66c98:2",
+      "logits": [
+        30.625,
+        23.25,
+        20.875,
+        21.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "ee1add8470efe426c14afedfc404817d8962c395b819a609a8059cbb59d66c98",
+      "id": "ee1add8470efe426c14afedfc404817d8962c395b819a609a8059cbb59d66c98:3",
+      "logits": [
+        13.9375,
+        30.0,
+        16.0,
+        16.375
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "32dd3b657ce78454a32a8482a9ca8fdaa0911679b8622778508c7d1f6ec9fad1",
+      "id": "32dd3b657ce78454a32a8482a9ca8fdaa0911679b8622778508c7d1f6ec9fad1:0",
+      "logits": [
+        13.625,
+        16.75,
+        29.375,
+        23.875
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "32dd3b657ce78454a32a8482a9ca8fdaa0911679b8622778508c7d1f6ec9fad1",
+      "id": "32dd3b657ce78454a32a8482a9ca8fdaa0911679b8622778508c7d1f6ec9fad1:1",
+      "logits": [
+        13.25,
+        18.875,
+        29.5,
+        16.25
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "32dd3b657ce78454a32a8482a9ca8fdaa0911679b8622778508c7d1f6ec9fad1",
+      "id": "32dd3b657ce78454a32a8482a9ca8fdaa0911679b8622778508c7d1f6ec9fad1:2",
+      "logits": [
+        14.25,
+        21.125,
+        13.25,
+        28.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "32dd3b657ce78454a32a8482a9ca8fdaa0911679b8622778508c7d1f6ec9fad1",
+      "id": "32dd3b657ce78454a32a8482a9ca8fdaa0911679b8622778508c7d1f6ec9fad1:3",
+      "logits": [
+        10.6875,
+        17.375,
+        15.5625,
+        27.875
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "206749dd7f317edf74a9be6cc0bcefc711264ac10a79a9ce3769e8130520cffd",
+      "id": "206749dd7f317edf74a9be6cc0bcefc711264ac10a79a9ce3769e8130520cffd:0",
+      "logits": [
+        13.625,
+        30.375,
+        20.0,
+        18.75
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "206749dd7f317edf74a9be6cc0bcefc711264ac10a79a9ce3769e8130520cffd",
+      "id": "206749dd7f317edf74a9be6cc0bcefc711264ac10a79a9ce3769e8130520cffd:1",
+      "logits": [
+        14.6875,
+        22.5,
+        30.5,
+        21.875
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "206749dd7f317edf74a9be6cc0bcefc711264ac10a79a9ce3769e8130520cffd",
+      "id": "206749dd7f317edf74a9be6cc0bcefc711264ac10a79a9ce3769e8130520cffd:2",
+      "logits": [
+        16.5,
+        27.5,
+        19.875,
+        20.375
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "206749dd7f317edf74a9be6cc0bcefc711264ac10a79a9ce3769e8130520cffd",
+      "id": "206749dd7f317edf74a9be6cc0bcefc711264ac10a79a9ce3769e8130520cffd:3",
+      "logits": [
+        27.625,
+        22.375,
+        17.5,
+        21.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "117a53bc966477b89a8874346464b539f6e304481bc02668e39111cda0ce0881",
+      "id": "117a53bc966477b89a8874346464b539f6e304481bc02668e39111cda0ce0881:0",
+      "logits": [
+        15.4375,
+        15.5625,
+        15.75,
+        30.25
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "117a53bc966477b89a8874346464b539f6e304481bc02668e39111cda0ce0881",
+      "id": "117a53bc966477b89a8874346464b539f6e304481bc02668e39111cda0ce0881:1",
+      "logits": [
+        14.4375,
+        15.875,
+        29.625,
+        22.875
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "117a53bc966477b89a8874346464b539f6e304481bc02668e39111cda0ce0881",
+      "id": "117a53bc966477b89a8874346464b539f6e304481bc02668e39111cda0ce0881:2",
+      "logits": [
+        14.375,
+        25.375,
+        29.0,
+        18.5
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "117a53bc966477b89a8874346464b539f6e304481bc02668e39111cda0ce0881",
+      "id": "117a53bc966477b89a8874346464b539f6e304481bc02668e39111cda0ce0881:3",
+      "logits": [
+        14.5625,
+        15.625,
+        16.25,
+        29.375
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "c4779368bb9dcc1fc63f564f4e3614031c8446e09ea716c6c12414ae5ae1dd71",
+      "id": "c4779368bb9dcc1fc63f564f4e3614031c8446e09ea716c6c12414ae5ae1dd71:0",
+      "logits": [
+        17.625,
+        17.875,
+        30.875,
+        23.25
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "c4779368bb9dcc1fc63f564f4e3614031c8446e09ea716c6c12414ae5ae1dd71",
+      "id": "c4779368bb9dcc1fc63f564f4e3614031c8446e09ea716c6c12414ae5ae1dd71:1",
+      "logits": [
+        12.3125,
+        13.0,
+        28.0,
+        20.25
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "c4779368bb9dcc1fc63f564f4e3614031c8446e09ea716c6c12414ae5ae1dd71",
+      "id": "c4779368bb9dcc1fc63f564f4e3614031c8446e09ea716c6c12414ae5ae1dd71:2",
+      "logits": [
+        23.625,
+        19.0,
+        18.0,
+        18.0
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "c4779368bb9dcc1fc63f564f4e3614031c8446e09ea716c6c12414ae5ae1dd71",
+      "id": "c4779368bb9dcc1fc63f564f4e3614031c8446e09ea716c6c12414ae5ae1dd71:3",
+      "logits": [
+        14.6875,
+        29.125,
+        17.0,
+        18.125
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "62bc9f01b405f2de77c477b3d367cc038ffc762b5763a7dc44b1e8a6362bb673",
+      "id": "62bc9f01b405f2de77c477b3d367cc038ffc762b5763a7dc44b1e8a6362bb673:0",
+      "logits": [
+        12.3125,
+        28.125,
+        16.25,
+        17.0
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "62bc9f01b405f2de77c477b3d367cc038ffc762b5763a7dc44b1e8a6362bb673",
+      "id": "62bc9f01b405f2de77c477b3d367cc038ffc762b5763a7dc44b1e8a6362bb673:1",
+      "logits": [
+        14.25,
+        19.25,
+        30.875,
+        20.0
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "62bc9f01b405f2de77c477b3d367cc038ffc762b5763a7dc44b1e8a6362bb673",
+      "id": "62bc9f01b405f2de77c477b3d367cc038ffc762b5763a7dc44b1e8a6362bb673:2",
+      "logits": [
+        12.8125,
+        15.375,
+        30.125,
+        19.375
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "62bc9f01b405f2de77c477b3d367cc038ffc762b5763a7dc44b1e8a6362bb673",
+      "id": "62bc9f01b405f2de77c477b3d367cc038ffc762b5763a7dc44b1e8a6362bb673:3",
+      "logits": [
+        13.5,
+        28.25,
+        30.75,
+        18.25
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "d63c7e8fe884a9caa09eb4a02f74889afbf4bd497aade4c9a1171b9314027e89",
+      "id": "d63c7e8fe884a9caa09eb4a02f74889afbf4bd497aade4c9a1171b9314027e89:0",
+      "logits": [
+        14.25,
+        14.0,
+        14.9375,
+        31.875
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "d63c7e8fe884a9caa09eb4a02f74889afbf4bd497aade4c9a1171b9314027e89",
+      "id": "d63c7e8fe884a9caa09eb4a02f74889afbf4bd497aade4c9a1171b9314027e89:1",
+      "logits": [
+        29.0,
+        16.625,
+        18.875,
+        21.25
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "d63c7e8fe884a9caa09eb4a02f74889afbf4bd497aade4c9a1171b9314027e89",
+      "id": "d63c7e8fe884a9caa09eb4a02f74889afbf4bd497aade4c9a1171b9314027e89:2",
+      "logits": [
+        18.0,
+        29.875,
+        17.75,
+        21.875
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "d63c7e8fe884a9caa09eb4a02f74889afbf4bd497aade4c9a1171b9314027e89",
+      "id": "d63c7e8fe884a9caa09eb4a02f74889afbf4bd497aade4c9a1171b9314027e89:3",
+      "logits": [
+        27.75,
+        22.875,
+        18.625,
+        21.375
+      ],
+      "sku": 1,
+      "type": "S"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "a5e016673c78c6beff9bfd8496b391fe35967ee513360211cf704b2edd612c04",
+      "id": "a5e016673c78c6beff9bfd8496b391fe35967ee513360211cf704b2edd612c04:0",
+      "logits": [
+        16.375,
+        32.0,
+        22.0,
+        19.75
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "a5e016673c78c6beff9bfd8496b391fe35967ee513360211cf704b2edd612c04",
+      "id": "a5e016673c78c6beff9bfd8496b391fe35967ee513360211cf704b2edd612c04:1",
+      "logits": [
+        31.0,
+        21.875,
+        25.625,
+        21.375
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "a5e016673c78c6beff9bfd8496b391fe35967ee513360211cf704b2edd612c04",
+      "id": "a5e016673c78c6beff9bfd8496b391fe35967ee513360211cf704b2edd612c04:2",
+      "logits": [
+        13.75,
+        24.625,
+        17.625,
+        29.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "a5e016673c78c6beff9bfd8496b391fe35967ee513360211cf704b2edd612c04",
+      "id": "a5e016673c78c6beff9bfd8496b391fe35967ee513360211cf704b2edd612c04:3",
+      "logits": [
+        14.125,
+        17.625,
+        20.0,
+        28.25
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "113c579e8822eebb1a8e4a756001728442c7501c2573f8cbaaa170a3fb7162cb",
+      "id": "113c579e8822eebb1a8e4a756001728442c7501c2573f8cbaaa170a3fb7162cb:0",
+      "logits": [
+        29.875,
+        23.625,
+        19.875,
+        19.375
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "113c579e8822eebb1a8e4a756001728442c7501c2573f8cbaaa170a3fb7162cb",
+      "id": "113c579e8822eebb1a8e4a756001728442c7501c2573f8cbaaa170a3fb7162cb:1",
+      "logits": [
+        14.75,
+        29.875,
+        18.5,
+        19.625
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "113c579e8822eebb1a8e4a756001728442c7501c2573f8cbaaa170a3fb7162cb",
+      "id": "113c579e8822eebb1a8e4a756001728442c7501c2573f8cbaaa170a3fb7162cb:2",
+      "logits": [
+        12.0625,
+        30.0,
+        19.125,
+        18.875
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "113c579e8822eebb1a8e4a756001728442c7501c2573f8cbaaa170a3fb7162cb",
+      "id": "113c579e8822eebb1a8e4a756001728442c7501c2573f8cbaaa170a3fb7162cb:3",
+      "logits": [
+        16.625,
+        22.75,
+        30.75,
+        21.875
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "31f8f54b34aa29354bd0cb3f5ba1e22e9f7e8845c3c3409a2d0b8ff3572bfbd7",
+      "id": "31f8f54b34aa29354bd0cb3f5ba1e22e9f7e8845c3c3409a2d0b8ff3572bfbd7:0",
+      "logits": [
+        16.25,
+        15.9375,
+        16.75,
+        32.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "31f8f54b34aa29354bd0cb3f5ba1e22e9f7e8845c3c3409a2d0b8ff3572bfbd7",
+      "id": "31f8f54b34aa29354bd0cb3f5ba1e22e9f7e8845c3c3409a2d0b8ff3572bfbd7:1",
+      "logits": [
+        14.6875,
+        31.375,
+        19.625,
+        17.875
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "31f8f54b34aa29354bd0cb3f5ba1e22e9f7e8845c3c3409a2d0b8ff3572bfbd7",
+      "id": "31f8f54b34aa29354bd0cb3f5ba1e22e9f7e8845c3c3409a2d0b8ff3572bfbd7:2",
+      "logits": [
+        28.75,
+        19.0,
+        18.25,
+        25.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "31f8f54b34aa29354bd0cb3f5ba1e22e9f7e8845c3c3409a2d0b8ff3572bfbd7",
+      "id": "31f8f54b34aa29354bd0cb3f5ba1e22e9f7e8845c3c3409a2d0b8ff3572bfbd7:3",
+      "logits": [
+        13.1875,
+        15.25,
+        14.875,
+        27.5
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "694b824dadcfaed367109a4a81b01edd7ce6592b43c8a4304bc0c61ad1bdfc6a",
+      "id": "694b824dadcfaed367109a4a81b01edd7ce6592b43c8a4304bc0c61ad1bdfc6a:0",
+      "logits": [
+        29.0,
+        20.75,
+        18.875,
+        21.875
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "694b824dadcfaed367109a4a81b01edd7ce6592b43c8a4304bc0c61ad1bdfc6a",
+      "id": "694b824dadcfaed367109a4a81b01edd7ce6592b43c8a4304bc0c61ad1bdfc6a:1",
+      "logits": [
+        14.375,
+        15.75,
+        28.375,
+        21.0
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "694b824dadcfaed367109a4a81b01edd7ce6592b43c8a4304bc0c61ad1bdfc6a",
+      "id": "694b824dadcfaed367109a4a81b01edd7ce6592b43c8a4304bc0c61ad1bdfc6a:2",
+      "logits": [
+        15.25,
+        33.0,
+        19.375,
+        19.25
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "694b824dadcfaed367109a4a81b01edd7ce6592b43c8a4304bc0c61ad1bdfc6a",
+      "id": "694b824dadcfaed367109a4a81b01edd7ce6592b43c8a4304bc0c61ad1bdfc6a:3",
+      "logits": [
+        11.875,
+        16.875,
+        13.125,
+        26.375
+      ],
+      "sku": 1,
+      "type": "J"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "fb745dbcfeaf00907199106eaf6f23c646f4a7873c082b843c4387f4ad04d401",
+      "id": "fb745dbcfeaf00907199106eaf6f23c646f4a7873c082b843c4387f4ad04d401:0",
+      "logits": [
+        14.9375,
+        17.25,
+        33.0,
+        19.375
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "fb745dbcfeaf00907199106eaf6f23c646f4a7873c082b843c4387f4ad04d401",
+      "id": "fb745dbcfeaf00907199106eaf6f23c646f4a7873c082b843c4387f4ad04d401:1",
+      "logits": [
+        13.125,
+        20.75,
+        26.5,
+        15.75
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "fb745dbcfeaf00907199106eaf6f23c646f4a7873c082b843c4387f4ad04d401",
+      "id": "fb745dbcfeaf00907199106eaf6f23c646f4a7873c082b843c4387f4ad04d401:2",
+      "logits": [
+        18.375,
+        17.0,
+        32.75,
+        23.125
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "fb745dbcfeaf00907199106eaf6f23c646f4a7873c082b843c4387f4ad04d401",
+      "id": "fb745dbcfeaf00907199106eaf6f23c646f4a7873c082b843c4387f4ad04d401:3",
+      "logits": [
+        13.8125,
+        21.25,
+        16.375,
+        31.125
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "aa11b03a2255533e6a0e1365108ac935850b0190f86aa9bc83afd700b3434078",
+      "id": "aa11b03a2255533e6a0e1365108ac935850b0190f86aa9bc83afd700b3434078:0",
+      "logits": [
+        17.375,
+        17.25,
+        14.5625,
+        31.75
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "aa11b03a2255533e6a0e1365108ac935850b0190f86aa9bc83afd700b3434078",
+      "id": "aa11b03a2255533e6a0e1365108ac935850b0190f86aa9bc83afd700b3434078:1",
+      "logits": [
+        10.6875,
+        15.9375,
+        14.4375,
+        27.375
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "aa11b03a2255533e6a0e1365108ac935850b0190f86aa9bc83afd700b3434078",
+      "id": "aa11b03a2255533e6a0e1365108ac935850b0190f86aa9bc83afd700b3434078:2",
+      "logits": [
+        30.5,
+        21.0,
+        15.75,
+        21.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "aa11b03a2255533e6a0e1365108ac935850b0190f86aa9bc83afd700b3434078",
+      "id": "aa11b03a2255533e6a0e1365108ac935850b0190f86aa9bc83afd700b3434078:3",
+      "logits": [
+        10.625,
+        28.0,
+        16.375,
+        21.375
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "4197e30550ecf6c7f77b93bd0c0e83b6cff1d9007101d11eada409ca36d67ef4",
+      "id": "4197e30550ecf6c7f77b93bd0c0e83b6cff1d9007101d11eada409ca36d67ef4:0",
+      "logits": [
+        12.9375,
+        14.6875,
+        15.9375,
+        29.25
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "4197e30550ecf6c7f77b93bd0c0e83b6cff1d9007101d11eada409ca36d67ef4",
+      "id": "4197e30550ecf6c7f77b93bd0c0e83b6cff1d9007101d11eada409ca36d67ef4:1",
+      "logits": [
+        11.8125,
+        14.8125,
+        14.5,
+        27.75
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "4197e30550ecf6c7f77b93bd0c0e83b6cff1d9007101d11eada409ca36d67ef4",
+      "id": "4197e30550ecf6c7f77b93bd0c0e83b6cff1d9007101d11eada409ca36d67ef4:2",
+      "logits": [
+        11.6875,
+        22.5,
+        29.625,
+        20.75
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 3,
+      "exact": 1,
+      "group": "4197e30550ecf6c7f77b93bd0c0e83b6cff1d9007101d11eada409ca36d67ef4",
+      "id": "4197e30550ecf6c7f77b93bd0c0e83b6cff1d9007101d11eada409ca36d67ef4:3",
+      "logits": [
+        11.5,
+        14.9375,
+        13.8125,
+        28.25
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "ba3da9d2cd4ec75ec99e0ec4a90b6e0d28fc739c313e5e313b8030e251cb5486",
+      "id": "ba3da9d2cd4ec75ec99e0ec4a90b6e0d28fc739c313e5e313b8030e251cb5486:0",
+      "logits": [
+        28.125,
+        20.625,
+        17.875,
+        27.0
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 1,
+      "exact": 1,
+      "group": "ba3da9d2cd4ec75ec99e0ec4a90b6e0d28fc739c313e5e313b8030e251cb5486",
+      "id": "ba3da9d2cd4ec75ec99e0ec4a90b6e0d28fc739c313e5e313b8030e251cb5486:1",
+      "logits": [
+        13.6875,
+        32.5,
+        20.375,
+        19.5
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 0,
+      "exact": 1,
+      "group": "ba3da9d2cd4ec75ec99e0ec4a90b6e0d28fc739c313e5e313b8030e251cb5486",
+      "id": "ba3da9d2cd4ec75ec99e0ec4a90b6e0d28fc739c313e5e313b8030e251cb5486:2",
+      "logits": [
+        29.875,
+        25.5,
+        28.25,
+        26.625
+      ],
+      "sku": 1,
+      "type": "C"
+    },
+    {
+      "choice": 2,
+      "exact": 1,
+      "group": "ba3da9d2cd4ec75ec99e0ec4a90b6e0d28fc739c313e5e313b8030e251cb5486",
+      "id": "ba3da9d2cd4ec75ec99e0ec4a90b6e0d28fc739c313e5e313b8030e251cb5486:3",
+      "logits": [
+        16.125,
+        18.5,
+        32.75,
+        21.625
+      ],
+      "sku": 1,
+      "type": "C"
+    }
+  ],
+  "tokenizer_sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+  "torch": "2.9.0+cu128",
+  "transformers": "5.27.1"
+}

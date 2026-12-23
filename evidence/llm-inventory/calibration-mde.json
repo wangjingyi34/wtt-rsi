@@ -1,0 +1,50 @@
+{
+  "benchmark_sha256": "8bad86f8dace6a20ef5a115871a8fa503cbbd7ecbc5c21944d687e220f5434f7",
+  "is_deployment": false,
+  "judge_capture_sha256": "8f1d53166a1f4321b1cd82f53d25f11e3a22560325943ce43b80136750aa624a",
+  "kind": "calibration_only_inventory_mde",
+  "method": "paired grouped bootstrap, median-centred noise and two-sided 5% critical value",
+  "pilot_groups": 36,
+  "pilot_records": 144,
+  "power_target": 0.8,
+  "sample_sizes": [
+    {
+      "cutoff": 0.029478211530856266,
+      "mde_abs": {
+        "negative": 0.043,
+        "positive": 0.042
+      },
+      "n_groups": 36,
+      "valid_bootstrap_replicates": 2000
+    },
+    {
+      "cutoff": 0.016834870514219467,
+      "mde_abs": {
+        "negative": 0.024,
+        "positive": 0.025
+      },
+      "n_groups": 100,
+      "valid_bootstrap_replicates": 2000
+    },
+    {
+      "cutoff": 0.010962695815589018,
+      "mde_abs": {
+        "negative": 0.016,
+        "positive": 0.016
+      },
+      "n_groups": 250,
+      "valid_bootstrap_replicates": 2000
+    },
+    {
+      "cutoff": 0.007533979169055005,
+      "mde_abs": {
+        "negative": 0.011,
+        "positive": 0.011
+      },
+      "n_groups": 500,
+      "valid_bootstrap_replicates": 2000
+    }
+  ],
+  "source_sha256": "9d500a3df334de4aabb27cc0f3a6e3c337e6ce51b0ff66b94db349ecb903a43b",
+  "threshold": 0.69
+}

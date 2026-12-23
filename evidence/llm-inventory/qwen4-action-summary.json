@@ -1,0 +1,33 @@
+{
+  "base_capture_sha256": "a68b566edc5a83d47418ace5c18306e35bf791c84ea4d70a515588b79f906f3e",
+  "ci95": [
+    0.2638888888888889,
+    0.4305555555555556
+  ],
+  "groups": 36,
+  "is_deployment": false,
+  "kind": "controlled_inventory_qwen4_comparison",
+  "paired_difference": 0.3472222222222222,
+  "qwen2_5_exact": 91,
+  "qwen4_capture_sha256": "3a98b187b6657714b5b2a824c2de5c9267113afde20c7d656530382184b157a3",
+  "qwen4_exact": 141,
+  "total": 144,
+  "types": {
+    "C": {
+      "qwen2_5": 26,
+      "qwen4": 48,
+      "total": 48
+    },
+    "J": {
+      "qwen2_5": 31,
+      "qwen4": 47,
+      "total": 48
+    },
+    "S": {
+      "qwen2_5": 34,
+      "qwen4": 46,
+      "total": 48
+    }
+  },
+  "verifier_sha256": "6e297a930668338ef58cf27eb53ce4a5c809b0100e496bb3de9053adb5600ab1"
+}

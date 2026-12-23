@@ -63,6 +63,61 @@ Upstream APB input is fetched by revision with recorded digests. The
 repository packages evaluation code and numeric results without original
 APB conversation text. Refer to the upstream project for original data.
 
+## Calibration-only precision simulation
+
+The paired group bootstrap uses the inventory calibration split to estimate
+the detectable absolute difference in Kendall rank correlation between GATES
+and Tree-mean. Its estimates are conditional on the calibration population
+and an additive shift model. Deployment power needs an independent human
+pilot and its preregistered multiplicity adjustment.
+
+```sh
+python -m experiments.inventory_mde benchmark/inventory-weighted-v1 \
+  /tmp/wtt-v4/judge.json --output /tmp/wtt-v4/calibration-mde.json
+```
+
+## Official Qwen4 policy reference
+
+The optional reference uses Qwen4-35B-A3B with official BF16 weights, its
+`tokenizer-compat/` files and Transformers 5.27.1. It evaluates the same
+four choices on 144 public synthetic held-out inventory states. The
+recorded run used two RTX 6000D GPUs, explicit per-device memory caps, and
+CPU weight offload. Provision host memory for the full weights and validate
+headroom on shared GPUs before starting. The model runs offline using the
+local release files, and uses a PyTorch MoE path and no optional fused
+kernels. Measurements describe the recorded runtime.
+
+```sh
+HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=0,1 \
+  python -m experiments.qwen4_inventory benchmark/inventory-weighted-v1 \
+  /path/to/Qwen4-35B-A3B --caps 47 13 --batch 4 \
+  --output /tmp/wtt-v4/qwen4-action-test.json
+python -m experiments.verify_qwen4_inventory benchmark/inventory-weighted-v1 \
+  /tmp/wtt-v4/qwen4-action-test.json /tmp/wtt-v4/actor.json \
+  --output /tmp/wtt-v4/qwen4-action-summary.json
+```
+
+### Qwen4 matched composition, post-training and replay
+
+Capture held-out, calibration and training logits and frozen features.
+The same command captures matched constituent queries. Reuse the original
+judge capture for scoring, so the replicated experimental portions here are
+actor composition, output-head adaptation and curriculum replay.
+
+```sh
+HF_HUB_OFFLINE=1 CUDA_VISIBLE_DEVICES=0,1 \
+  python -m experiments.qwen4_full_capture benchmark/inventory-weighted-v1 \
+  /path/to/Qwen4-35B-A3B --caps 47 13 --batch 8 \
+  --output /tmp/wtt-v4/qwen4-full-actor.json
+python -m experiments.inventory_llm_suite benchmark/inventory-weighted-v1 \
+  --actor /tmp/wtt-v4/qwen4-full-actor.json --judge /tmp/wtt-v4/judge.json \
+  --output /tmp/wtt-v4/qwen4-full-report.json
+```
+
+The archived full capture and scoring-only run use different batch sizes
+and request different model outputs, so their option choices may differ.
+The published checkpoint file digests are in `qwen4-release-files.json`.
+
 ## Attention LoRA on CUDA
 
 Use a CUDA PyTorch environment with a compatible Transformers release. The

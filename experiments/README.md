@@ -96,3 +96,22 @@ On the 144 test states, exact successes for seeds 13, 29 and 47 were 144/143/144
 (gated plus shaping). The outcome reward is an oracle control. All four trained
 arms end near the candidate-set ceiling on these states. The bandit is a reward
 interface diagnostic and uses no LLM or operational data.
+
+## Production E1 rating-file audit
+
+Install `krippendorff==0.8.2` in the evaluation environment. Provide the
+approved frozen roster CSV with `blind_sample_id,split,type` and the three
+independent raters' CSV with
+`blind_sample_id,rater_id,score_1_5,rubric_version`. Use pseudonyms and
+keep these files on the evaluation side. Verify the coverage and rubric
+version before using the median ranks. The receipt gives ordinal agreement
+overall within each split and by S/J/C subtype. Under the production
+protocol, agreement below 0.70 triggers rubric review and an independent
+replication sample. Document the rater independence separately.
+
+```sh
+python -m experiments.production_blind_ratings /approved/roster.csv \
+  /approved/ratings.csv --rubric-version v1 --output /approved/rating-audit.json
+```
+
+[Ordinal agreement implementation](https://github.com/pln-fing-udelar/fast-krippendorff)
