@@ -46,3 +46,10 @@ The draft's older single-seed simulator is retained as a historical diagnostic.
 The paired experiments above use separate calibration and held-out probe draws.
 
 See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff) for reuse and citation.
+
+## Language-model study
+
+[Controlled E1–E7 reproduction](experiments/INVENTORY-LLM.md) adds real
+Qwen model judgments, matched task granularity, output-head adaptation,
+ten-round replay, attribution, cost, and public APB transfer. It preserves
+the separation between controlled evidence and production deployment results.
