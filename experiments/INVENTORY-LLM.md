@@ -94,3 +94,19 @@ CUDA_VISIBLE_DEVICES=0 python -m experiments.replay_cuda_lora \
     benchmark/inventory-weighted-v1 /path/to/Qwen2.5-0.5B-Instruct /tmp/wtt-cuda \
     --output /tmp/wtt-cuda/checkpoint-replay.json
 ```
+
+### Run all CUDA curriculum arms
+
+The CUDA curriculum starts from each saved supervised adapter. Each seed
+executes all six variants for ten rounds on the same group-held-out benchmark.
+Use one CUDA device per worker.
+
+```sh
+for seed in 13 29 47; do
+  CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+    python -m experiments.inventory_cuda_replay benchmark/inventory-weighted-v1 \
+    /path/to/Qwen2.5-0.5B-Instruct /tmp/wtt-cuda --seed "$seed"
+done
+python -m experiments.verify_cuda_curriculum benchmark/inventory-weighted-v1 \
+    /tmp/wtt-cuda --summary /tmp/wtt-cuda/curriculum-summary.json
+```
