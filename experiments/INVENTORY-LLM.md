@@ -62,3 +62,35 @@ The production experiment uses a different evidence class and manifest.
 Upstream APB input is fetched by revision with recorded digests. The
 repository packages evaluation code and numeric results without original
 APB conversation text. Refer to the upstream project for original data.
+
+## Attention LoRA on CUDA
+
+Use a CUDA PyTorch environment with a compatible Transformers release. The
+recorded run used torch 2.9.0+cu128 and Transformers 5.27.1. Select one visible
+GPU per worker. Retain seed-specific reports and adapter files on a shared
+research directory.
+
+```sh
+for seed in 13 29 47; do
+  CUDA_VISIBLE_DEVICES=0 CUBLAS_WORKSPACE_CONFIG=:4096:8 \
+    python -m experiments.inventory_cuda_lora benchmark/inventory-weighted-v1 \
+    --model /path/to/Qwen2.5-0.5B-Instruct --seed "$seed" \
+    --checkpoints /tmp/wtt-cuda/adapters \
+    --output "/tmp/wtt-cuda/cuda-lora-$seed.json"
+done
+python -m experiments.verify_cuda_lora benchmark/inventory-weighted-v1 /tmp/wtt-cuda \
+    --summary /tmp/wtt-cuda/summary.json
+```
+
+The LoRA replication changes query/value projections in the last four
+layers. It preserves the constrained four-option objective and fixed oracle.
+Complete CUDA reports and adapter hashes support independent checkpoint replay.
+
+Reload saved adapters in a fresh process to compare every held-out action
+outcome against the recorded evaluation.
+
+```sh
+CUDA_VISIBLE_DEVICES=0 python -m experiments.replay_cuda_lora \
+    benchmark/inventory-weighted-v1 /path/to/Qwen2.5-0.5B-Instruct /tmp/wtt-cuda \
+    --output /tmp/wtt-cuda/checkpoint-replay.json
+```

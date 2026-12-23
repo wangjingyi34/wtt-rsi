@@ -1,0 +1,84 @@
+{
+  "kind": "frozen_checkpoint_reloaded_cuda",
+  "is_deployment": false,
+  "gpu": "NVIDIA RTX 6000D",
+  "episode_level_match": true,
+  "recipes": [
+    [
+      13,
+      "SFT",
+      101
+    ],
+    [
+      13,
+      "binary-outcome",
+      132
+    ],
+    [
+      13,
+      "flat-proxy",
+      105
+    ],
+    [
+      13,
+      "gated-plus-shaping",
+      114
+    ],
+    [
+      13,
+      "gated-score",
+      106
+    ],
+    [
+      29,
+      "SFT",
+      105
+    ],
+    [
+      29,
+      "binary-outcome",
+      129
+    ],
+    [
+      29,
+      "flat-proxy",
+      117
+    ],
+    [
+      29,
+      "gated-plus-shaping",
+      116
+    ],
+    [
+      29,
+      "gated-score",
+      114
+    ],
+    [
+      47,
+      "SFT",
+      100
+    ],
+    [
+      47,
+      "binary-outcome",
+      127
+    ],
+    [
+      47,
+      "flat-proxy",
+      110
+    ],
+    [
+      47,
+      "gated-plus-shaping",
+      115
+    ],
+    [
+      47,
+      "gated-score",
+      109
+    ]
+  ],
+  "replay_source_sha256": "7b3f1b79f9d97c1ba21b4bd181c80432b620e655c5eaa6352ce570a7b96f312b"
+}

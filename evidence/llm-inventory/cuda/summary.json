@@ -1,0 +1,52 @@
+{
+  "is_deployment": false,
+  "kind": "controlled_cuda_lora_summary",
+  "seed_record_sha256": {
+    "cuda-lora-13.json": "b19274b793a231e14d4d54435452cde07693e5acc38ddd85cc205fdf86be90d1",
+    "cuda-lora-29.json": "7fd47d2d4aeea33c140097263d81f9fbbc2e6cfdbd6af3235e06560d4d04ee92",
+    "cuda-lora-47.json": "91d30e0bc5503c9f0fc94a2e9d174bbf0861b80d20862440ef115df80935757e"
+  },
+  "settings": {
+    "adapted_last_layers": 4,
+    "lr": 0.0005,
+    "parameters_trained": 90112,
+    "rank": 8,
+    "reward_steps": 80,
+    "sft_steps": 60,
+    "torch": "2.9.0+cu128",
+    "train_batch": 16,
+    "transformers": "5.27.1",
+    "weights_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "shaping_minus_gate": 0.037037037037037035,
+  "shaping_minus_gate_ci95": [
+    0.004629629629629629,
+    0.0741319444444436
+  ],
+  "successes_out_of_144": {
+    "13": {
+      "SFT": 101,
+      "binary-outcome": 132,
+      "flat-proxy": 105,
+      "gated-plus-shaping": 114,
+      "gated-score": 106,
+      "zero-shot": 91
+    },
+    "29": {
+      "SFT": 105,
+      "binary-outcome": 129,
+      "flat-proxy": 117,
+      "gated-plus-shaping": 116,
+      "gated-score": 114,
+      "zero-shot": 91
+    },
+    "47": {
+      "SFT": 100,
+      "binary-outcome": 127,
+      "flat-proxy": 110,
+      "gated-plus-shaping": 115,
+      "gated-score": 109,
+      "zero-shot": 91
+    }
+  }
+}
