@@ -1,0 +1,30 @@
+{
+  "bootstrap_resamples": 10000,
+  "capture_sha256_match": true,
+  "cpu_only": true,
+  "is_deployment_result": false,
+  "kind": "controlled_inventory_cpu_replay_audit",
+  "max_abs_differences_by_section_and_field": {
+    "E1": {},
+    "E2": {
+      "mean_success_variance": 3.1007810485927934e-09,
+      "success_variance": 4.730197744606812e-08
+    },
+    "E3": {
+      "expected_exact": 1.3947486877441406e-05,
+      "training_loss": 1.1920928955078125e-07
+    },
+    "E4": {
+      "heldout_expected": 0.00010537446414715657
+    },
+    "E5": {},
+    "E6": {},
+    "E7": {
+      "p50_rerank_ms": 0.12046853225911036,
+      "p95_rerank_ms": 0.16087785770650953
+    }
+  },
+  "original_report_sha256": "e441735548f1b4b02b52691003ea187f00711b44e44f1d50633bd479a2a3ef03",
+  "replay_report_sha256": "450735e8bd8df1851c9bd55754d583b29363c34a5b3e6401121119e9633db643",
+  "torch": "2.9.0+cu128"
+}
