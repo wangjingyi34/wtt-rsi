@@ -36,7 +36,7 @@ def request(url, payload=None, timeout=30):
         return json.load(r)
 
 
-def run(model_dir, model_hash, port, max_startup, precision):
+def run(model_dir, model_hash, port, max_startup, precision, evaluate=None):
     base = f"http://127.0.0.1:{port}"
     bound = model_dir / "wtt-public-model-receipt.json"
     receipt = json.loads(bound.read_text())
@@ -78,6 +78,8 @@ def run(model_dir, model_hash, port, max_startup, precision):
                 else:
                     raise TimeoutError("pinned judge runtime did not become ready")
                 boot = time.monotonic() - start
+                if evaluate is not None:
+                    return evaluate(base, name, boot)
                 calls = []
                 for seed in (13, 29, 47):
                     for seq, (goal, answer, truth) in enumerate(CASES):

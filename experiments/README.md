@@ -185,3 +185,22 @@ HSA_FORCE_FINE_GRAIN_PCIE=1 torchrun --standalone --nproc_per_node=4 \
 
 Both checks use generated inputs. Each records a runtime receipt for
 reproducing the test conditions.
+
+For the Hygon FP8 inventory replication, prepare the 144 test prompts and
+252 same-state constituent prompts from the published inventory fixture.
+The FP8 server constrains its next token to the four option IDs, with
+temperature zero. Save all case records and the summary.
+
+```sh
+python -m experiments.prepare_hygon_inventory benchmark/inventory-weighted-v1 \
+  /tmp/inventory-prompts.json
+python experiments/hygon_fp8_inventory.py /model/fp8 <weight-manifest-sha256> \
+  /tmp/inventory-prompts.json <prompt-file-sha256>
+```
+
+The full BF16 replay check runs one supervised adapter step on a generated
+sequence. It expects the pinned model at `/model/bf16`, Transformers 5.27.1
+in the isolated runtime with its compatibility receipt at
+`/deps/runtime/wtt-runtime-receipt.json`, and four allocatable devices.
+Accelerate records actual model placement. This check uses reference
+PyTorch operations in place of optional architecture-specific kernels.

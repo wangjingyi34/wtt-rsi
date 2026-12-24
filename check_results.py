@@ -27,7 +27,10 @@ import sys
 from itertools import product
 from pathlib import Path
 
-DEFAULT_DIR = Path(__file__).resolve().parent.parent / "results"
+_HERE = Path(__file__).resolve().parent
+# Works both from repository root (``./results/E1_scoring.csv``) and from the
+# ``oss/`` mirror inside the paper handoff tree (``../results/E1_scoring.csv``).
+DEFAULT_DIR = (_HERE / "results") if (_HERE / "results" / "E1_scoring.csv").is_file() else (_HERE.parent / "results")
 E7_GRID = set(product(("1", "3", "5", "9"), ("0", "0.25", "0.5", "1.0"), ("4", "8", "per-leaf")))
 
 SCHEMAS = {
