@@ -168,3 +168,20 @@ on their template digests and taking 20 per root and leaf-set size from
 two to six. Before evaluating, bind each template to frozen task inputs,
 an initial environment state and an outcome check. Constituent runs
 reuse the compound task's initial state.
+
+### Accelerator checks
+
+From the framework root, use the designated eight-card node for the BF16
+collective and sharded optimisation check. With the official BF16 checkpoint
+mounted at `/model/bf16`, the projection check uses four cards and verifies
+the published index and immutability of the frozen tensor.
+
+```sh
+HSA_FORCE_FINE_GRAIN_PCIE=1 torchrun --standalone --nproc_per_node=8 \
+  -m experiments.production_e3_hygon_preflight
+HSA_FORCE_FINE_GRAIN_PCIE=1 torchrun --standalone --nproc_per_node=4 \
+  -m experiments.production_e3_hygon_projection
+```
+
+Both checks use generated inputs. Each records a runtime receipt for
+reproducing the test conditions.
