@@ -1,0 +1,7 @@
+scorer,tau_b,rho,d_adv,ece,credit_mae,manifest_id
+Flat,,,,,,
+SC-mean,,,,,,
+Rubric,,,,,,
+PRM,,,,,,
+Tree-mean,,,,,,
+GATES (full),,,,,,

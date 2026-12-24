@@ -155,3 +155,16 @@ The export uses the seven-table snapshot manifest. Each selected row
 carries `id`, `group_id`, `prompt_sha256`, `type`, and a
 `blind_payload` containing only approved text. Distribute only each
 rater's assigned folder through the independent evaluation workflow.
+
+### Production E2 structural templates
+
+```sh
+python -m experiments.production_e2_templates /private/new-e2-t0-templates.jsonl
+```
+
+The generator enumerates 44 single-leaf and 121 within-task templates.
+It selects 300 within-root, cross-task combinations by ordering candidates
+on their template digests and taking 20 per root and leaf-set size from
+two to six. Before evaluating, bind each template to frozen task inputs,
+an initial environment state and an outcome check. Constituent runs
+reuse the compound task's initial state.

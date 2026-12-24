@@ -36,32 +36,38 @@ def request(url, payload=None, timeout=30):
         return json.load(r)
 
 
-def run(model_dir, model_hash, port, max_startup):
+def run(model_dir, model_hash, port, max_startup, precision):
     base = f"http://127.0.0.1:{port}"
     bound = model_dir / "wtt-public-model-receipt.json"
     receipt = json.loads(bound.read_text())
-    if receipt["manifest_sha256"] != model_hash or receipt["files"] != 34:
+    expected_files = {"w8a8": 34, "fp8": 55}
+    if receipt["manifest_sha256"] != model_hash or receipt["files"] != expected_files[precision]:
         raise ValueError("weights must match the complete published ModelScope manifest")
+    name = "wtt-qwen4-judge-smoke"
     opts = [
         "vllm", "serve", str(model_dir), "--host", "127.0.0.1", "--port", str(port),
-        "--served-model-name", "wtt-w8a8-smoke", "--trust-remote-code",
+        "--served-model-name", name, "--trust-remote-code",
         "--language-model-only", "--tokenizer-mode", "qwen4",
-        "--worker-extension-cls", "hcu_vllm_das.qwen4.worker_quant_audit.QuantizationAuditWorker",
         "--gpu-memory-utilization", "0.85", "--max-model-len", "4096",
-        "--max-num-batched-tokens", "8192", "--max-num-seqs", "8", "--enforce-eager",
+        "--max-num-batched-tokens", "8192", "--max-num-seqs", "128" if precision == "w8a8" else "32",
         "--safetensors-load-strategy", "eager", "--kv-cache-dtype", "fp8_e4m3",
         "--attention-config.indexer_kv_dtype", "fp8", "--attention-backend", "FLASH_ATTN",
-        "--moe-backend", "aiter",
     ]
+    if precision == "w8a8":
+        opts.extend([
+            "--worker-extension-cls", "hcu_vllm_das.qwen4.worker_quant_audit.QuantizationAuditWorker",
+            "--moe-backend", "aiter",
+        ])
     with tempfile.TemporaryFile(mode="w+b") as log:
         start = time.monotonic()
         with subprocess.Popen(opts, stdout=log, stderr=log) as server:
             try:
+                print("WTT_HCU_JUDGE_SERVER_STARTED", flush=True)
                 while time.monotonic() - start < max_startup:
                     if server.poll() is not None:
                         log.seek(0)
-                        last = log.read().decode(errors="replace").splitlines()[-20:]
-                        for line in last:
+                        lines = log.read().decode(errors="replace").splitlines()
+                        for line in lines[-240:]:
                             print("WTT_SERVER_DIAGNOSTIC", line[:300], flush=True)
                         raise RuntimeError("pinned judge runtime exited before readiness")
                     try:
@@ -77,7 +83,7 @@ def run(model_dir, model_hash, port, max_startup):
                     for seq, (goal, answer, truth) in enumerate(CASES):
                         then = time.monotonic()
                         result = request(base + "/v1/chat/completions", {
-                            "model": "wtt-w8a8-smoke",
+                            "model": name,
                             "messages": [{"role": "system", "content": SYSTEM},
                                          {"role": "user", "content": f"Target: {goal}\nResponse: {answer}"}],
                             "temperature": 0.7, "max_tokens": 50, "seed": seed,
@@ -91,7 +97,8 @@ def run(model_dir, model_hash, port, max_startup):
                             "usage": result.get("usage", {}),
                         })
                 agreement = Counter(call["parsed_score"] == call["public_fixture_label"] for call in calls)
-                return {"kind": "hygon_qwen4_w8a8_public_judge_smoke", "is_deployment_result": False,
+                return {"kind": "hygon_qwen4_public_judge_smoke", "is_deployment_result": False,
+                        "precision": precision,
                         "weights_manifest_sha256": model_hash, "production_traces_sent": False,
                         "startup_seconds": boot, "parsed_calls": sum(c["parsed_score"] is not None for c in calls),
                         "fixture_score_matches": agreement[True], "calls": calls}
@@ -109,6 +116,7 @@ if __name__ == "__main__":
     parser.add_argument("model_hash")
     parser.add_argument("--port", default=18791, type=int)
     parser.add_argument("--max-startup", default=900, type=int)
+    parser.add_argument("--precision", choices=("w8a8", "fp8"), default="w8a8")
     args = parser.parse_args()
     print("WTT_HCU_JUDGE_RECEIPT=" + json.dumps(run(args.model_dir, args.model_hash, args.port,
-                                                  args.max_startup), sort_keys=True), flush=True)
+                                                  args.max_startup, args.precision), sort_keys=True), flush=True)

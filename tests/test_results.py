@@ -5,10 +5,27 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from check_results import SCHEMAS, check_file
+from check_results import E7_GRID, SCHEMAS, check_file
 
 
 class DeploymentResultsTest(unittest.TestCase):
+    def test_e7_design_settings_are_pending_and_duplicate_settings_fail(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "E7_cost.csv"
+            header, _ = SCHEMAS[path.name]
+            rows = [list(key) + [""] * (len(header) - len(key)) for key in sorted(E7_GRID)]
+            with path.open("w", newline="", encoding="utf-8") as stream:
+                csv.writer(stream).writerows([header, *rows])
+            ok, stats = check_file(path)
+            self.assertTrue(ok)
+            self.assertEqual((stats["rows"], stats["filled"], stats["pending"]), (48, 0, 48))
+            rows[-1] = rows[-2]
+            with path.open("w", newline="", encoding="utf-8") as stream:
+                csv.writer(stream).writerows([header, *rows])
+            ok, stats = check_file(path)
+            self.assertFalse(ok)
+            self.assertIn("48 unique", stats["errors"][0])
+
     def test_pinned_deployment_required_for_filled_rows(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

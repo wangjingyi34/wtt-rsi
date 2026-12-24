@@ -1,0 +1,9 @@
+ablation,delta_tau_b,delta_d_adv,delta_C_pass,delta_S_G,manifest_id
+- expectation (mean only),,,,,
+- adversary (lambda=0),,,,,
+- path weights (uniform pi),,,,,
+- Shapley shaping (kappa=0),,,,,
+- gate (theta=0),,,,,
+- growth (static tree),,,,,
+- novelty filter,,,,,
+- quantile rule,,,,,

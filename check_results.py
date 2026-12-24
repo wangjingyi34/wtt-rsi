@@ -24,9 +24,11 @@ import json
 import math
 import re
 import sys
+from itertools import product
 from pathlib import Path
 
 DEFAULT_DIR = Path(__file__).resolve().parent.parent / "results"
+E7_GRID = set(product(("1", "3", "5", "9"), ("0", "0.25", "0.5", "1.0"), ("4", "8", "per-leaf")))
 
 SCHEMAS = {
     "E1_scoring.csv": (
@@ -92,13 +94,15 @@ SCHEMAS = {
             "B",
             "m",
             "judge_calls",
+            "prompt_tokens",
+            "completion_tokens",
             "latency_p50_s",
             "latency_p95_s",
             "tau_b",
             "marginal_gain",
             "manifest_id",
         ],
-        None,  # free grid: rows are added by the E7 sweep
+        None,  # E7 rows use a composite key instead of one label.
     ),
 }
 
@@ -162,7 +166,9 @@ def check_file(path: Path, evidence: Path | None = None) -> tuple[bool, dict]:
             "errors": [f"{path.name}: header {got} != expected {header}"]
         }
 
-    seen_labels = []
+    key_columns = header[:3] if path.name == "E7_cost.csv" else header[:1]
+    metric_cols = header[len(key_columns):-1]
+    seen_keys = []
     for i, raw in enumerate(rows[1:], start=2):
         if len(raw) != len(header):
             errors.append(
@@ -170,10 +176,8 @@ def check_file(path: Path, evidence: Path | None = None) -> tuple[bool, dict]:
             )
             continue
         row = dict(zip(header, [c.strip() for c in raw]))
-        label = row[header[0]]
-        seen_labels.append(label)
+        seen_keys.append(tuple(row[column] for column in key_columns))
         stats["rows"] += 1
-        metric_cols = [c for c in header[1:] if c != "manifest_id"]
         filled_here = False
         for col in metric_cols:
             v = row[col]
@@ -198,10 +202,12 @@ def check_file(path: Path, evidence: Path | None = None) -> tuple[bool, dict]:
         else:
             stats["pending"] += 1
 
-    if labels is not None and seen_labels != labels:
+    if labels is not None and seen_keys != [(label,) for label in labels]:
         errors.append(
-            f"{path.name}: rows {seen_labels} != expected rows {labels}"
+            f"{path.name}: rows {[key[0] for key in seen_keys]} != expected rows {labels}"
         )
+    if path.name == "E7_cost.csv" and (len(seen_keys) != len(E7_GRID) or set(seen_keys) != E7_GRID):
+        errors.append(f"{path.name}: expected all {len(E7_GRID)} unique registered (K,B,m) grid points")
     return (not errors), {"errors": errors, **stats}
 
 
