@@ -127,6 +127,21 @@ checks the component plan and full-payload hash streams before emitting
 canonical, digest-pinned cohort membership lists. Keep the projections and
 plans in the approved lake environment.
 
+The review packet tool proposes T0 leaves from the goal text. Evaluation
+reviewers enter independently confirmed leaf IDs as a space-separated
+list, `include` or `exclude` for eligibility, and `sufficient` or
+`insufficient` for the evidence available after masking. Score and
+outcome are outside the task-mapping decision. Review the text for
+residual identifiers before giving it to raters.
+
+```sh
+python -m experiments.production_e1_review /private/mapping-and-strata.json \
+  /private/task-mapping-reviewed.csv
+```
+
+The check derives S/J/C from the confirmed leaves and reports the size
+deficit for an approximately even cohort in each split.
+
 Once evaluators have approved the redacted 500/2,000 calibration/test
 export and mapped the three task strata, generate individual queues.
 
