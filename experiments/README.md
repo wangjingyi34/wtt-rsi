@@ -115,3 +115,28 @@ python -m experiments.production_blind_ratings /approved/roster.csv \
 ```
 
 [Ordinal agreement implementation](https://github.com/pln-fing-udelar/fast-krippendorff)
+
+### Private frozen-split preparation and rating packets
+
+The Gold component planner reads versioned, de-identified fingerprint
+projections. Each row has a record ID, trace hash, nullable session hash,
+first normalized prompt hash and template-proxy hash, in that order. Pass
+the two gzip streams and their independently generated snapshot receipt
+to `experiments.production_gold_components`. The payload deduplicator
+checks the component plan and full-payload hash streams before emitting
+canonical, digest-pinned cohort membership lists. Keep the projections and
+plans in the approved lake environment.
+
+Once evaluators have approved the redacted 500/2,000 calibration/test
+export and mapped the three task strata, generate individual queues.
+
+```sh
+python -m experiments.production_blind_queue /approved/eval-export \
+  --manifest-sha256 <expected-digest> --rubric-version <rubric-version> \
+  --output /approved/new-e1-queue
+```
+
+The export uses the seven-table snapshot manifest. Each selected row
+carries `id`, `group_id`, `prompt_sha256`, `type`, and a
+`blind_payload` containing only approved text. Distribute only each
+rater's assigned folder through the independent evaluation workflow.
