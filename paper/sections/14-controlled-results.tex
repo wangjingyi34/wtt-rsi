@@ -32,6 +32,11 @@ in test, after dropping respectively 5 and 2 episodes with incomplete
 predictions. Rank intervals resample whole query or template groups
 10,000 times. Results are exploratory paired contrasts.
 
+Performance is summarised in Table~\ref{tab:inventory-score}: $|\Delta|$ is the
+mean absolute shift over the 96 episodes with a feasible non-null rewording,
+rank and ECE use all 144 test episodes, and sampled-credit MAE at 200
+permutations is $0.015$ on multi-leaf states.
+
 \begin{table}[h]
 \centering\scriptsize
 \begin{tabular}{@{}lrrrr@{}}
@@ -46,9 +51,7 @@ Dispersion weighted & .701 & .833 & .417 & .045 \\
 \gates{} & .670 & .810 & .245 & .167 \\
 \bottomrule
 \end{tabular}
-\caption{Inventory judge evaluation. $|\Delta|$ is the mean absolute
-shift on 96 episodes with a feasible non-null rewording. Rank and ECE
-use all 144 test episodes. The sampled-credit MAE at 200 permutations is .015 on multi-leaf states.}
+\caption{Inventory judge evaluation.}
 \label{tab:inventory-score}
 \end{table}
 
@@ -65,9 +68,7 @@ Dispersion & .249 & .411 & .701 \\
 \gates{} & .265 & .410 & .670 \\
 \bottomrule
 \end{tabular}
-\caption{Kendall $\tau_b$ transfer. Paired \gates{} differences from
-Tree-mean are $-0.011$ (95\% CI $[-0.049,0.027]$) on HotpotQA and
-$-0.007$ ($[-0.039,0.024]$) on $\tau^2$.}
+\caption{Kendall $\tau_b$ transfer.}
 \label{tab:human-transfer}
 \end{table}
 
@@ -126,8 +127,7 @@ Gated score & 119 & 119 & 117 \\
 Gated with Shapley shaping & 128 & 128 & 128 \\
 \bottomrule
 \end{tabular}
-\caption{E3 exact successes of 144 test states. Each reward arm starts
-from the same supervised head for a given seed.}
+\caption{Post-training exact successes (144 test states).}
 \label{tab:inventory-adaptation}
 \end{table}
 
@@ -180,8 +180,7 @@ No quantile & 62 & 50 & 36 \\
 No probe & 71 & 72 & 88 \\
 \bottomrule
 \end{tabular}
-\caption{E4 exact successes of 144 test states at round 10. All methods
-use the same holdout and supervised initialisation.}
+\caption{Round-10 exact successes (144 test states).}
 \label{tab:llm-replay}
 \end{table}
 
@@ -211,19 +210,20 @@ No quantile & 64 & 41 & 44 \\
 No probe & 92 & 66 & 94 \\
 \bottomrule
 \end{tabular}
-\caption{CUDA E4 exact successes of 144 test states at round ten.
-All CUDA curricula start from the same supervised adapter for a given seed.}
+\caption{CUDA round-10 exact successes (144 test states).}
 \label{tab:cuda-replay}
 \end{table}
+
+Figure~\ref{fig:llm-empirical} summarises the controlled contrasts: (a) paired
+rank contrasts with 95\% group-bootstrap intervals on Inventory, HotpotQA and
+Tau2 (144, 192 and 218 trajectories; dashed lines mark zero); (b) mean success
+on 144 fixed inventory states over three seeds; and (c) paired CUDA LoRA
+differences at round ten per seed.
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=\columnwidth]{fig5_empirical.pdf}
-\caption{(a) Paired rank contrasts with 95\% group-bootstrap intervals
-on Inventory, HotpotQA and Tau2 (144, 192 and 218 trajectories).
-(b) Mean success on 144 fixed inventory states over three seeds.
-(c) Paired CUDA LoRA differences at round ten for each seed.
-Dashed vertical lines indicate zero contrast.}
+\caption{Paired rank contrasts and mean success.}
 \label{fig:llm-empirical}
 \end{figure}
 

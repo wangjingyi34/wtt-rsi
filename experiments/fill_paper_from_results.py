@@ -125,7 +125,25 @@ def full_mid_tex(mid: str) -> str:
     return "\\texttt{" + mid.replace("-", "-\\allowbreak ") + "}"
 
 
+SHORT_CAPTIONS = {
+    "tab:manifests": "Pinned deployment manifests.",
+    "tab:experiments": "Deployment-proxy experiment matrix.",
+    "tab:e1": "APB scorer comparison (615 traces).",
+    "tab:app-e1-domain": "Per-domain APB breakdown.",
+    "tab:app-e2": "Granularity and composition results.",
+    "tab:app-e3": "Post-training reward arms.",
+    "tab:app-rsi": "Ten-round loop milestones.",
+    "tab:app-e4-arms": "Round-10 curriculum comparison.",
+    "tab:app-e5": "Leave-one-module-out ablations.",
+    "tab:app-e6": "Entity attribution and repair.",
+    "tab:app-e7": "Compute--fidelity sweep.",
+    "tab:app-judge": "Judge--oracle alignment.",
+    "tab:app-config": "Frozen deployment parameters.",
+}
+
+
 def table_env(label: str, caption: str, tabular_spec: str, body: str, star: bool = False, resize: bool = True) -> str:
+    caption = SHORT_CAPTIONS.get(label, caption)
     # Escape only bare '%' (not already-escaped '\%'); escaping '%' blindly turns '\%' into '\\%'
     # (LaTeX linebreak + comment), which comments out the caption's closing brace.
     caption = re.sub(r"(?<!\\)%", r"\\%", caption)
@@ -194,7 +212,7 @@ MAIN_END = "% END MAIN DEPLOYMENT SUMMARY"
 
 
 def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str:
-    """Render a compact single-line-row main-text summary table of deployment E1--E7."""
+    """Render the two main-text tables: deployment summary and APB scorer comparison."""
     dep = evidence_dir / "deployment"
     csvs = {p.name: read_csv(p) for p in results_dir.glob("E*.csv")}
     e1 = {r["scorer"]: r for r in csvs["E1_scoring.csv"]}
@@ -230,16 +248,16 @@ def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str
     rows = [
         r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrl@{}}",
         r"\toprule",
-        r"Study (substrate) & Comparison & Comparator & Method & Full $-$ comp.\ (95\% CI) \\",
+        r"Study & Metric (contrast) & Comp. & Method & $\Delta$ (95\% CI) \\",
         r"\midrule",
-        ('E1 APB ($n=' + str(s1['n_test']) + '$)' + ' & $\\tau_b$: \\gates{} vs PRM & ' + f4(e1['PRM']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(c_prm['diff'], *c_prm['ci95']) + r' \\'),
-        ('E1 calibration' + ' & ECE vs Tree-mean & ' + f4(e1['Tree-mean']['ece']) + ' & ' + f4(e1['GATES (full)']['ece']) + ' & ' + compact_ci(c_tm_ece['diff'], *c_tm_ece['ci95']) + r' \\'),
-        ('E2 joint C ($n=' + str(n_c_e2) + '$)' + ' & Joint pass vs isolated singles & ' + str(n_iso_e2) + '/' + str(n_c_e2) + ' isol. & ' + str(n_joint_e2) + '/' + str(n_c_e2) + ' joint & $-' + format(pp_gap, '.2f') + r'$ pp (descript.) \\'),
-        ('E3 RL C pass (3 seeds)' + ' & Full arm C pass vs SFT & ' + f4(e3_csv['SFT']['C_pass']) + ' (SFT) & ' + f4(e3_csv['Full (Eq. 13)']['C_pass']) + ' & ' + compact_ci(pk_full['item_mean_diff'], *pk_full['ci95']) + r' \\'),
-        ('E4 loop C pass (3 seeds)' + ' & Round-10 full vs static-tree & ' + f4(arms['static-tree']['C_pass']['mean']) + ' & ' + f4(arms['full']['C_pass']['mean']) + ' & ' + compact_ci(e4_full_vs_static['mean'], e4_lo, e4_hi) + r' \\'),
-        ('E5 $-$ path shares' + ' & $\\tau_b$: full vs uniform $\\pi$ & ' + f4(s1['ablated_metrics']['uniform_pi']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(ab_u['delta_tau_b'], *ab_u['delta_tau_b_ci95']) + r' \\'),
-        ('E6 repair P@5 ($n=45$)' + ' & \\texttt{top-A(e)} vs random & ' + f4(s6['random']['precision_at_5']) + ' & ' + f4(s6['top-A(e)']['precision_at_5']) + ' & ' + compact_ci(pd6['precision_at_5'], *pd6['delta_prec_ci95']) + r' \\'),
-        ('E7 grid ($80$ traces)' + ' & Best $(K,B)$ vs $(K{=}1,B{=}0)$ at $m=' + str(best['m']) + '$ & ' + f4(float(b0_row['tau_b'])) + ' & \\textbf{' + format(float(bk_row['tau_b']), '.4f') + '} & $' + format(float(bk_row['tau_b']) - float(b0_row['tau_b']), '+.4f') + '$ ($' + str(b0_row['judge_calls']) + r'\to ' + str(bk_row['judge_calls']) + '$ calls)' + r' \\'),
+        ('APB ($n=' + str(s1['n_test']) + '$)' + ' & $\\tau_b$: \\gates{} vs PRM & ' + f4(e1['PRM']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(c_prm['diff'], *c_prm['ci95']) + r' \\'),
+        ('APB ($n=' + str(s1['n_test']) + '$)' + ' & ECE vs Tree-mean & ' + f4(e1['Tree-mean']['ece']) + ' & ' + f4(e1['GATES (full)']['ece']) + ' & ' + compact_ci(c_tm_ece['diff'], *c_tm_ece['ci95']) + r' \\'),
+        ('Composition ($n=' + str(n_c_e2) + '$)' + ' & Joint C vs isolated & ' + str(n_iso_e2) + '/' + str(n_c_e2) + ' & ' + str(n_joint_e2) + '/' + str(n_c_e2) + ' & $-' + format(pp_gap, '.2f') + r'$ pp (descr.) \\'),
+        ('Reward arms (3 seeds)' + ' & C pass: full vs SFT & ' + f4(e3_csv['SFT']['C_pass']) + ' & ' + f4(e3_csv['Full (Eq. 13)']['C_pass']) + ' & ' + compact_ci(pk_full['item_mean_diff'], *pk_full['ci95']) + r' \\'),
+        ('Self-growing loop (3 seeds)' + ' & C pass: round-10 full vs static & ' + f4(arms['static-tree']['C_pass']['mean']) + ' & ' + f4(arms['full']['C_pass']['mean']) + ' & ' + compact_ci(e4_full_vs_static['mean'], e4_lo, e4_hi) + r' \\'),
+        ('Path shares' + ' & $\\tau_b$: full vs uniform $\\pi$ & ' + f4(s1['ablated_metrics']['uniform_pi']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(ab_u['delta_tau_b'], *ab_u['delta_tau_b_ci95']) + r' \\'),
+        ('Entity repair ($n=45$)' + ' & P@5: \\texttt{top-A(e)} vs random & ' + f4(s6['random']['precision_at_5']) + ' & ' + f4(s6['top-A(e)']['precision_at_5']) + ' & ' + compact_ci(pd6['precision_at_5'], *pd6['delta_prec_ci95']) + r' \\'),
+        ('Compute sweep ($n=80$)' + ' & Best $(K,B,m)$ vs $(K{=}1,B{=}0)$ & ' + f4(float(b0_row['tau_b'])) + ' & \\textbf{' + format(float(bk_row['tau_b']), '.4f') + '} & $' + format(float(bk_row['tau_b']) - float(b0_row['tau_b']), '+.4f') + '$ ($' + str(b0_row['judge_calls']) + r'\to ' + str(bk_row['judge_calls']) + '$ calls)' + r' \\'),
         r"\bottomrule",
         r"\end{tabular*}",
     ]
@@ -249,17 +267,26 @@ def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str
         cleaned = re.sub(r"\\texttt\{[^{}]*\}", "", rline.replace(r"\$", ""))
         if cleaned.count("$") % 2 != 0:
             raise ValueError("odd inline-math '$' count in deploy-main row: " + rline)
-    cap = (
-        "Deployment-proxy summary on 16 DCUs (frozen CSVs). Contrast is full $-$ comparator (ECE lower better); "
-        "exploratory CIs ($n=3$ $t$-CI in E4). Protocols and full tables: Appendix~\\ref{app:results}."
-    )
+    cap = "Deployment-proxy summary (16 DCUs, frozen CSVs)."
     body = "\n".join(rows)
-    return (
-        MAIN_BEGIN + "\n" + "\\begin{table*}[!t]\n" + "\\centering\n" + "\\footnotesize\n" + "\\setlength{\\tabcolsep}{3pt}\n"
+    summary_table = (
+        "\\begin{table*}[!t]\n" + "\\centering\n" + "\\footnotesize\n" + "\\setlength{\\tabcolsep}{3pt}\n"
         + body + "\n" + "\\caption{" + cap + "}\n" + "\\label{tab:deploy-main}\n" + "\\end{table*}\n"
-        + MAIN_END + "\n\n"
     )
 
+    mad = stats["E1_mean_absolute_probe_shift"]["by_scorer"]
+    e1_rows = ["\\begin{tabular}{@{}lcccccc@{}}", "\\toprule",
+               "Scorer & $\\tau_b\\uparrow$ & $\\rho\\uparrow$ & $\\Delta_{\\mathrm{adv}}\\downarrow$ & " + "$|\\Delta|_{\\mathrm{probe}}\\downarrow$ & ECE$\\downarrow$ & credit MAE$\\downarrow$ \\\\",
+               "\\midrule"]
+    for sc in SCORER_ORDER:
+        r = e1_csv = e1[sc]
+        e1_rows.append(
+            (str(SCORER_TEX[sc]) + ' & ' + str(f4(r['tau_b'])) + ' & ' + str(f4(r['rho'])) + ' & ' + str(f4(r['d_adv'])) + ' & ') + (format(mad[sc]['mean_abs_shift'], '.4f') + ' & ' + str(f4(r['ece'])) + ' & ' + str(f4(r['credit_mae'])) + ' \\\\')
+        )
+    e1_rows += ["\\bottomrule", "\\end{tabular}"]
+    e1_table = table_env("tab:e1", "APB scorer comparison (615 traces).", "", "\n".join(e1_rows))
+
+    return MAIN_BEGIN + "\n" + summary_table + "\n" + e1_table + "\n" + MAIN_END + "\n\n"
 
 def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     dep = evidence_dir / "deployment"
@@ -321,12 +348,12 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     rows += ["\\bottomrule", "\\end{tabular}"]
     blocks.append(table_env(
         "tab:manifests",
-        "Pinned deployment manifests for Tables~\\ref{tab:app-e1}--\\ref{tab:app-e7}. Each manifest binds snapshot, " + "tree version, parameter hash, code commit and artifact SHA-256 digests.",
+        "Pinned deployment manifests for Tables~\\ref{tab:e1}--\\ref{tab:app-e7}. Each manifest binds snapshot, " + "tree version, parameter hash, code commit and artifact SHA-256 digests.",
         "", "\n".join(rows),
     ))
 
     exp_body = (
-        "\\begin{tabular}{@{}lp{0.20\\columnwidth}p{0.25\\columnwidth}p{0.36\\columnwidth}@{}}\n" + "\\toprule\n" + "ID & Study & Comparison & Metrics (table) \\\\\n" + "\\midrule\n" + "E1 & Scoring & 6 scorers & $\\tau_b$, $\\rho$, $\\Delta_{\\mathrm{adv}}$, ECE, credit (\\ref{tab:app-e1}) \\\\\n" + "E2 & Granularity & S, J, C suites & Pass, length, variance, composition (\\ref{tab:app-e2}) \\\\\n" + "E3 & Reward shaping & 5 arms + reference & $S^{\\mathrm G}$, C pass, GC, $H$ (\\ref{tab:app-e3}) \\\\\n" + "E4 & Recursion & 6 arms, $T$ rounds & $P_t$, $D_t$, $M_t$, ledger, $q$ (\\ref{tab:app-rsi}, \\ref{tab:app-e4-arms}) \\\\\n" + "E5 & Ablation & Leave-one-out & Changes in E1--E4 metrics (\\ref{tab:app-e5}) \\\\\n" + "E6 & Attribution & Top-$A(e)$ vs random & Precision@5, intervention gain (\\ref{tab:app-e6}) \\\\\n" + "E7 & Cost & $K,B,m$ grid & Latency, tokens, marginal gain (\\ref{tab:app-e7}) \\\\\n" + "\\bottomrule\n" + "\\end{tabular}"
+        "\\begin{tabular}{@{}lp{0.20\\columnwidth}p{0.25\\columnwidth}p{0.36\\columnwidth}@{}}\n" + "\\toprule\n" + "ID & Study & Comparison & Metrics (table) \\\\\n" + "\\midrule\n" + "E1 & Scoring & 6 scorers & $\\tau_b$, $\\rho$, $\\Delta_{\\mathrm{adv}}$, ECE, credit (\\ref{tab:e1}) \\\\\n" + "E2 & Granularity & S, J, C suites & Pass, length, variance, composition (\\ref{tab:app-e2}) \\\\\n" + "E3 & Reward shaping & 5 arms + reference & $S^{\\mathrm G}$, C pass, GC, $H$ (\\ref{tab:app-e3}) \\\\\n" + "E4 & Recursion & 6 arms, $T$ rounds & $P_t$, $D_t$, $M_t$, ledger, $q$ (\\ref{tab:app-rsi}, \\ref{tab:app-e4-arms}) \\\\\n" + "E5 & Ablation & Leave-one-out & Changes in E1--E4 metrics (\\ref{tab:app-e5}) \\\\\n" + "E6 & Attribution & Top-$A(e)$ vs random & Precision@5, intervention gain (\\ref{tab:app-e6}) \\\\\n" + "E7 & Cost & $K,B,m$ grid & Latency, tokens, marginal gain (\\ref{tab:app-e7}) \\\\\n" + "\\bottomrule\n" + "\\end{tabular}"
     )
     blocks.append(table_env(
         "tab:experiments",
@@ -344,18 +371,6 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
 
     e1_csv = {r["scorer"]: r for r in csvs["E1_scoring.csv"]}
     mad = stats["E1_mean_absolute_probe_shift"]["by_scorer"]
-    e1_rows = ["\\begin{tabular}{@{}lcccccc@{}}", "\\toprule",
-               "Scorer (E1) & $\\tau_b\\uparrow$ & $\\rho\\uparrow$ & $\\Delta_{\\mathrm{adv}}\\downarrow$ & " + "$|\\Delta|_{\\mathrm{probe}}\\downarrow$ & ECE$\\downarrow$ & credit MAE$\\downarrow$ \\\\",
-               "\\midrule"]
-    for sc in SCORER_ORDER:
-        r = e1_csv[sc]
-        e1_rows.append(
-            (str(SCORER_TEX[sc]) + ' & ' + str(f4(r['tau_b'])) + ' & ' + str(f4(r['rho'])) + ' & ' + str(f4(r['d_adv'])) + ' & ') + (format(mad[sc]['mean_abs_shift'], '.4f') + ' & ' + str(f4(r['ece'])) + ' & ' + str(f4(r['credit_mae'])) + ' \\\\')
-        )
-    e1_rows += ["\\bottomrule", "\\end{tabular}"]
-    blocks.append(table_env("tab:app-e1", e1_cap_short := (
-        ('E1 scorer comparison on all ' + str(s1['n_test']) + ' APB test trajectories (Qwen4-35B-A3B FP8 judge). ') + "$\\Delta_{\\mathrm{adv}}$ is mean signed probe drop; $|\\Delta|_{\\mathrm{probe}}$ is mean absolute probe shift. " + "Credit MAE (exact vs $T_{\\mathrm{sh}}=200$ permutation Shapley, per-leaf segments) is computed for \\gates{} only."
-    ), "", "\n".join(e1_rows)))
 
     c_prm = stats["E1_paired_bootstrap"]["contrasts"]["GATES - PRM"]
     c_fl = stats["E1_paired_bootstrap"]["contrasts"]["GATES - Flat"]

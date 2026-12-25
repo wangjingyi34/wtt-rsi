@@ -38,14 +38,7 @@ $P_t,D_t,M_t$ (E4) & ledger retention, deficit--pool and weight--deficit correla
 \section{Reference Seed Tree and Scorer Profiles}
 \label{app:tree}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.86\textwidth]{fig2_tree.pdf}
-\caption{(a) A seed branch with a six-level path. (b) Evidence triggers five
-possible edits. (c) Types are assigned within one root: S exercises one
-leaf, J exercises several leaves within one task, and C crosses task boundaries.}
-\label{fig:tree}
-\end{figure*}
+Figure~\ref{fig:tree} in the main text illustrates the seed path, edits and types.
 
 The reference implementation uses four gold tasks (data query, report
 generation, schema edit, code fix), four eval tasks (rubric judging, unit
@@ -123,10 +116,7 @@ Round $r$ & Levels & Nodes & Leaves & $|J|$ & $\log_{10}|C|$ \\
 12 & 18 & 652 & 308 &  2{,}952{,}789{,}697 & 34.02 \\
 \bottomrule
 \end{tabular}
-\caption{Structural projection under the uniform insert-step schedule. Levels
-$=6+r$, nodes $=124+44r$, leaves $=|S|=44+22r$; $|J|$ and $|C|$ follow
-the subset counts in \S\ref{sec:world-tree} with $n_t=2K_r$ leaves per task. Entries are computed from
-the definitions, not measured from a run.}
+\caption{Structural projection under the uniform insert-step schedule.}
 \label{tab:growth}
 \end{table}
 \paragraph{Conventions.} The perturbation set $\Delta(\tau)$ contains the null
@@ -245,7 +235,7 @@ E7 & \texttt{dep-\allowbreak e7-\allowbreak 88563f2bc3f5b056} & \texttt{4db14312
 \bottomrule
 \end{tabular}
 }
-\caption{Pinned deployment manifests for Tables~\ref{tab:app-e1}--\ref{tab:app-e7}. Each manifest binds snapshot, tree version, parameter hash, code commit and artifact SHA-256 digests.}
+\caption{Pinned deployment manifests.}
 \label{tab:manifests}
 \end{table}
 
@@ -258,7 +248,7 @@ E7 & \texttt{dep-\allowbreak e7-\allowbreak 88563f2bc3f5b056} & \texttt{4db14312
 \toprule
 ID & Study & Comparison & Metrics (table) \\
 \midrule
-E1 & Scoring & 6 scorers & $\tau_b$, $\rho$, $\Delta_{\mathrm{adv}}$, ECE, credit (\ref{tab:app-e1}) \\
+E1 & Scoring & 6 scorers & $\tau_b$, $\rho$, $\Delta_{\mathrm{adv}}$, ECE, credit (\ref{tab:e1}) \\
 E2 & Granularity & S, J, C suites & Pass, length, variance, composition (\ref{tab:app-e2}) \\
 E3 & Reward shaping & 5 arms + reference & $S^{\mathrm G}$, C pass, GC, $H$ (\ref{tab:app-e3}) \\
 E4 & Recursion & 6 arms, $T$ rounds & $P_t$, $D_t$, $M_t$, ledger, $q$ (\ref{tab:app-rsi}, \ref{tab:app-e4-arms}) \\
@@ -267,7 +257,7 @@ E6 & Attribution & Top-$A(e)$ vs random & Precision@5, intervention gain (\ref{t
 E7 & Cost & $K,B,m$ grid & Latency, tokens, marginal gain (\ref{tab:app-e7}) \\
 \bottomrule
 \end{tabular}
-\caption{Deployment-proxy experiment matrix on 16 Hygon DCUs. Every metric cell is measured and manifest-pinned; cross-experiment judge--oracle diagnostics are in Table~\ref{tab:app-judge}.}
+\caption{Deployment-proxy experiment matrix.}
 \label{tab:experiments}
 \end{table}
 
@@ -278,29 +268,6 @@ E7 & Cost & $K,B,m$ grid & Latency, tokens, marginal gain (\ref{tab:app-e7}) \\
 \label{app:e1}
 
 \paragraph{Substrate and references.} All 615 AgentProcessBench test trajectories (HotpotQA 195, $\tau^2$ 220, BFCL 200) are projected onto trees by \texttt{e1-proj-v2}, which assigns branch share $0.5$ to the terminal step and splits the remaining $0.5$ uniformly among process leaves ($1$--$8$ leaves per trace). The local Qwen4-35B-A3B FP8 process reward model is queried by digit-token logit expectations over grades 1--5 mapped linearly to $[0,1]$, across $K=6$ of the 10 rubric view templates in \texttt{PRM\_VIEW\_IDS} (\texttt{canonical} through \texttt{neutral\_evaluator}; view 0 is canonical). Human step labels $y\in\{0,0.5,1\}$ define $\mathrm{process\_reference}=\mathrm{mean}(y)$ for Kendall $\tau_b$ and Spearman $\rho$, and $\mathrm{gate\_ref}=\mathbf{1}[\mathrm{final\_human}=1]$ for 10-bin ECE. Flat averages per-leaf means, SC-mean averages medians, Rubric uses pass-fractions ($s\geq0.5$), PRM averages view-0 draws uniformly, Tree-mean averages leaf means by path shares $\pi_\tau$, and \gates{} applies \S\ref{sec:scoring} ($\beta=0.5$), Eq.~\ref{eq:adversarial} ($\lambda=0.5, B=0.5$ over a precomputed pool containing the cost-$0$ null probe plus five typed perturbations priced by path share, \S\ref{sec:scoring}) and critical vetoes at $\theta=0.40$ on the mixed score $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$.
-
-\begin{table}[!htb]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-Scorer (E1) & $\tau_b\uparrow$ & $\rho\uparrow$ & $\Delta_{\mathrm{adv}}\downarrow$ & $|\Delta|_{\mathrm{probe}}\downarrow$ & ECE$\downarrow$ & credit MAE$\downarrow$ \\
-\midrule
-Flat & 0.3659 & 0.4911 & 0.0098 & 0.0333 & 0.1441 & n/a \\
-SC-mean & 0.3580 & 0.4819 & 0.0108 & 0.0381 & 0.1547 & n/a \\
-Rubric & 0.3718 & 0.4921 & 0.0149 & 0.0457 & 0.1744 & n/a \\
-PRM & 0.3742 & 0.5025 & 0.0106 & 0.0459 & 0.1520 & n/a \\
-Tree-mean & 0.3308 & 0.4547 & 0.0030 & 0.0404 & 0.1004 & n/a \\
-\gates{} (full) & 0.3325 & 0.4502 & 0.0056 & 0.0295 & 0.0918 & 0.0109 \\
-\bottomrule
-\end{tabular}
-}
-\caption{E1 scorer comparison on all 615 APB test trajectories (Qwen4-35B-A3B FP8 judge). $\Delta_{\mathrm{adv}}$ is mean signed probe drop; $|\Delta|_{\mathrm{probe}}$ is mean absolute probe shift. Credit MAE (exact vs $T_{\mathrm{sh}}=200$ permutation Shapley, per-leaf segments) is computed for \gates{} only.}
-\label{tab:app-e1}
-\end{table}
-
 
 \paragraph{Probe evaluation and findings.} Probe shifts replace targeted leaves' clean draws with re-scored perturbed draws while holding $\pi_\tau$ and the precomputed perturbation pool fixed. Consequently $s^{\mathrm A}$ is unchanged under the probe and the mixing weight $1-\lambda$ damps the response of $s^{\mathrm E}$; this protocol difference partially explains why signed drops are small. Signed drops also cancel, so we report mean absolute shift $|\Delta|_{\mathrm{probe}}$ alongside $\Delta_{\mathrm{adv}}$. \gates{} attains the lowest absolute shift ($|\Delta|_{\mathrm{probe}}=0.0295$, 95\% CI $[0.0269,0.0323]$, versus PRM 0.0459 and Tree-mean 0.0404) and the lowest ECE point estimate (0.0918). Paired trajectory-bootstrap 95\% CIs (4000 resamples) show, however, that the ECE reduction is statistically clear only against Rubric ($-0.0826$ ($[-0.1314,-0.0085]$)) and not against Tree-mean ($-0.0086$ ($[-0.0602,+0.0592]$)) or PRM ($-0.0602$ ($[-0.1078,+0.0135]$)). For ranking, \gates{} trails PRM in $\tau_b$ by $-0.0417$ ($[-0.0812,-0.0008]$) and Flat by $-0.0333$ ($[-0.0620,-0.0045]$), while matching Tree-mean ($+0.0017$ ($[-0.0194,+0.0223]$)). Its signed drop is smaller than PRM ($-0.0050$ ($[-0.0094,-0.0005]$)) but slightly larger than Tree-mean ($+0.0026$ ($[+0.0000,+0.0051]$)). Gate pass frequency is 0.2959 versus human positive rate 0.4894 (mean $S^{\mathrm G}$ is 0.701 on gate-passing and 0.280 on vetoed traces), so the frozen $\theta=0.40$ is conservative on this PRM scale. Intervals are exploratory and not Holm-adjusted.
 
@@ -324,7 +291,7 @@ Tree-mean & 0.4002 & 0.3354 & 0.2248 & 0.0694 & 0.1050 & 0.1565 \\
 \bottomrule
 \end{tabular}
 }
-\caption{Per-domain E1 breakdown (HQA = HotpotQA, $n=195$; $\tau^2$, $n=220$; BFCL, $n=200$).}
+\caption{Per-domain APB breakdown.}
 \label{tab:app-e1-domain}
 \end{table}
 
@@ -354,7 +321,7 @@ C given leaves & n/a & n/a & n/a & 0.8958 \\
 \bottomrule
 \end{tabular}
 }
-\caption{E2 unadapted Qwen4-35B-A3B BF16 granularity on 144 test episodes (48 per suite). \texttt{pass} is greedy rule-exact pass; comp.\ is joint C pass conditional on all constituent leaves passing in isolation.}
+\caption{Granularity and composition results.}
 \label{tab:app-e2}
 \end{table}
 
@@ -386,7 +353,7 @@ Reference (Opus 5.5) & \pend & \pend & \pend & n/a & n/a \\
 \bottomrule
 \end{tabular}
 }
-\caption{E3 post-training on the 144 open-ended test episodes (3 seeds, mean; manifest \texttt{dep-e3-f882200547eecd82}). $H=(S^{\mathrm G}-S^{\mathrm G}_{\mathrm{SFT}})-(C_{\mathrm{pass}}-C_{\mathrm{pass},\mathrm{SFT}})$ uses the same-seed SFT anchor (lower is better). Reference (Opus 5.5) was never queried: blank cells are unmeasured (\pend) and GC is n/a because $M_{\mathrm{ref}}$ is absent.}
+\caption{Post-training reward arms.}
 \label{tab:app-e3}
 \end{table}
 
@@ -419,7 +386,7 @@ Round (E4) & $S^{\mathrm G}\uparrow$ & $P_t$ & $D_t$ & $M_t$ & levels / leaves &
 \bottomrule
 \end{tabular}
 }
-\caption{E4 full-loop milestones averaged over seeds 13, 29, 47 (manifest \texttt{dep-e4-fda746b9bb59fefb}). Row $r$ shows held-out panel metrics after $r$ rounds and process metrics from round $r-1$. Process columns are n/a at $r=0$ ($D_t$ also at $r=1$).}
+\caption{Ten-round loop milestones.}
 \label{tab:app-rsi}
 \end{table}
 
@@ -453,7 +420,7 @@ $-$ adversary ($\lambda=0$) & $0.6578\pm0.0008$ & $0.938\pm0.000$ & -0.0139$\pm$
 \bottomrule
 \end{tabular}
 }
-\caption{E4 round-10 held-out panel across six curricula (3 seeds; mean $\pm$ 95\% Student-$t$ CI, $t_{0.975,2}=4.303$). ``vs start'' is round 10 minus round-0 C pass (round 0 equals SFT). Paired columns are full minus variant per seed (positive favours full).}
+\caption{Round-10 curriculum comparison.}
 \label{tab:app-e4-arms}
 \end{table}
 
@@ -487,7 +454,7 @@ $-$ quantile rule & n/a & n/a & -0.0417 & 0.0003 \\
 \bottomrule
 \end{tabular}
 }
-\caption{E5 leave-one-module-out ablations (manifest \texttt{dep-e5-f490bc41782fc8b1}). Positive $\Delta\tau_b$, $\Delta$C pass, $\Delta S^{\mathrm G}$ favour full; negative $\Delta\Delta_{\mathrm{adv}}$ favours full (full has smaller signed probe drop). n/a marks metrics not defined for that substrate.}
+\caption{Leave-one-module-out ablations.}
 \label{tab:app-e5}
 \end{table}
 
@@ -515,7 +482,7 @@ random & 0.8444 & -0.0052 & 0.7926 & 1.0000 & 2.622 \\
 \bottomrule
 \end{tabular}
 }
-\caption{E6 attribution and oracle item repair on 45 rule-failed calibration episodes. Ground truth and rule gains use the environment verifier; judge $\Delta S^{\mathrm G}$ uses Qwen3-0.6B. Both arms select the same covered items on every case, hence identical intervention gains.}
+\caption{Entity attribution and repair.}
 \label{tab:app-e6}
 \end{table}
 
@@ -602,7 +569,7 @@ $K$ & $B$ & calls & p50/p95 s & $\tau_b$ & $\Delta\tau_b$/1k \\
 \bottomrule
 \end{tabular}
 }
-\caption{E7 compute--fidelity sweep over all 48 $(K,B,m)$ settings on 80 APB traces (FP8 PRM). calls is the total judge calls over 80 traces; p50/p95 are per-trajectory wall times; $\Delta\tau_b$/1k is marginal $\tau_b$ per extra 1,000 calls over the same-$m$ $(K=1,B=0)$ baseline. Bold marks best $\tau_b$.}
+\caption{Compute--fidelity sweep.}
 \label{tab:app-e7}
 \end{table*}
 
@@ -635,7 +602,7 @@ E6 after oracle item repair & 0.6514 & rec. 1.00 & n/a & 45 \\
 \bottomrule
 \end{tabular}
 }
-\caption{Judge--oracle alignment on toolinv-v3-prio-budget (Qwen3-0.6B BF16 GATES judge, $K=6$, holdout views). Rule metric is rule-verifier exact pass or oracle repair recovery. Gate pass is $G=1$ fraction on 144 test episodes (E6 post-repair gate rate not separately recomputed, n/a).}
+\caption{Judge--oracle alignment.}
 \label{tab:app-judge}
 \end{table}
 
@@ -677,7 +644,7 @@ E4 SFT / RL lr per round & $2\times10^{-5}$ / $2\times10^{-5}$ & pool $16$ per r
 \bottomrule
 \end{tabular}
 }
-\caption{Frozen parameters used in deployment-proxy E1--E7 (verified against configuration files under \texttt{evidence/deployment/}).}
+\caption{Frozen deployment parameters.}
 \label{tab:app-config}
 \end{table}
 
@@ -832,45 +799,9 @@ is preserved and no weight collapses to zero in finite rounds.
 \section{Algorithms}
 \label{app:alg}
 
-Algorithm~\ref{alg:score} gives a reference scorer variant and
-Algorithm~\ref{alg:rsi} states one reference loop round (deployment settings and
-deviations in \S\ref{sec:experiments} and Table~\ref{tab:app-e4-arms}).
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.98\textwidth]{fig3_gates.pdf}
-\caption{\gates{} scoring schematic: evidence--adversary mixing, path-share aggregation, segment Shapley credit, critical-subtree vetoes and entity attribution.}
-\label{fig:gates}
-\end{figure*}
-
-\begin{algorithm}[h]
-\caption{\gates{} scoring $S^{\mathrm G}(\tau)$}
-\label{alg:score}
-\footnotesize
-\begin{algorithmic}[1]
-\REQUIRE $\tau$; tree $T$; exercised $L(\tau)$; segments $N=\{1..m\}$;
-parameters $K,\beta,\lambda,B,\theta,T_{\mathrm{sh}}$
-\ENSURE $S^{\mathrm G},G,\{\varphi_i\},\{s^{\mathrm G}_\ell\}$
-\STATE compute $W$, $M$, $\pi_\tau$ by $W(\ell)=\prod_{v\in P(\ell)}w_v$ and $\pi_\tau=W/Z_\tau$
-\FOR{each leaf $\ell\in L(\tau)$}
-  \STATE draw $K$ judgments; set $s^{\mathrm E}_\ell\gets\max\{0,\bar s_\ell-\beta\hat\sigma_\ell\}$
-  \STATE price $\delta$ by $c(\delta)=\sum_{\ell\in A(\delta)}\pi_\tau(\ell)$; set
-  $s^{\mathrm A}_\ell$ by Eq.~\eqref{eq:adversarial}
-  \STATE $s_\ell\gets(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$
-\ENDFOR
-\STATE $S\gets\sum_\ell\pi_\tau(\ell)s_\ell$; compute $\{\varphi_i\}$
-(Shapley of $v(A)$; exact if $m\leq8$, else $T_{\mathrm{sh}}$ permutations)
-\STATE set $F\gets\emptyset$ and $s^{\mathrm G}_\ell\gets s_\ell$ for each leaf
-\FOR{each critical $v$ with exercised leaves}
-  \IF{$u_v<\theta$ ($u_v$ from Eq.~\ref{eq:gate-agg})}
-    \STATE veto $\ell\in L(v)$: $s^{\mathrm G}_\ell\gets0$; add $v$ to $F(\tau)$
-  \ENDIF
-\ENDFOR
-\STATE $G\gets\mathbf{1}[F=\emptyset]$;
-$S^{\mathrm G}\gets\sum_\ell\pi_\tau(\ell)s^{\mathrm G}_\ell$
-\RETURN $S^{\mathrm G},G,\{\varphi_i\},\{s^{\mathrm G}_\ell\}$
-\end{algorithmic}
-\end{algorithm}
+Algorithm~\ref{alg:gates-body} in the main text defines the scorer;
+Algorithm~\ref{alg:rsi} states one reference loop round in full (deployment
+settings and deviations in \S\ref{sec:experiments} and Table~\ref{tab:app-e4-arms}).
 
 \begin{algorithm}[h]
 \caption{One self-growing RSI round}
@@ -880,11 +811,11 @@ $S^{\mathrm G}\gets\sum_\ell\pi_\tau(\ell)s^{\mathrm G}_\ell$
 \REQUIRE $\mathcal{D}_t$ (snapshot $s$), $T_t$, $\pi_{\theta_t}$, candidates
 $n_c$, rate $\alpha$, budgets $g,\Delta n,\Delta M$
 \ENSURE $\mathcal{D}_{t+1}$ (snapshot $s{+}1$), $T_{t+1}$, $\pi_{\theta_{t+1}}$
-\STATE score adaptive validation (Alg.~\ref{alg:score}); rank $\delta(\ell)$ and $A(e)$
+\STATE score adaptive validation (Alg.~\ref{alg:gates-body}); rank $\delta(\ell)$ and $A(e)$
 \STATE sample $n_c$ candidates from $\Sigma^{\mathrm S},\Sigma^{\mathrm J},
 \Sigma^{\mathrm C}$ by frontier-weighted deficits; add $\Sigma^{\mathrm A}$
 variants of last round's accepted $\tau$
-\STATE score and log all candidates with Alg.~\ref{alg:score}
+\STATE score and log all candidates with Alg.~\ref{alg:gates-body}
 \STATE compute $q_{1-\alpha}$ on the scored pool; admit by Eq.~\eqref{eq:accept}
 \STATE write accepted rows with lineage to training and adaptive validation;
 leave the holdout sealed
@@ -901,20 +832,14 @@ Eq.~\eqref{eq:rl-reward}
 \end{algorithmic}
 \end{algorithm}
 
-\section{RSI Loop Figure}
-\label{app:figrsi}
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\columnwidth]{fig4_loop.pdf}
-\caption{A round carries forward versioned evidence, tree and policy state.
-It discovers deficits on adaptive data, proposes and validates candidates,
-and commits the next state. A frozen holdout provides independent evaluation.}
-\label{fig:rsi}
-\end{figure}
-
 \section{Evidence Store Tables}
 \label{app:lake}
+
+Table~\ref{tab:lake} reports the historical inventory (517,650 gold, 119,537
+eval and 745,086 ops rows); the gold schema has 21 business columns plus the
+\texttt{assigned\_day} partition (22 columns in the catalog). Table~\ref{tab:growth}
+is computed from the definitions in Appendix~\ref{app:counts}, not measured from
+a run.
 
 \begin{table}[H]
 \centering
@@ -935,10 +860,7 @@ ops  & \texttt{ds\_feedback\_cases\_v1}&   3,418 & 18 \\
 \multicolumn{2}{@{}l}{Total}             & \textbf{1,382,273} & \\
 \bottomrule
 \end{tabular}
-\caption{Historical production inventory on 6 December 2026: 517,650 gold,
-119,537 eval, 745,086 ops rows. The gold schema is 21 business columns
-(including \texttt{split}) plus the \texttt{assigned\_day} partition, reported by
-the catalog as 22 columns.}
+\caption{Historical production inventory on 6 December 2026.}
 \label{tab:lake}
 \end{table}
 
