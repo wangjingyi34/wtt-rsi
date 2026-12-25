@@ -5,27 +5,4 @@ The lake follows lakehouse storage--compute separation~\citep{armbrust2021lakeho
 
 Three fields enforce loop hygiene: \texttt{group\_id} (template lineage key shared by surface variants, so splits decontaminate by group rather than string overlap); \texttt{split\_tag} $\in\{\texttt{train},\texttt{val},\texttt{calib},\texttt{test},\texttt{holdout}\}$ with \texttt{pool\_role} $\in\{\texttt{adaptive},\texttt{fixed}\}$ separating discovery pools from evaluation-only panels; and \texttt{tree\_version,judge\_id,view\_id} recording the exact scorer configuration. Failed traces retain leaf scores and veto masks rather than being dropped, keeping leaf deficits and attribution estimable on frontier failures.
 
-The schema is sized by the historical production inventory in Table~\ref{tab:lake}, $1{,}382{,}273$ rows across seven tables. Every experiment reported below reads a frozen snapshot of this schema rather than a live table, so a score quoted in \S\ref{sec:results} resolves to the same rows a reviewer would read.
-
-\begin{table}[!t]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}llrr@{}}
-\toprule
-Domain & Table & Rows & Cols \\
-\midrule
-gold & \texttt{ds\_train\_samples\_v1} & 416,747 & 21+1 \\
-gold & \texttt{ds\_test\_samples\_v1}  & 100,903 & 21+1 \\
-eval & \texttt{ds\_eval\_cases\_v1}    &   2,363 & 28 \\
-eval & \texttt{ds\_judge\_scores\_v1}  & 117,174 & 30 \\
-ops  & \texttt{ds\_run\_facts\_v1}     & 741,665 & 49 \\
-ops  & \texttt{ds\_run\_metrics\_v1}   &       3 & 14 \\
-ops  & \texttt{ds\_feedback\_cases\_v1}&   3,418 & 18 \\
-\midrule
-\multicolumn{2}{@{}l}{Total}             & \textbf{1,382,273} & \\
-\bottomrule
-\end{tabular}
-\caption{Historical production inventory.}
-\label{tab:lake}
-\end{table}
+The schema is sized by a historical production inventory of $1{,}382{,}273$ rows across seven tables (Appendix~\ref{app:lake}). Every experiment reported below reads a frozen snapshot of this schema rather than a live table, so a score quoted in \S\ref{sec:results} resolves to the same rows a reviewer would read.

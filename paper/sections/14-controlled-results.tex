@@ -11,10 +11,10 @@ failures. All 432 episodes belong to exact-template groups. Source, tokenizer,
 model weights and data hashes are recorded; raw option logits and per-leaf
 judge probabilities are retained. The actor and judge inference used
 PyTorch 2.16.0, Transformers 4.57.6 and Apple Metal (float16).
-A fixed-capture CPU replay (PyTorch 2.9.0) reproduced the discrete E1--E7
+A fixed-capture CPU replay (PyTorch 2.9.0) reproduced the discrete deployment-proxy
 outcomes and paired intervals.
 
-\paragraph{E1 and transfer.} For each wording we measure the judge's
+\paragraph{Judge study and transfer.} For each wording we measure the judge's
 conditional probability of the correct class against the incorrect class,
 averaging the two label orders for probe views. We use $K=6$ clean scores
 (three wordings by two orders), $\beta=\lambda=B=0.5$ and select $\theta$
@@ -72,7 +72,7 @@ Dispersion & .249 & .411 & .701 \\
 \label{tab:human-transfer}
 \end{table}
 
-\paragraph{E2.} The policy sees the proposed allocations as four
+\paragraph{Option-head policy.} The policy sees the proposed allocations as four
 formatted tool actions and selects a single option with next-token logits.
 We evaluate 48 states of each S/J/C type, along with 252 matched constituent
 states. The conditional composition results are J 12/20 and C 9/14.
@@ -96,7 +96,7 @@ constituents all succeeded. The paired difference against the saved
 141/144 BF16 selections was 0.7 points (95\% group bootstrap CI
 $[-2.1,3.5]$). The comparison includes changes in precision and runtime.
 
-\paragraph{E3.} For a hidden state $h$ and frozen choice logits $z$, the learned
+\paragraph{Reward arms.} For a hidden state $h$ and frozen choice logits $z$, the learned
 logits are $z+UVh/\sqrt{\dim h}$ with rank eight and zero initial $U$. The
 supervised stage takes 100 AdamW steps on the 48 training S states. The four
 reward arms take 150 steps over all 144 training states, learning rate $0.01$,
@@ -144,7 +144,7 @@ $114/116/115$. The shaping difference is $0.037$ (paired group bootstrap
 95\% CI $[0.005,0.074]$). We retain all 15 adapter snapshots and reload
 them for an independent held-out replay.
 
-\paragraph{E4 and E5.} Six curricula run for ten rounds with identical
+\paragraph{Loop and ablations.} Six curricula run for ten rounds with identical
 initial checkpoints. Each round draws 24 training states, samples one
 action per state and filters by gate, median and state--action novelty.
 The adaptive tree can add one stock-limit criterion per round and
@@ -158,8 +158,8 @@ edits or stopping. Endpoints appear in Table~\ref{tab:llm-replay} and
 full curves in Figure~\ref{fig:llm-empirical}. Scorer ablation yields
 $\tau_b=.709$ without dispersion, $.706$ without probes, $.670$
 under uniform weights, and $.707$ without veto. The other four
-ablations correspond to removing shaping (E3) or tree growth, novelty
-and the quantile (E4). The run preserves earlier admission receipts in the
+ablations correspond to removing shaping, or tree growth, novelty
+and the quantile. The run preserves earlier admission receipts in the
 in-memory ledger, which tests prefix preservation. At round 10, gains measured by the fixed flat proxy exceed
 gains measured by the outcome oracle by $.256/.179/.251$ for the three full
 runs. The evidence records round-wise dependence, weight response, admission
@@ -184,7 +184,7 @@ No probe & 71 & 72 & 88 \\
 \label{tab:llm-replay}
 \end{table}
 
-\paragraph{CUDA replay.} We repeat E4 with the saved supervised
+\paragraph{CUDA replay.} We repeat the ten-round loop with the saved supervised
 attention adapters as the initial policies. A nonempty admission set
 triggers 15 LoRA update steps. All six curricula run for ten rounds in
 each of the same three seeds. Full adaptation loses 31.9 percentage points of accuracy from
@@ -227,12 +227,12 @@ differences at round ten per seed.
 \label{fig:llm-empirical}
 \end{figure}
 
-\paragraph{E6.} On failed episodes, $\pi_\tau(\ell)(1-s^{\mathrm G}_\ell)$
+\paragraph{Leaf localisation.} On failed episodes, $\pi_\tau(\ell)(1-s^{\mathrm G}_\ell)$
 selects a leaf for oracle replacement. We integrate uniform selection
 over eligible leaves. Localisation is 93.5\% versus 73.1\%; recovery is
 71.3\% versus 50.9\%. The human-labelled transfer measures localisation.
 
-\paragraph{E7.} We sweep $K\in\{1,2,3,6\}$,
+\paragraph{Compute grid.} We sweep $K\in\{1,2,3,6\}$,
 $B\in\{0,0.25,0.5,1\}$ and segment caps $1,2,3$. The 48 settings record
 rank agreement and wall-clock p50/p95 for cached scoring with exact
 Shapley credit. Judge capture took 99.7 seconds for 633,636 input tokens

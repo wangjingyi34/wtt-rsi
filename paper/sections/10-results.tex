@@ -64,10 +64,40 @@ SFT raises C pass from $0.8958$ to $0.9514$ ($46/45/46$ per seed; paired differe
 With signs oriented so that positive $\Delta\tau_b$ and negative $\Delta\Delta_{\mathrm{adv}}$ favour the full model (Table~\ref{tab:app-e5}), uniform $\pi$ leaves probe prices unchanged yet raises $\tau_b$ to $0.3656$ ($\Delta\tau_b=-0.0331$, CI $[-0.0571,-0.0092]$) and raises the mean signed drop from $0.0056$ to $0.0098$ ($\Delta\Delta_{\mathrm{adv}}=-0.0042$, CI $[-0.0057,-0.0027]$). Removing the adversary ($\lambda=0$) raises the mean signed drop to $0.0121$ ($\Delta\Delta_{\mathrm{adv}}=-0.0066$, CI $[-0.0096,-0.0036]$) with $\Delta\tau_b=-0.0062$ (CI $[-0.0236,0.0095]$). Dispersion-off ($\beta=0$: $\Delta\tau_b=-0.0056$, CI $[-0.0239,0.0135]$) and gate-off ($\theta=0$: $+0.0011$, CI $[-0.0167,0.0189]$) intervals cross zero. On the policy tasks, full-minus-ablated $\Delta C_{\mathrm{pass}}$ is $-0.0069$ ($\kappa=0$), $-0.0139$ (no-novelty) and $-0.0417$ (static-tree or no-quantile), all with $n=3$ CIs crossing zero.
 
 \paragraph{Entity attribution.}
-Ranking entities by $A(e)$ does not separate from random selection on this suite. Precision@5 is $0.8800$ against $0.8444$ and standard recall@5 is $0.7312$ against $0.6985$; both paired differences include zero. The cause is coverage saturation rather than ranking quality. A deterministic CPU replay shows that the two arms cover identical item-id sets on all $45$ cases, because five selected entities already exceed the $2.62$ order items an episode averages. The oracle repair then recovers the same rule-exact outcome in both arms ($+0.7926$ item-exact gain, $100\%$ full recovery, Wilcoxon $p=1.0$). The same run exposes a judge--oracle mismatch: after the repair the verifier accepts every episode, yet the judge score falls from $0.6566$ to $0.6514$.
+Ranking entities by $A(e)$ does not separate from random selection here: precision@5 is $0.8800$ against $0.8444$ and standard recall@5 $0.7312$ against $0.6985$, both paired differences including zero. A deterministic CPU replay shows why: the two arms cover identical item-id sets on all $45$ cases, because five selected entities already exceed the $2.62$ order items an episode averages. Oracle repair then recovers the same rule-exact outcome in both arms ($+0.7926$ item-exact gain, $100\%$ recovery, Wilcoxon $p=1.0$), yet the judge score falls from $0.6566$ to $0.6514$, a direct judge--oracle mismatch.
 
 \paragraph{Compute--fidelity trade-off.}
 Across the grid, $\tau_b$ spans $[0.3334,0.4285]$ (Table~\ref{tab:app-e7}). The best point $(K=9,B=0.5,m=4)$ uses $2{,}146$ calls and p50 $5.97$\,s versus $216$ calls and $0.85$\,s at $(K=1,B=0,m=4)$, a marginal gain of $0.0298$ per $1{,}000$ extra calls. Raising $K$ alone to $9$ at $B=0$ gives $0.4148$ ($1{,}944$ calls). Budget is non-monotone: at $K=9,m=4$, $B=1$ falls to $0.3764$ ($2{,}523$ calls), whereas $(K=1,B=1,m=4)$ gives $0.4146$ ($795$ calls). The $m=8$ and per-leaf settings coincide ($n\le8$; baseline $\tau_b=0.3334$, $242$ calls), while $m=4$ merges traces with few leaves (mean $2.7$ segments).
 
+\begin{table}[!htb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Condition & Seed 13 & 29 & 47 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Post-training reward arms}}\\
+Frozen zero-shot & 91 & 91 & 91 \\
+Supervised head & 95 & 95 & 94 \\
+Outcome oracle & 131 & 130 & 130 \\
+Flat proxy & 120 & 118 & 120 \\
+Gated score & 119 & 119 & 117 \\
+Gated, Shapley shaping & 128 & 128 & 128 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Round 10 of the ten-round replay}}\\
+Initial & 95 & 95 & 94 \\
+Full & 51 & 67 & 51 \\
+Static tree & 76 & 55 & 36 \\
+No weight update & 54 & 63 & 49 \\
+No novelty & 49 & 101 & 45 \\
+No quantile & 62 & 50 & 36 \\
+No probe & 71 & 72 & 88 \\
+\bottomrule
+\end{tabular}
+\caption{Controlled exact successes (144 test states).}
+\label{tab:controlled-main}
+\end{table}
+
 \paragraph{Controlled suites.}
-On $144$ restricted-option test items (Table~\ref{tab:inventory-score}), \gates{} reaches $\tau_b=0.670$ vs.\ Tree-mean $0.715$ (point difference $-0.045$) and ECE $0.245$ vs.\ $0.515$, but a held-out rewording shift of $|\Delta|=0.167$ vs.\ $0.040$ on $96$ rewordable items; ablations give $\tau_b=0.709$ ($\beta=0$), $0.706$ (no probes), $0.670$ (uniform $\pi$) and $0.707$ (no veto). On $410$ transfer episodes, \gates{} minus Tree-mean $\tau_b$ intervals cross zero ($-0.011$, CI $[-0.049,0.027]$ HotpotQA; $-0.007$, CI $[-0.039,0.024]$ $\tau^2$; Table~\ref{tab:human-transfer}). With $0.5$B option heads, SFT $(95,95,94)$ improves to outcome $(131,130,130)$, flat $(120,118,120)$, gated $(119,119,117)$ and gated Shapley $(128,128,128)$; the shaping-minus-gated interval is $[0.016,0.127]$. The zero-shot base solves $91$ ($34/48$ S, $31/48$ J, $26/48$ C). Attention LoRA SFT $(101,105,100)$ reaches outcome $(132,129,127)$ vs.\ flat $(105,117,110)$, gated $(106,114,109)$ and shaped $(114,116,115)$. Ten-round replay reduces full head counts $(95,95,94)\to(51,67,51)$ (no-probe $(71,72,88)$) and CUDA LoRA $(101,105,100)\to(78,45,45)$ (mean accuracy loss $31.9$ percentage points, CI $[22.0,41.4]$; $16.7$ points below static tree, CI $[13.0,20.6]$), while five 35B head recipes remain at ceiling $144/144$ after dipping to $140$. Deficit-selected oracle leaf repair achieves $93.5\%$ localisation and $71.3\%$ recovery vs.\ $73.1\%$ and $50.9\%$ for uniform (Appendix~\ref{app:controlled}).
+On $144$ restricted-option test items (Table~\ref{tab:inventory-score}), \gates{} reaches $\tau_b=0.670$ vs.\ Tree-mean $0.715$ (point difference $-0.045$) and ECE $0.245$ vs.\ $0.515$, but a held-out rewording shift of $|\Delta|=0.167$ vs.\ $0.040$ on $96$ rewordable items; ablations give $\tau_b=0.709$ ($\beta=0$), $0.706$ (no probes), $0.670$ (uniform $\pi$) and $0.707$ (no veto). On $410$ transfer episodes, \gates{} minus Tree-mean $\tau_b$ intervals cross zero ($-0.011$, CI $[-0.049,0.027]$ HotpotQA; $-0.007$, CI $[-0.039,0.024]$ $\tau^2$; Table~\ref{tab:human-transfer}). With $0.5$B option heads every reward arm beats the supervised head, and Shapley shaping adds $[0.016,0.127]$ over its gated counterpart (Table~\ref{tab:controlled-main}); the zero-shot base solves $91$. The same ordering holds under attention LoRA, where SFT $(101,105,100)$ reaches outcome $(132,129,127)$ against shaped $(114,116,115)$. Ten-round replay instead reduces full head counts to $(51,67,51)$ and CUDA LoRA to $(78,45,45)$ (mean loss $31.9$ points, CI $[22.0,41.4]$; $16.7$ points below static tree, CI $[13.0,20.6]$), while five 35B head recipes stay at ceiling $144/144$ after dipping to $140$. Deficit-selected oracle leaf repair achieves $93.5\%$ localisation and $71.3\%$ recovery vs.\ $73.1\%$ and $50.9\%$ for uniform (Appendix~\ref{app:controlled}).
