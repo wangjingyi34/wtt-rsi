@@ -1,5 +1,5 @@
 suite,pass,length,score_var,composition,manifest_id
-S,,,,na,
-J,,,,na,
-C,,,,na,
-Composition (C given leaves),na,na,na,,
+S,0.979167,1.000000,0.000000,na,dep-e2-357e92b2ab3bdc80
+J,1.000000,2.416667,0.005000,na,dep-e2-357e92b2ab3bdc80
+C,0.895833,2.833333,0.028333,na,dep-e2-357e92b2ab3bdc80
+Composition (C given leaves),na,na,na,0.895833,dep-e2-357e92b2ab3bdc80

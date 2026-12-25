@@ -32,30 +32,39 @@ its id here.  A filled row without a manifest is rejected by the checker.
 
 ## Validate
 
+From the repository root (in the manuscript handoff tree, use `cd oss` instead):
+
 ```bash
-cd oss && python3 check_results.py        # or: make results-check (in paper/)
+python3 check_results.py
+python3 -m experiments.compute_supplementary_stats --check
+python3 -m experiments.fill_paper_from_results --check
 ```
 
-The checker enforces the schema, rejects non-numeric cells, and rejects a
-filled row without `manifest_id`.  An all-blank template is valid and prints
-`all slots pending`.
+Expected `check_results.py` summary: `TOTAL 81, filled=80, pending=1, na=40, RESULT: OK`.
+The checker enforces the schema, rejects non-numeric cells, and verifies that every
+filled row references a `dlrsi.manifest/v2` record whose declared artifact SHA-256
+hashes match the files under `evidence/`.
 
 ## Filling the paper
 
 1. Put the measured values into the CSV (one pinned run per seed; report the
    mean in the CSV, keep seed-level rows in the evidence archive).
-2. Replace the matching `\pend` in `paper/sections/13-appendix.tex` with the
-   number and add the manifest id in the table caption or a footnote
-   (`\texttt{<manifest_id>}`).
-3. Never fill a cell from the diagnostic simulation in `oss/results/`.
-4. Rebuild and check: `make distclean && make`; body must stay ≤ 8 pages,
-   0 errors, 0 undefined references, 0 overfull boxes.
+2. Regenerate the managed LaTeX blocks (do not hand-edit between the
+   `DEPLOYMENT TABLES` / `MAIN DEPLOYMENT SUMMARY` markers):
+   `python3 -m experiments.fill_paper_from_results --write`.
+3. Never fill a deployment cell from the diagnostic simulator outputs
+   (`results/sim_*.json` or `results/inventory_*_*.json`), which live in this
+   folder only as historical controlled-simulator records.
+4. Rebuild and check (`cd paper && make distclean && make && python3 verify_layout.py`):
+   body and Limitations/Acknowledgments stay ≤ 8 pages (References may continue),
+   appendices follow References, and there are 0 undefined references and 0
+   overfull boxes.
 
 ## 冻结证据校验
 
 有数值的行必须引用 `evidence/manifests/<manifest_id>.json`。清单使用
 `dlrsi.manifest/v2`，声明 `kind=deployment`、对应实验和 manifest ID，
 并记录快照包标识、树版本、冻结参数摘要、完整代码提交和证据文件摘要。
-`oss/benchmark/manifest.example.json` 是字段示例。校验器核对文件存在性、
+`benchmark/manifest.example.json` 是字段示例（`oss/` 镜像布局下为 `oss/benchmark/manifest.example.json`）。校验器核对文件存在性、
 边界及 SHA-256，拒绝 NaN、无穷和诊断清单。提交入表前还需人工核对
 运行身份、逐条记录与聚合程序，内容摘要只能核验一致性。

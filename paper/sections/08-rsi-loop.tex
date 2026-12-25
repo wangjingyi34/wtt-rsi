@@ -1,0 +1,18 @@
+\section{Self-Growing RSI Loop}
+\label{sec:rsi}
+
+\paragraph{Discovery and synthesis.} Let $s^{\mathrm G}_\ell$ denote mean gated score of $\ell$ on adaptive validation episodes (unmeasured leaves excluded). Leaf and node deficits are $\delta(\ell)=W(\ell)(1-s^{\mathrm G}_\ell)$ and $\delta(v)=\sum_{\ell\in L(v)}\delta(\ell)$. Discovery ranks $\delta(v)$ and $A(e)$ and samples frontier leaves $\zeta_{\mathrm{lo}}\le s_\ell\le\zeta_{\mathrm{hi}}$ weighted by $\delta(\ell)4s_\ell(1-s_\ell)$. Five generators propose candidates: $\Sigma^{\mathrm S}(\ell)$ (one leaf), $\Sigma^{\mathrm J}(v,\ell_1,\ell_2)$ (sibling pair with shared credit), $\Sigma^{\mathrm C}(L)$ (cross-branch leaves each passing their gate alone), $\Sigma^{\mathrm A}(\tau)$ (worst-case probes of accepted $\tau$ promoted to environments~\citep{silver2018alphazero}) and $\Sigma^{\mathrm G}(e)$ (growth proposals from attribution peaks mapped to the five edits: dispersion$\to$ramify, stage$\to$insert-step, entity$\to$sprout/graft, decay$\to$prune).
+
+\paragraph{Admission and isolation.} Admission requires
+\begin{equation}
+AC(\tau)=G(\tau)\mathbf{1}[S^{\mathrm G}(\tau)\ge q_{1-\alpha}]\mathbf{1}[\mathrm{nv}(\tau)],
+\label{eq:accept}
+\end{equation}
+with $q_{1-\alpha}$ computed after all round pool scores arrive and $\mathrm{nv}$ enforcing group decontamination against training/holdout and digest non-saturation (\S\ref{sec:experiments} gives concrete rules). Quantiles and novelty counter self-consumption~\citep{alemohammad2024selfconsuming}. Admitted S enters training, J/C enters versioned adaptive validation, and holdout is never used for training or discovery. Every row stores tree address, lineage key, score, snapshot and tree version (reference round: Algorithm~\ref{alg:rsi}).
+
+\paragraph{Integration.} Weights track deficits and policy rewards use segment credit:
+\begin{align}
+w_v&\leftarrow\frac{w_v(1+\eta\bar\Delta_v)}{\sum_{u\in\mathrm{ch}(p)}w_u(1+\eta\bar\Delta_u)},\label{eq:weight-update}\\
+r(\tau)&=S^{\mathrm G}(\tau)+G(\tau)\kappa\sum_{i=1}^{m}\varphi_i g_i,\label{eq:rl-reward}
+\end{align}
+In the generic design $\bar\Delta_v$ is the mass-weighted mean leaf deficit over measured children (incomplete sibling support receives no update), keeping weights positive with sibling sum $1$ (Appendix~\ref{app:proofs}). Here $g_i\in[0,1]$ is segment outcome and $\kappa\ge0$ weights signed Shapley shaping on gate-passing traces. Growth commits iff (I1)--(I5) hold on reweighted $T_t^w$, and the policy is fine-tuned on admitted traces with a KL-regularised clipped objective on $r(\tau)$~\citep{schulman2017ppo,shao2024deepseekmath}. Worker concretisations are in \S\ref{sec:experiments}.

@@ -1,0 +1,32 @@
+{
+  "baselines_K1_B0": [
+    {
+      "judge_calls": 216,
+      "latency_p50_s": 0.854442,
+      "m": "4",
+      "tau_b": 0.370944
+    },
+    {
+      "judge_calls": 242,
+      "latency_p50_s": 0.899726,
+      "m": "8",
+      "tau_b": 0.333396
+    },
+    {
+      "judge_calls": 242,
+      "latency_p50_s": 0.763868,
+      "m": "per-leaf",
+      "tau_b": 0.333396
+    }
+  ],
+  "best_point": {
+    "B": "0.5",
+    "K": "9",
+    "m": "4",
+    "tau_b": 0.428499
+  },
+  "grid_points": 48,
+  "manifest_id": "dep-e7-88563f2bc3f5b056",
+  "tau_b_max": 0.428499,
+  "tau_b_min": 0.333396
+}

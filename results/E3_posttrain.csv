@@ -1,7 +1,7 @@
 recipe,S_G,C_pass,tool_use,GC,H,manifest_id
-SFT,,,,,,
-SFT+RL_outcome,,,,,,
-SFT+RL_flat,,,,,,
-SFT+RL_gate,,,,,,
-Full (Eq. 13),,,,,,
+SFT,0.658864,0.951389,1.000000,na,na,dep-e3-f882200547eecd82
+SFT+RL_outcome,0.658563,0.972222,1.000000,na,-0.021134,dep-e3-f882200547eecd82
+SFT+RL_flat,0.658871,0.944444,1.000000,na,0.006951,dep-e3-f882200547eecd82
+SFT+RL_gate,0.659088,0.937500,1.000000,na,0.014113,dep-e3-f882200547eecd82
+Full (Eq. 13),0.658934,0.930556,1.000000,na,0.020903,dep-e3-f882200547eecd82
 Reference (Opus 5.5),,,,na,na,

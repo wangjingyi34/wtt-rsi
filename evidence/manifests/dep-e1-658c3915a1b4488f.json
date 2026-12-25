@@ -1,0 +1,29 @@
+{
+  "artifacts": {
+    "deployment/E1/raw_part0.json": "c18da5c320ab51ea2e1a9cc9c28fa5c4a95c718a39aa801a03af7f695d327b1a",
+    "deployment/E1/raw_part1.json": "9988c325523296875ac1bb6caf4ebef5e8e39f77d76ccc61b49e65b1abf30bdb",
+    "deployment/E1/raw_part2.json": "dac5468956bf44cfb590c1ece6b4e6385e100c7fb19544bef58a4b5cf4861a29",
+    "deployment/E1/summary.json": "a2bb81e2fb9e67fa73d679a99a14b09b2f804a7707dfdd7495c046061da3939b"
+  },
+  "experiment": "E1",
+  "format": "dlrsi.manifest/v2",
+  "git_commit": "4db1431293d2fa7592ec72ad90edf3bb89addedc",
+  "kind": "deployment",
+  "manifest_id": "dep-e1-658c3915a1b4488f",
+  "params": {
+    "B": 0.5,
+    "K": 6,
+    "T": 200,
+    "ablations": "full minus ablated on identical shared K=6 draws",
+    "beta": 0.5,
+    "lam": 0.5,
+    "n_test": 615,
+    "protocol": "deployment-proxy-e1",
+    "reference": "process_reference = mean step y; gate_ref = 1[final_human==1]",
+    "seed": 13,
+    "theta": 0.4
+  },
+  "params_sha256": "658c3915a1b4488feab42e85893f7d7377af73af608bb6810b79857a66364730",
+  "snapshot_id": "apb-bundle-sha256:80cf09e342848f2e7c61ba009fe712986336652877f47632d3c3f303f68858e9",
+  "tree_version": "e1-proj-v2:apb-projection"
+}

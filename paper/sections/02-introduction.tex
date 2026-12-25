@@ -1,0 +1,13 @@
+\section{Introduction}
+\label{sec:intro}
+
+Tool-using agents fail by skipping checks, corrupting tool calls or misallocating shared budgets---errors that outcome rewards blur and flat step averages overweight on trivial steps~\citep{lightman2023verify,li2026toolprmbench,fan2026agentprocessbench}. Self-improving loops that synthesise their own tasks~\citep{star2022,aksitov2024rest,agentgym2024} risk optimising rubric artefacts instead.
+
+We propose \textbf{WTT-RSI}: a versioned world-task tree and \textbf{\gates{}} scorer drive deficit-based task synthesis and tree edits, with gated quantile/novelty admission and an immutable holdout.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{Scoring and theory} (\S\ref{sec:world-tree}--\S\ref{sec:scoring}). \gates{} combines conservative evidence, LP-minimax priced probes, Shapley segment credit and critical vetoes; we prove a margin-conditioned probe-stability bound (Proposition~\ref{prop:gate-stab}) and exact credit/attribution identities.
+\item \textbf{Constrained RSI loop} (\S\ref{sec:rsi}). Five synthesis operators and five tree edits obey invariants (I1)--(I5), quantile/novelty admission and group decontamination, persisted by lineage keys.
+\item \textbf{Falsifying multi-tier evidence} (\S\ref{sec:experiments}--\S\ref{sec:analysis}). Manifest-pinned runs on 16 DCUs plus separate controlled suites localise probe sensitivity, composition bottlenecks and a failure mechanism: compressed, misaligned judge scores render gates inert. Our unexecuted $2{,}500\times3$ human/Opus~5.5 protocol is explicitly marked pending.
+\end{itemize}

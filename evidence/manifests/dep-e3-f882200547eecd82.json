@@ -1,0 +1,39 @@
+{
+  "artifacts": {
+    "deployment/E3/rl_flat_seed13.json": "00b856a96ba214f35371ecf67c8ada60edeee67d8690b6590d0f9c73869865a2",
+    "deployment/E3/rl_flat_seed29.json": "7bf126087032f6521dfdafd2a2e3b433607679ddf2cc05dfd326ff331fb12e4a",
+    "deployment/E3/rl_flat_seed47.json": "a37dbb92e78a5ee074394f31ac5e4fb1e3b1d474119f4d5cb6780e0b312e13be",
+    "deployment/E3/rl_full_seed13.json": "f8e0968242c822691d5ec85a6921bf7ce2d1a43716f397283d04603d748c1db9",
+    "deployment/E3/rl_full_seed29.json": "09737ff1659c1f867d7c3582ec1a8a3c056e79058281dc2fae88256bb3ad081b",
+    "deployment/E3/rl_full_seed47.json": "ca6fcfd35ee9ae96e4f9c76280e4f15661e0bb4e22d94d21a774d1bcd10c767f",
+    "deployment/E3/rl_gate_seed13.json": "65f18c8bde36391369154e8a6c1df2af28c104ee8565d2d8cbcc3818a1b80aaf",
+    "deployment/E3/rl_gate_seed29.json": "98ec23d2cd9504eaf95b25420d8478ed4245d9646bd062368eb61412b2f63720",
+    "deployment/E3/rl_gate_seed47.json": "befa0327dbfce78c705d6825656a11bee1e33b730ddcc77eadd26a6acfb862a7",
+    "deployment/E3/rl_outcome_seed13.json": "11a7fe4c6aa98f019855ca26ac8bc56a4a4f9db947eed336450d093dc87feafe",
+    "deployment/E3/rl_outcome_seed29.json": "a0a2dd601da0b4597ab172fc8862589dd44a13ecad8b0d1aa5a6f9414dccba45",
+    "deployment/E3/rl_outcome_seed47.json": "033add088ce8750d180e54c867b5e8a2da9f4e24bf647bc8f313086c98980e0d",
+    "deployment/E3/sft_seed13.json": "65a546cf2ced14f6a7cb5fd0340519d466339fb9c60451a16a9f6afdd69cf827",
+    "deployment/E3/sft_seed29.json": "04176431c8d3bae71604bedcaa53a8d9fd2bfe80307105d377ef8a24c72750c8",
+    "deployment/E3/sft_seed47.json": "ff53be66e79cdea9538134e1107b4a68b860a0b2fa65a406e8c561ea1feaed66",
+    "deployment/E3/summary.json": "46fe3c1ba7b2b163c5335ac74aa685a94ddff03823f144f730533245086248ca"
+  },
+  "experiment": "E3",
+  "format": "dlrsi.manifest/v2",
+  "git_commit": "4db1431293d2fa7592ec72ad90edf3bb89addedc",
+  "kind": "deployment",
+  "manifest_id": "dep-e3-f882200547eecd82",
+  "params": {
+    "GC_note": "GC pending: requires Opus 5.5 M_ref which was not queried in this environment",
+    "H_definition": "(S_G - S_G_SFT) - (C_pass - C_pass_SFT) vs common-seed SFT anchor",
+    "env_version": "toolinv-v3-prio-budget",
+    "protocol": "deployment-proxy-e3-lora-rl",
+    "seeds": [
+      13,
+      29,
+      47
+    ]
+  },
+  "params_sha256": "f882200547eecd82dd2cf0d7a22878dfe3fe79930a39367ec2044a03aacee95f",
+  "snapshot_id": "inventory-v1-manifest-sha256:e46aa00ffc04d638635de9dd344d3550e04fe5f0ea616e85212477e025c35d8b",
+  "tree_version": "inventory-v1:T0-36-leaves"
+}

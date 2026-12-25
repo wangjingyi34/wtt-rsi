@@ -1,0 +1,44 @@
+\section{\gates{}: Trajectory-Grounded Scoring}
+\label{sec:scoring}
+
+\gates{} scores trajectory $\tau$ on its exercised leaves $L(\tau)$ (schematic Figure~\ref{fig:gates} and notation Table~\ref{tab:notation} in Appendix; Algorithm~\ref{alg:gates-body}).
+
+\paragraph{Evidence and priced adversary.} $K$ judgments per leaf yield mean $\bar s_\ell\in[0,1]$ and sample variance $\hat\sigma_\ell^2$ ($0$ if $K=1$) and conservative evidence score $s^{\mathrm E}_\ell=\max\{0,\bar s_\ell-\beta\hat\sigma_\ell\}$ ($\beta\ge0$; a design choice, not a coverage guarantee). Five replayable probes---paraphrase, reorder, distractor, tool corruption, truncation---form $\Delta(\tau)$ targeting leaf sets $A(\delta)$ at price $c(\delta)=\sum_{\ell\in A(\delta)}\pi_\tau(\ell)$. Over distributions $\mathcal{Q}_B=\{q:\E_q[c(\delta)]\le B\}$, adversarial leaf score $s^{\mathrm A}_\ell$ is the LP minimax value~\citep{boyd2004convex}:
+\begin{equation}
+\begin{aligned}
+s^{\mathrm A}_\ell&=\min_{q\in\mathcal{Q}_B}\sum_\delta q(\delta)s(\ell,\tau\oplus\delta)\\
+&=\max_{\gamma\geq0}\big[\min_\delta\{s(\ell,\tau\oplus\delta)+\gamma c(\delta)\}-\gamma B\big],
+\end{aligned}
+\label{eq:adversarial}
+\end{equation}
+where $s(\ell,\tau\oplus\delta)$ is the probed leaf score. With fixed shares, a probe moves $S$ by at most $c(\delta)$ (in expectation at most $B$) and $s^{\mathrm A}_\ell(B)$ is non-increasing in $B$ (Proposition~\ref{prop:adv}). Per-leaf minimisation makes $\{s^{\mathrm A}_\ell\}$ a lower envelope, not one shared probe's score.
+
+\paragraph{Mixing and Shapley credit.} Mixing $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$ yields tree score $S(\tau)=\sum_{\ell\in L(\tau)}\pi_\tau(\ell)s_\ell$ (Proposition~\ref{prop:lip}). For node $v$, exercised mass $m_v=\sum_{\ell\in L_\tau(v)}\pi_\tau(\ell)$ ($L_\tau(v)=L(v)\cap L(\tau)$) and normalised score $u_v$ are
+\begin{equation}
+u_v=m_v^{-1}\textstyle\sum_{\ell\in L_\tau(v)}\pi_\tau(\ell)s_\ell\quad(m_v>0).
+\label{eq:gate-agg}
+\end{equation}
+Partition $L(\tau)$ into $m$ segments $\{L_i\}$ (each leaf to the first segment relying on it), $L(A)=\bigcup_{i\in A}L_i$, with coalition value $v(A)=\sum_{\ell\in L(A)}W(\ell)s_\ell/\sum_{\ell\in L(A)}W(\ell)$ ($v(\emptyset)=0$). Segment Shapley credit $\varphi_i=\E_\sigma[v(A^\sigma_i\cup\{i\})-v(A^\sigma_i)]$ over uniform permutations $\sigma$ is efficient: $\sum_i\varphi_i=v(N)=S(\tau)$ because $L(N)=L(\tau)$ and $Z_\tau=\sum_{\ell\in L(\tau)}W(\ell)$. Exact enumeration uses $2^m$ coalitions for $m\le8$, else unbiased $T_{\mathrm{sh}}$-permutation sampling.
+
+\begin{algorithm}[!t]
+\caption{\gates{} scoring of trajectory $\tau$}
+\label{alg:gates-body}
+\scriptsize
+\begin{algorithmic}[1]
+\REQUIRE $L(\tau)$, $\pi_\tau$, $\{L_i\}$; $K,\beta,\lambda,B,\theta,T_{\mathrm{sh}}$ ($T$ fixed)
+\ENSURE $S^{\mathrm G},G,\{\varphi_i\},F(\tau)$
+\STATE $s^{\mathrm E}_\ell\gets\max\{0,\bar s_\ell-\beta\hat\sigma_\ell\}$; $s^{\mathrm A}_\ell$ by Eq.~\eqref{eq:adversarial}
+\STATE $s_\ell\gets(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$; $\varphi_i$ from $v(A)$ (exact or $T_{\mathrm{sh}}$)
+\STATE $u_v$ by Eq.~\eqref{eq:gate-agg}; $F\gets\{v\ \mathrm{crit}:\ m_v>0,\ u_v<\theta\}$; $G\gets\mathbf{1}[F=\emptyset]$
+\STATE $s^{\mathrm G}_\ell\gets s_\ell\mathbf{1}[\ell\notin\bigcup_{v\in F}L(v)]$
+\RETURN $S^{\mathrm G}=\sum_\ell\pi_\tau(\ell)s^{\mathrm G}_\ell$, $G$, $\{\varphi_i\}$, $F(\tau)$
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Veto gate.} Vetoes apply strictly below $\theta$: $F(\tau)=\{v\ \mathrm{critical}:m_v>0,\ u_v<\theta\}$, $G=\mathbf{1}[F(\tau)=\emptyset]$, $s^{\mathrm G}_\ell=s_\ell\mathbf{1}[\ell\notin\bigcup_{v\in F(\tau)}L(v)]$, and $S^{\mathrm G}=\sum_{\ell\in L(\tau)}\pi_\tau(\ell)s^{\mathrm G}_\ell$ (note $u_v$ uses mixed $s_\ell$). Vetoing removes failed-subtree mass without compensating siblings: $S^{\mathrm G}\le S$ (equality iff vetoed mass is $0$) and $S^{\mathrm G}\le1-\Pi_F$ for vetoed share $\Pi_F$ (Proposition~\ref{prop:gate}).
+
+\begin{proposition}[Gate stability under probe budgets]
+\label{prop:gate-stab}
+Fix $\pi_\tau$ and $s_\ell$. Suppose probe $\delta$ changes scores only on $A(\delta)\subseteq L(\tau)$ within $[0,1]$, and set $b_v(\delta)=\sum_{\ell\in A(\delta)\cap L_\tau(v)}\pi_\tau(\ell)/m_v$. If $|u_v-\theta|>b_v(\delta)$ for every critical $v$ with $m_v>0$ and every $\delta\in\mathrm{supp}(q)$, then $F(\tau)$ and $G(\tau)$ are identical for all $\delta\in\mathrm{supp}(q)$, and every $q\in\mathcal{Q}_B$ satisfies $\E_q|S^{\mathrm G}(s_\delta)-S^{\mathrm G}(s)|\le\E_q[c(\delta)]\le B$.
+\end{proposition}
+\emph{Proof sketch.} $|u_{v,\delta}-u_v|\le b_v(\delta)$ and strict separation from $\theta$ preserve every veto decision, so score changes survive only on unvetoed leaves of $A(\delta)$ and sum to at most $c(\delta)$ (Appendix~\ref{app:proofs}). Without the margin, crossing $\theta$ can jump $S^{\mathrm G}$ from $0$ to $\theta+p\epsilon$ at price $p$ (counterexample in Appendix~\ref{app:proofs}). Fixed shares and leaf-local changes are required; complexity is in Appendix~\ref{app:counts} and reference variants in Appendix~\ref{app:alg}.

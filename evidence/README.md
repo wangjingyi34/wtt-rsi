@@ -10,6 +10,7 @@ Deployment-proxy results (E1–E7 on the 16-DCU pool) are recorded under:
 ```
 evidence/
 ├── manifests/          <manifest_id>.json   dlrsi.manifest/v2, kind=deployment
+├── analysis/           deployment_proxy_stats.json (paired bootstrap & diagnostics)
 ├── deployment/
 │   ├── E1/             raw shard JSONs + summary.json (APB 615 test trajectories)
 │   ├── E2/             base_raw.json + summary.json
@@ -21,7 +22,9 @@ evidence/
 └── llm-inventory/      earlier controlled-synthetic / inventory fixtures and CUDA replays
 ```
 
-Internal lakehouse governance metadata (private Iceberg table names, snapshot IDs, and SSO
-session receipts collected during production input auditing) is **not** distributed in this
-public repository; only the public benchmark results and their content-addressed manifests
-are published here. Opus 5.5 `M_ref` reference cells remain pending (blank / `na` as specified).
+Internal lakehouse governance metadata (private Iceberg table names, production Iceberg
+snapshot IDs, and SSO session receipts collected during production input auditing) is **not**
+distributed in this repository; the manifest `snapshot_id` values above are content-addressed
+SHA-256 bundle identifiers for public benchmark fixtures. Internal production-protocol blind
+adjudication (2,500 x 3 = 7,500 human labels) and Opus 5.5 `M_ref` reference measurements are
+also not executed here: Opus 5.5 `M_ref` cells remain pending (blank) and `GC`/`H` are `na`.

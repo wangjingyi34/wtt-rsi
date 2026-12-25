@@ -206,5 +206,37 @@ class TestEndToEndAggregationAndManifests(unittest.TestCase):
             self.assertNotEqual(rows[4][3], "na")
 
 
+class TestPaperResultGeneratorGuards(unittest.TestCase):
+    def test_apply_block_marker_integrity(self):
+        from experiments import fill_paper_from_results as F
+        b, e = F.MAIN_BEGIN, F.MAIN_END
+        base = "head\n\\section{Results}\n\\label{sec:results}\n"
+        anchor = "\\label{sec:results}\n"
+        one = F.apply_block(base, b + "\nX\n" + e + "\n", b, e, anchor=anchor)
+        self.assertEqual(one.count(b), 1)
+        self.assertEqual(one.count(e), 1)
+        two = F.apply_block(one, b + "\nY\n" + e + "\n", b, e, anchor=anchor)
+        self.assertIn("Y", two)
+        self.assertNotIn("\nX\n", two)
+        for bad in (one + "\n" + b + "\nZ\n" + e, one + "\n" + e, base + "\n" + b, base + "\n" + e):
+            with self.assertRaises(ValueError):
+                F.apply_block(bad, "NEW", b, e)
+
+    def test_generated_blocks_and_h_joint_cis_match_sources(self):
+        from experiments import fill_paper_from_results as F
+        r_dir, e_dir, _ = F.default_paths()
+        stats = json.loads((e_dir / "analysis" / "deployment_proxy_stats.json").read_text(encoding="utf-8"))
+        ph = stats["E3_rule_judge_alignment"]["paired_H_vs_SFT"]
+        app_block = F.render_deployment_block(r_dir, e_dir)
+        for arm, ent in ph.items():
+            lo, hi = ent["ci95_joint_item_bootstrap"]
+            self.assertIn(f"[{lo:+.4f},{hi:+.4f}]", app_block, arm)
+        main_block = F.render_main_deployment_summary(r_dir, e_dir)
+        self.assertEqual(main_block.count(F.MAIN_BEGIN), 1)
+        self.assertEqual(main_block.count(F.MAIN_END), 1)
+        self.assertIn("ECE vs Tree-mean", main_block)
+        self.assertNotIn("ECE (lower better) vs Tree-mean", main_block)
+
+
 if __name__ == "__main__":
     unittest.main()

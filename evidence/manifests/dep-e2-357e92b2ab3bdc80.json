@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "deployment/E2/base_raw.json": "7a0ef38e4491226cd75c1734ec0ef1a60f1e7c11a61ae5e04770b4cf5c87d6bb",
+    "deployment/E2/summary.json": "a578c9049224db3b843c6f5dd72906dd9b368bcb5deae8d3b5d3d32971796b42"
+  },
+  "experiment": "E2",
+  "format": "dlrsi.manifest/v2",
+  "git_commit": "4db1431293d2fa7592ec72ad90edf3bb89addedc",
+  "kind": "deployment",
+  "manifest_id": "dep-e2-357e92b2ab3bdc80",
+  "params": {
+    "T_sample": 0.8,
+    "composition_definition": "P(C exact pass | all constituent leaves exact pass in same item state)",
+    "env_version": "toolinv-v3-prio-budget",
+    "length_definition": "mean number of exercised order-line leaves per trajectory",
+    "n_samples": 5,
+    "protocol": "deployment-proxy-e2-toolinv"
+  },
+  "params_sha256": "357e92b2ab3bdc8094a2f612483465c353149f8be0c0bc3752947ec2eaa98614",
+  "snapshot_id": "inventory-v1-manifest-sha256:e46aa00ffc04d638635de9dd344d3550e04fe5f0ea616e85212477e025c35d8b",
+  "tree_version": "inventory-v1:T0-36-leaves"
+}

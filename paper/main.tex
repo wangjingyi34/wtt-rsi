@@ -1,0 +1,149 @@
+% Use pagewise line numbering (with acl.sty's switch option) so deferred galley
+% lines are positioned in their final column's outer margin on LaTeX >=2025-06.
+\PassOptionsToPackage{pagewise}{lineno}
+\documentclass[11pt]{article}
+
+% Change "review" to "final" to generate the final (camera-ready) version.
+% Change to "preprint" to generate a non-anonymous version with page numbers.
+\usepackage[review]{acl}
+
+% Standard package includes
+\usepackage{times}
+\usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters
+\usepackage[T1]{fontenc}
+
+% UTF8 encoding
+\usepackage[utf8]{inputenc}
+
+% Improve layout and typography
+\usepackage{microtype}
+\usepackage{inconsolata}
+
+% Graphics
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+% Math and symbols
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+% Tables
+\usepackage{booktabs}
+\usepackage{placeins}
+
+% Algorithms
+\usepackage{algorithm}
+\usepackage{algorithmic}
+
+% Keep review line numbers in the outer margins and out of display equations:
+% disable inner-math numbering (surrounding text lines remain numbered) and
+% place line numbers 6pt outside each column with room for four digits.
+\makeatletter
+\setlength{\linenumbersep}{6pt}
+\setlength{\linenumberwidth}{14pt}
+\AtBeginDocument{%
+  \let\linenomath\linenomathNonumbers
+  \let\linenomathAMS\linenomathNonumbers
+}
+\makeatother
+
+% Compact vertical spacing around displays and floats (official font sizes,
+% line spacing, margins and styles unchanged).
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{3.5pt plus 1pt minus 2pt}%
+  \setlength{\belowdisplayskip}{3.5pt plus 1pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
+  \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}%
+  \setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}%
+  \setlength{\intextsep}{8pt plus 2pt minus 2pt}%
+  \setlength{\floatsep}{8pt plus 2pt minus 2pt}%
+}
+
+% Colors (for diagrams / links)
+\usepackage{xcolor}
+
+% Hyperlinks
+\usepackage{hyperref}
+
+% ---- Paper-specific macros -------------------------------------------------
+\newcommand{\method}{\textsc{WTT-RSI}}
+\newcommand{\gates}{\textsc{Gates}}
+\newcommand{\pend}{\textemdash}
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Measuring Recursive Self-Improvement with\\
+Growing World-Task Decision Trees}
+
+% ACL 2027 review version: no author-identifying information.
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+% ============================================================================
+% Abstract
+% ============================================================================
+\begin{abstract}
+\input{sections/01-abstract}
+\end{abstract}
+
+% ============================================================================
+% Main Body
+% ============================================================================
+\input{sections/02-introduction}
+\input{sections/03-related-work}
+\input{sections/04-method}
+\input{sections/05-data-lake}
+\input{sections/06-world-tree}
+\input{sections/07-scoring}
+\input{sections/08-rsi-loop}
+\input{sections/09-experiments}
+\input{sections/10-results}
+\input{sections/11-analysis}
+
+% ============================================================================
+% Limitations (required by ACL)
+% ============================================================================
+\section*{Limitations}
+\input{sections/12-limitations}
+
+% ============================================================================
+% Anonymous disclosure of generative assistance
+% ============================================================================
+\section*{Acknowledgments}
+Generative AI assistance is disclosed in accordance with ACL policy. OpenAI
+Codex assisted with literature discovery, manuscript editing, proof review,
+figure generation and implementation of the controlled evaluations. WorkBuddy
+(Kimi) assisted with experiment orchestration, deployment-evidence aggregation
+and verification scripting, statistical cross-checking and manuscript editing.
+The authors take full responsibility for all content, claims and results.
+
+% ============================================================================
+% References
+% ============================================================================
+\bibliography{references}
+
+% ============================================================================
+% Appendices
+% ============================================================================
+\appendix
+\section*{Supporting Material}
+Appendices contain derivations, proofs, algorithms, reference configurations
+and full per-experiment tables. Separate anonymous software and data archives
+accompany this submission with the experiment workers, aggregation and
+verification scripts, frozen CSVs and manifest-pinned run evidence. Unmeasured
+external-reference cells (Opus~5.5, never queried) are shown as em dashes;
+n/a marks metrics not applicable to a row or substrate (such as GC without an
+external reference).
+\input{sections/13-appendix}
+\input{sections/14-controlled-results}
+
+\end{document}

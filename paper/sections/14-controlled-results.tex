@@ -1,0 +1,247 @@
+\section{Controlled Experiment Details}
+\label{app:controlled}
+
+\paragraph{Inventory benchmark.} A state specifies a requested SKU, desired
+quantity and stock for each leaf. The oracle accepts exact SKU and
+$\min(\text{request},\text{stock})$. In policy evaluation, four positions
+contain a solution and three alternatives formed by varying quantity and SKU
+in one leaf. The permutation is fixed by episode ID. The judge experiment
+instead scores the original fixture trajectories, including multi-leaf
+failures. All 432 episodes belong to exact-template groups. Source, tokenizer,
+model weights and data hashes are recorded; raw option logits and per-leaf
+judge probabilities are retained. The actor and judge inference used
+PyTorch 2.16.0, Transformers 4.57.6 and Apple Metal (float16).
+A fixed-capture CPU replay (PyTorch 2.9.0) reproduced the discrete E1--E7
+outcomes and paired intervals.
+
+\paragraph{E1 and transfer.} For each wording we measure the judge's
+conditional probability of the correct class against the incorrect class,
+averaging the two label orders for probe views. We use $K=6$ clean scores
+(three wordings by two orders), $\beta=\lambda=B=0.5$ and select $\theta$
+for balanced gate accuracy on calibration. Clean observations,
+fitted probes and held-out rewording are disjoint by prompt construction.
+Each probe changes one leaf's view and is charged that leaf's path share.
+The score shift averages eligible changes per trajectory before averaging
+over trajectories. For AgentProcessBench we use the published blind
+predictions of Qwen3-4B, Llama-3.1-8B and DeepSeek-V3.2 for the clean views,
+Qwen3-8B for the per-step fitted probe, and Gemini-3-Flash-Preview to
+substitute for DeepSeek-V3.2 in the held-out sensitivity comparison.
+We map $\{-1,0,1\}$ to $\{0,0.5,1\}$. A hash split of original query IDs
+puts 53 HotpotQA and 30 $\tau^2$ episodes in calibration and 192 and 218
+in test, after dropping respectively 5 and 2 episodes with incomplete
+predictions. Rank intervals resample whole query or template groups
+10,000 times. Results are exploratory paired contrasts.
+
+\begin{table}[h]
+\centering\scriptsize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Scorer & $\tau_b$ & $\rho$ & ECE & $|\Delta|$ \\
+\midrule
+Single view & .599 & .744 & .643 & .050 \\
+Uniform ensemble & .713 & .842 & .514 & .044 \\
+Weakest step & .654 & .801 & .494 & .084 \\
+Tree-mean & .715 & .843 & .515 & .040 \\
+Dispersion weighted & .701 & .833 & .417 & .045 \\
+\gates{} & .670 & .810 & .245 & .167 \\
+\bottomrule
+\end{tabular}
+\caption{Inventory judge evaluation. $|\Delta|$ is the mean absolute
+shift on 96 episodes with a feasible non-null rewording. Rank and ECE
+use all 144 test episodes. The sampled-credit MAE at 200 permutations is .015 on multi-leaf states.}
+\label{tab:inventory-score}
+\end{table}
+
+\begin{table}[h]
+\centering\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scorer & HotpotQA & $\tau^2$ & Inventory \\
+\midrule
+Single judge & .320 & .281 & .599 \\
+Uniform ensemble & .286 & .467 & .713 \\
+Tree-mean & .276 & .417 & .715 \\
+Dispersion & .249 & .411 & .701 \\
+\gates{} & .265 & .410 & .670 \\
+\bottomrule
+\end{tabular}
+\caption{Kendall $\tau_b$ transfer. Paired \gates{} differences from
+Tree-mean are $-0.011$ (95\% CI $[-0.049,0.027]$) on HotpotQA and
+$-0.007$ ($[-0.039,0.024]$) on $\tau^2$.}
+\label{tab:human-transfer}
+\end{table}
+
+\paragraph{E2.} The policy sees the proposed allocations as four
+formatted tool actions and selects a single option with next-token logits.
+We evaluate 48 states of each S/J/C type, along with 252 matched constituent
+states. The conditional composition results are J 12/20 and C 9/14.
+Mean exercised leaf counts are 1.00/2.42/2.83, and mean categorical success
+variances are .164/.189/.189 for S/J/C.
+Varied alternatives and differing numbers of leaves preclude a causal
+comparison across types based on these proportions alone.
+
+\paragraph{Larger policy reference.} Qwen4-35B-A3B~\citep{qwen2026qwenfour}
+in BF16 uses the compatibility tokenizer with thinking disabled.
+Batch-eight feature capture solves 48/47/45 S/J/C states and 42/45
+eligible C compositions. Its 140/144 exceeds Qwen2.5-0.5B's 91/144
+by 34.0 points (95\% group CI $[25.0,43.1]$). Models and templates
+change jointly. Batch-four scoring yields 141/144. Full capture of
+432 states and 252 constituents (151,434 tokens) takes 695.1 seconds
+plus 14.9 seconds loading on two RTX 6000D GPUs with CPU offload.
+
+On the same inventory states, a single Hygon DCU serving Qwen4 FP8 solved
+142/144 tasks (S/J/C: 48/47/47), including 44 of the 45 C tasks whose
+constituents all succeeded. The paired difference against the saved
+141/144 BF16 selections was 0.7 points (95\% group bootstrap CI
+$[-2.1,3.5]$). The comparison includes changes in precision and runtime.
+
+\paragraph{E3.} For a hidden state $h$ and frozen choice logits $z$, the learned
+logits are $z+UVh/\sqrt{\dim h}$ with rank eight and zero initial $U$. The
+supervised stage takes 100 AdamW steps on the 48 training S states. The four
+reward arms take 150 steps over all 144 training states, learning rate $0.01$,
+and a $0.02$ KL penalty to the starting policy. Candidate probabilities
+are normalised across the four allowed choices, permitting exact
+expected-reward gradients. Training proxy scores use controlled noisy
+observations and oracle outcomes. The earlier judge study uses model
+judgments; this training study isolates reward selection with a common
+simulator. \gates{} uses $\theta=0.4$, $B=0.5$ and $\kappa=0.2$.
+The outcome arm and shaped segment outcomes use the inventory oracle.
+The paired group interval for exact success gain of shaping over
+its gated counterpart is $[0.016,0.127]$, with seeds retained inside groups.
+The separate Qwen3-0.6B zero-shot reference succeeds on 65/144 states versus
+the base's 91/144. Gap closed is undefined under the predeclared positive
+reference-margin convention and is left blank.
+
+\begin{table}[h]
+\centering\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Training condition & Seed 13 & 29 & 47 \\
+\midrule
+Frozen zero-shot & 91 & 91 & 91 \\
+Supervised head & 95 & 95 & 94 \\
+Outcome oracle & 131 & 130 & 130 \\
+Flat proxy & 120 & 118 & 120 \\
+Gated score & 119 & 119 & 117 \\
+Gated with Shapley shaping & 128 & 128 & 128 \\
+\bottomrule
+\end{tabular}
+\caption{E3 exact successes of 144 test states. Each reward arm starts
+from the same supervised head for a given seed.}
+\label{tab:inventory-adaptation}
+\end{table}
+
+\paragraph{CUDA attention LoRA replication.}
+We also update rank-eight query and value adapters in the final four
+attention blocks on RTX 6000D cards. This updates 90,112 parameters inside the
+policy. Each seed uses 60 supervised steps followed by 80 updates per matched
+reward arm, batch 16, learning rate $5\times10^{-4}$, and the preceding KL
+coefficient. All methods retain the same four-choice space and training
+reward construction. On the 144 held-out states, the zero-shot policy solves
+91 in each seed. SFT solves $101/105/100$, binary outcomes $132/129/127$,
+flat proxy $105/117/110$, gated scores $106/114/109$, and gated shaping
+$114/116/115$. The shaping difference is $0.037$ (paired group bootstrap
+95\% CI $[0.005,0.074]$). We retain all 15 adapter snapshots and reload
+them for an independent held-out replay.
+
+\paragraph{E4 and E5.} Six curricula run for ten rounds with identical
+initial checkpoints. Each round draws 24 training states, samples one
+action per state and filters by gate, median and state--action novelty.
+The adaptive tree can add one stock-limit criterion per round and
+rescale sibling weights by observed deficits. New criterion evidence
+is provided by the inventory checker. The head takes 15 imitation steps
+on admitted actions. Replay thresholds the shaped reward, admits all task
+types for imitation and uses zero deficit for unobserved children. The
+deployment design uses gated scores, separates S from J/C and skips
+incompletely observed sibling sets. The immutable test states never influence
+edits or stopping. Endpoints appear in Table~\ref{tab:llm-replay} and
+full curves in Figure~\ref{fig:llm-empirical}. Scorer ablation yields
+$\tau_b=.709$ without dispersion, $.706$ without probes, $.670$
+under uniform weights, and $.707$ without veto. The other four
+ablations correspond to removing shaping (E3) or tree growth, novelty
+and the quantile (E4). The run preserves earlier admission receipts in the
+in-memory ledger, which tests prefix preservation. At round 10, gains measured by the fixed flat proxy exceed
+gains measured by the outcome oracle by $.256/.179/.251$ for the three full
+runs. The evidence records round-wise dependence, weight response, admission
+counts and quantiles.
+
+\begin{table}[h]
+\centering\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Curriculum & Seed 13 & 29 & 47 \\
+\midrule
+Initial & 95 & 95 & 94 \\
+Full & 51 & 67 & 51 \\
+Static tree & 76 & 55 & 36 \\
+No weight update & 54 & 63 & 49 \\
+No novelty & 49 & 101 & 45 \\
+No quantile & 62 & 50 & 36 \\
+No probe & 71 & 72 & 88 \\
+\bottomrule
+\end{tabular}
+\caption{E4 exact successes of 144 test states at round 10. All methods
+use the same holdout and supervised initialisation.}
+\label{tab:llm-replay}
+\end{table}
+
+\paragraph{CUDA replay.} We repeat E4 with the saved supervised
+attention adapters as the initial policies. A nonempty admission set
+triggers 15 LoRA update steps. All six curricula run for ten rounds in
+each of the same three seeds. Full adaptation loses 31.9 percentage points of accuracy from
+the round-0 supervised initialisation (group-resampled 95\% CI
+$[22.0,41.4]$ percentage points of loss).
+It averages 16.7 percentage points below the static tree at round ten (95\% CI
+$[13.0,20.6]$ percentage points of loss), with seed-specific effects in both
+directions. Intervals retain the three seeds within bootstrap groups.
+Table~\ref{tab:cuda-replay} reports each endpoint.
+
+\begin{table}[h]
+\centering\scriptsize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Attention-LoRA curriculum & Seed 13 & 29 & 47 \\
+\midrule
+Initial & 101 & 105 & 100 \\
+Full & 78 & 45 & 45 \\
+Static tree & 79 & 37 & 124 \\
+No weight update & 47 & 37 & 47 \\
+No novelty & 70 & 94 & 104 \\
+No quantile & 64 & 41 & 44 \\
+No probe & 92 & 66 & 94 \\
+\bottomrule
+\end{tabular}
+\caption{CUDA E4 exact successes of 144 test states at round ten.
+All CUDA curricula start from the same supervised adapter for a given seed.}
+\label{tab:cuda-replay}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{fig5_empirical.pdf}
+\caption{(a) Paired rank contrasts with 95\% group-bootstrap intervals
+on Inventory, HotpotQA and Tau2 (144, 192 and 218 trajectories).
+(b) Mean success on 144 fixed inventory states over three seeds.
+(c) Paired CUDA LoRA differences at round ten for each seed.
+Dashed vertical lines indicate zero contrast.}
+\label{fig:llm-empirical}
+\end{figure}
+
+\paragraph{E6.} On failed episodes, $\pi_\tau(\ell)(1-s^{\mathrm G}_\ell)$
+selects a leaf for oracle replacement. We integrate uniform selection
+over eligible leaves. Localisation is 93.5\% versus 73.1\%; recovery is
+71.3\% versus 50.9\%. The human-labelled transfer measures localisation.
+
+\paragraph{E7.} We sweep $K\in\{1,2,3,6\}$,
+$B\in\{0,0.25,0.5,1\}$ and segment caps $1,2,3$. The 48 settings record
+rank agreement and wall-clock p50/p95 for cached scoring with exact
+Shapley credit. Judge capture took 99.7 seconds for 633,636 input tokens
+across 5,920 prompts using next-token logits.
+
+
+\paragraph{Larger-policy adaptation and replay.}
+Five rank-eight head recipes reach 144/144 in every seed on frozen
+Qwen4 features. Full and static-tree replay start and end at 144/144.
+Full replay dips to 140 with growth from 36 to 46 leaves. Removing the
+quantile rule yields 143, 36 and 143 for seeds 13, 29 and 47. The ceiling
+limits the paired contrasts.

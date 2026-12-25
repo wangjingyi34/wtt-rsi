@@ -1,9 +1,9 @@
 ablation,delta_tau_b,delta_d_adv,delta_C_pass,delta_S_G,manifest_id
-- expectation (mean only),,,,,
-- adversary (lambda=0),,,,,
-- path weights (uniform pi),,,,,
-- Shapley shaping (kappa=0),,,,,
-- gate (theta=0),,,,,
-- growth (static tree),,,,,
-- novelty filter,,,,,
-- quantile rule,,,,,
+- expectation (mean only),-0.005580,0.000705,na,na,dep-e5-f490bc41782fc8b1
+- adversary (lambda=0),-0.006192,-0.006550,na,na,dep-e5-f490bc41782fc8b1
+- path weights (uniform pi),-0.033098,-0.004202,na,na,dep-e5-f490bc41782fc8b1
+- Shapley shaping (kappa=0),na,na,-0.006944,-0.000154,dep-e5-f490bc41782fc8b1
+- gate (theta=0),0.001072,0.002233,na,na,dep-e5-f490bc41782fc8b1
+- growth (static tree),na,na,-0.041667,0.000595,dep-e5-f490bc41782fc8b1
+- novelty filter,na,na,-0.013889,0.000403,dep-e5-f490bc41782fc8b1
+- quantile rule,na,na,-0.041667,0.000272,dep-e5-f490bc41782fc8b1

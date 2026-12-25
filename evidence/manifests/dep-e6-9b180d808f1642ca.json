@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "deployment/E6/part0.json": "f63afab27d13de2f9b56494997230f084e7c88de747e4b594af3dd41b3c70b0b",
+    "deployment/E6/part1.json": "844c230cd4ac08b98d238c0f5a5fe033ccd0286bea4636670dd24788e3feaa04",
+    "deployment/E6/summary.json": "ea24ceed4e5e26d81c00ddf00e717bf3609937f104c60b901e2c8bed5a833854"
+  },
+  "experiment": "E6",
+  "format": "dlrsi.manifest/v2",
+  "git_commit": "4db1431293d2fa7592ec72ad90edf3bb89addedc",
+  "kind": "deployment",
+  "manifest_id": "dep-e6-9b180d808f1642ca",
+  "params": {
+    "intervention_gain_metric": "change in GATES S^G after repairing top-5 selected entities vs random 5 entities",
+    "n_cases_merged": 45,
+    "protocol": "deployment-proxy-e6-attribution",
+    "sampling_split": "calibration J/C episodes (test split untouched)",
+    "truth": "rule-verifier ground truth (E_star = rule-violated entities in same state)"
+  },
+  "params_sha256": "9b180d808f1642cafd83fbaa05d365b16413b8bf8d0180bbab485dff823414c0",
+  "snapshot_id": "inventory-v1-manifest-sha256:e46aa00ffc04d638635de9dd344d3550e04fe5f0ea616e85212477e025c35d8b",
+  "tree_version": "inventory-v1:T0-36-leaves"
+}

@@ -1,0 +1,11 @@
+\section{Method Overview}
+\label{sec:method}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{fig1_overview.pdf}
+\caption{WTT-RSI loop: evidence lake, versioned task tree, \gates{} scoring, deficit-driven synthesis and policy update, with immutable holdout isolated.}
+\label{fig:overview}
+\end{figure*}
+
+WTT-RSI iterates five stages (Figure~\ref{fig:overview}): (1)~append-only trajectory records in a snapshot-versioned lake (\S\ref{sec:data-lake}); (2)~projection onto exercised leaves $L(\tau)$ and path shares $\pi_\tau$ of tree $T_t$ (\S\ref{sec:world-tree}); (3)~\gates{} scoring producing segment credits $\varphi_i$, mixed score $S$, gated score $S^{\mathrm G}$ and gate bit $G$ (\S\ref{sec:scoring}); (4)~deficit-driven synthesis and atomic tree edits filtered by gate, quantile and novelty (\S\ref{sec:rsi}); and (5)~policy post-training and weight updates yielding $M_{t+1},T_{t+1}$. The holdout split supplies neither discovery signals nor gradients, only final evaluation.

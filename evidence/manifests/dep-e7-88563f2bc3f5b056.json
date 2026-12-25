@@ -1,0 +1,21 @@
+{
+  "artifacts": {
+    "deployment/E7/part0.json": "305932ff88cc2618260c902a61011de7becc16610ab9cb860bef094a3932cfd5",
+    "deployment/E7/part1.json": "3c35656205a086119a5b961a62a2fbab093f72f2f4d5074eb895d5d544176afa",
+    "deployment/E7/summary.json": "fd2ada295a5860cf0ad7d1036dff46d4b69164e7cedd500147a2334135e68e68"
+  },
+  "experiment": "E7",
+  "format": "dlrsi.manifest/v2",
+  "git_commit": "4db1431293d2fa7592ec72ad90edf3bb89addedc",
+  "kind": "deployment",
+  "manifest_id": "dep-e7-88563f2bc3f5b056",
+  "params": {
+    "marginal_gain_formula": "(tau_b - tau_b_base) / max((judge_calls - calls_base)/1000, 1e-6), baseline (K=1,B=0) per m = 0",
+    "panel": "first 80 APB test trajectories",
+    "protocol": "deployment-proxy-e7-budget-cost",
+    "theta": 0.4
+  },
+  "params_sha256": "88563f2bc3f5b0566f9234f759b6b1fb21cd05ae21de469a9bcef4410eec5fb6",
+  "snapshot_id": "apb-bundle-sha256:80cf09e342848f2e7c61ba009fe712986336652877f47632d3c3f303f68858e9",
+  "tree_version": "segment-partition:apb-test80"
+}

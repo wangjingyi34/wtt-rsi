@@ -37,15 +37,55 @@ metrics and reproduction commands, including the optional PyTorch CUDA run.
 
 The inventory experiments evaluate simulated traces and proxy judgments.
 The optional contextual bandit fits a small candidate selector with PyTorch.
-A private deployment study requires separately authorised data, a pinned
+A private production study requires separately authorised data, a pinned
 seven-table snapshot export, independent human labels and actual language-model
-training runs. `check_results.py` validates deployment result tables when used
-with the manuscript project's adjacent `results/` and `evidence/` trees.
+training runs. `check_results.py` validates the deployment-proxy result tables
+in `results/` against the content-addressed manifests and artifacts in `evidence/`.
 
 The draft's older single-seed simulator is retained as a historical diagnostic.
 The paired experiments above use separate calibration and held-out probe draws.
 
 See [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff) for reuse and citation.
+
+## Deployment-proxy E1–E7 and manuscript verification
+
+This repository keeps three evidence tracks strictly separate:
+
+1. **Controlled suites** (`benchmark/`, `results/inventory_*`, `results/sim_*`,
+   `evidence/llm-inventory/`): synthetic / controlled replay fixtures, including the
+   Qwen LLM inventory study and CUDA adapter replays.
+2. **Deployment-proxy E1–E7** (`results/E*.csv`, `evidence/manifests/`,
+   `evidence/deployment/`, `evidence/analysis/`): real 16-DCU runs on public benchmark
+   items (AgentProcessBench 615 test trajectories for E1/E7; `inventory-v1` 144 test
+   episodes for E2–E6) at code commit `4db1431293d2fa7592ec72ad90edf3bb89addedc`.
+   These are proxy measurements, not production-protocol confirmations.
+3. **Unexecuted internal production protocol**: private lakehouse governance metadata,
+   the 2,500 x 3 blind human adjudication and the Opus 5.5 reference evaluation are
+   **not** included and remain pending / not applicable (`—` / `n/a` in the paper).
+   They are never imputed from proxy or controlled results.
+
+Re-run all consistency checks and build the manuscript. In this repository run them
+from the repository root; in the manuscript handoff tree (where this file is
+`oss/README.md`), run the first four commands from `oss/` and replace `paper/` with
+`../paper/`:
+
+```sh
+python3 -m pytest tests -q                 # or: python3 -m unittest discover -s tests
+python3 check_results.py                   # TOTAL 81, filled=80, pending=1, na=40, RESULT: OK
+python3 -m experiments.compute_supplementary_stats --check
+python3 -m experiments.fill_paper_from_results --check
+
+# Requires pdflatex, bibtex (TeX Live); writes only to paper/build/
+(cd paper && make distclean && make && python3 verify_layout.py)
+```
+
+`experiments/fill_paper_from_results.py --write` regenerates only the marked table
+blocks in `paper/sections/10-results.tex` and `13-appendix.tex`. `paper/acl.sty` and
+`paper/acl_natbib.bst` are unmodified official ACL style files (also kept in
+`paper/official-acl-style-files/`). `paper/verify_layout.py` checks page budget
+(body, Limitations and Acknowledgments end within page 8; appendices after References),
+line-number placement and overlap, overfull boxes, cross-references, citations and
+anonymity of the compiled PDF.
 
 ## Language-model study
 

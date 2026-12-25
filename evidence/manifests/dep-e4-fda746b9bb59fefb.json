@@ -1,0 +1,50 @@
+{
+  "artifacts": {
+    "deployment/E4/full_seed13.json": "68de341bd4ffe284d94fa7f5254837e8fad4635e795b3e98a1b168c7c9332be2",
+    "deployment/E4/full_seed29.json": "d1cb24f0bfda2496ce1a5ddaebbb0cc32a0f14020f582417defa39de1a3f470e",
+    "deployment/E4/full_seed47.json": "c7aaa0a4d9f66b46b80e74b2e331a4698482541db8e20032b58185f850fda105",
+    "deployment/E4/no-adversary_seed13.json": "a8ddeab6775feab0d6c2e643647268bb09bee6c62011162e98d7dfab3a8ccc61",
+    "deployment/E4/no-adversary_seed29.json": "1ddd69ce11121b934f22dc0c2c51dcba609a3f1c5d40828bfff0e644f0b51cd7",
+    "deployment/E4/no-adversary_seed47.json": "cf2e2c209757122fcff9a972e71d7e35b0456f7500c57c2bec2c3a3b5888d8ee",
+    "deployment/E4/no-novelty_seed13.json": "a272f2e07ef4ee6e55a0c937f9608e89b3ece68799de896d0f18f3d5ff47a21c",
+    "deployment/E4/no-novelty_seed29.json": "dcbd2e3d50a4b6f3737e94fb65fa2a88bf7dc3b77e0d2163ec220cdd02485315",
+    "deployment/E4/no-novelty_seed47.json": "0842813d8170b4fba614806561978242941573e8255dcba4a11a9e1a5d816b75",
+    "deployment/E4/no-quantile_seed13.json": "95059206cd2df35bc5bc8f5a7bed8c5c598a33be45412617bb160e04c908e5da",
+    "deployment/E4/no-quantile_seed29.json": "bfd971e9ffe0c9763df01a8259da67be1f91b42645cc13863f4de5f227627319",
+    "deployment/E4/no-quantile_seed47.json": "3e5105c4b042bc9fb8ca8d23d3b1473a4b4b105678405240d13bb11dfb42052d",
+    "deployment/E4/no-weight-update_seed13.json": "95509f5ed336e44176b8d1193b2d25bd2739242790d609d7f967be90b2a1bd2a",
+    "deployment/E4/no-weight-update_seed29.json": "d9115248babb33f9f7ca2869ef42fc029a5b5a6faa96bbe8cd75e99d07a01118",
+    "deployment/E4/no-weight-update_seed47.json": "bfa6cbbf714351c607da0d5ceed58e8dda7a8a05684c116a0876d9bec645849e",
+    "deployment/E4/static-tree_seed13.json": "00820299e17348cd53ea5d59f3727003bb30317ba3a6fd88fe5d68f350496787",
+    "deployment/E4/static-tree_seed29.json": "204fc4834f5f0400aef4d755e86721d0e30e701cda75cf214ae4d1d8637b32a0",
+    "deployment/E4/static-tree_seed47.json": "76bd49354a1635c562e5b86ca4b89db967831da5128e3c83c90698650e9fe428",
+    "deployment/E4/summary.json": "49bc2d1d04b8a346813c48c2882ff3b803df1a2d030ac02ae2a0520d310af1e9"
+  },
+  "experiment": "E4",
+  "format": "dlrsi.manifest/v2",
+  "git_commit": "4db1431293d2fa7592ec72ad90edf3bb89addedc",
+  "kind": "deployment",
+  "manifest_id": "dep-e4-fda746b9bb59fefb",
+  "params": {
+    "heldout_panel": "64 episodes (8 S + 8 J + 48 C) fixed from test split, frozen initial tree T_0 for S^G",
+    "milestone_rows": [
+      0,
+      1,
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "protocol": "deployment-proxy-e4-rsi",
+    "rounds": 10,
+    "seeds": [
+      13,
+      29,
+      47
+    ]
+  },
+  "params_sha256": "fda746b9bb59fefbeff8ea3a9a03519f5f89d9e8c06f931e9c3cedc82945bbe5",
+  "snapshot_id": "inventory-v1-manifest-sha256:e46aa00ffc04d638635de9dd344d3550e04fe5f0ea616e85212477e025c35d8b",
+  "tree_version": "inventory-v1:T0-36-leaves:adaptive-growth"
+}
