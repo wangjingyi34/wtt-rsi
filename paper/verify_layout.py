@@ -165,8 +165,10 @@ def verify(paper_dir: Path) -> list[str]:
         ack_pos = _pos(hd["Acknowledgments"])
         ref_pos = _pos(hd["References"])
         # Collect body text spans (excluding bold 8pt line numbers) in reading order.
+        # Scan one page past the page-8 budget so overflow onto the following page is
+        # detected instead of silently ignored.
         body_spans: list[tuple[int, int, float, float, float]] = []
-        for pno in range(1, 9):
+        for pno in range(1, min(len(doc), 9) + 1):
             page = doc[pno - 1]
             for b in page.get_text("rawdict")["blocks"]:
                 if b.get("type") != 0:

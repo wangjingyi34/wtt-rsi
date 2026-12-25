@@ -9,7 +9,7 @@
 \end{figure}
 
 \paragraph{Discovery and synthesis.}
-Let $s^{\mathrm G}_\ell$ denote mean gated score of $\ell$ on adaptive validation episodes (unmeasured leaves excluded; Figure~\ref{fig:rsi}). Leaf and node deficits are $\delta(\ell)=W(\ell)(1-s^{\mathrm G}_\ell)$ and $\delta(v)=\sum_{\ell\in L(v)}\delta(\ell)$. Discovery ranks $\delta(v)$ and $A(e)$ and samples frontier leaves $\zeta_{\mathrm{lo}}\le s_\ell\le\zeta_{\mathrm{hi}}$ weighted by $\delta(\ell)4s_\ell(1-s_\ell)$. Five generators propose candidates: $\Sigma^{\mathrm S}(\ell)$ (one leaf), $\Sigma^{\mathrm J}(v,\ell_1,\ell_2)$ (sibling pair with shared credit), $\Sigma^{\mathrm C}(L)$ (cross-branch leaves each passing their gate alone), $\Sigma^{\mathrm A}(\tau)$ (worst-case probes of accepted $\tau$ promoted to environments~\citep{silver2018alphazero}) and $\Sigma^{\mathrm G}(e)$ (growth proposals from attribution peaks mapped to the five edits: dispersion$\to$ramify, stage$\to$insert-step, entity$\to$sprout/graft, decay$\to$prune).
+Let $s^{\mathrm G}_\ell$ denote mean gated score of $\ell$ on adaptive validation episodes (unmeasured leaves excluded; Figure~\ref{fig:rsi}). Leaf and node deficits are $\delta(\ell)=W(\ell)(1-s^{\mathrm G}_\ell)$ and $\delta(v)=\sum_{\ell\in L(v)}\delta(\ell)$. Discovery ranks $\delta(v)$ and $A(e)$ and samples frontier leaves $\zeta_{\mathrm{lo}}\le s_\ell\le\zeta_{\mathrm{hi}}$ weighted by $\delta(\ell)4s_\ell(1-s_\ell)$, which favours leaves that are both deficient and far from the score extremes. Five generators propose candidates: $\Sigma^{\mathrm S}(\ell)$ (one leaf), $\Sigma^{\mathrm J}(v,\ell_1,\ell_2)$ (sibling pair with shared credit), $\Sigma^{\mathrm C}(L)$ (cross-branch leaves each passing their gate alone), $\Sigma^{\mathrm A}(\tau)$ (worst-case probes of accepted $\tau$ promoted to environments~\citep{silver2018alphazero}) and $\Sigma^{\mathrm G}(e)$ (growth proposals from attribution peaks mapped to the five edits: dispersion$\to$ramify, stage$\to$insert-step, entity$\to$sprout/graft, decay$\to$prune).
 
 \paragraph{Admission and isolation.}
 Admission requires
@@ -17,7 +17,36 @@ Admission requires
 \mathrm{AC}(\tau)=G(\tau)\,\mathbf{1}\bigl[S^{\mathrm G}(\tau)\ge q_{1-\alpha}\bigr]\,\mathbf{1}\bigl[\mathrm{nv}(\tau)\bigr],
 \label{eq:accept}
 \end{equation}
-with $q_{1-\alpha}$ computed after all round pool scores arrive and $\mathrm{nv}$ enforcing group decontamination against training/holdout and digest non-saturation (\S\ref{sec:experiments} gives concrete rules). Quantiles and novelty counter self-consumption~\citep{alemohammad2024selfconsuming}. Admitted S enters training, J/C enters versioned adaptive validation, and holdout is never used for training or discovery. Every row stores tree address, lineage key, score, snapshot and tree version (reference round: Algorithm~\ref{alg:rsi}).
+with $q_{1-\alpha}$ computed after all round pool scores arrive and $\mathrm{nv}$ enforcing group decontamination against training and holdout together with digest non-saturation. Quantiles and novelty counter self-consumption~\citep{alemohammad2024selfconsuming}. Admitted S enters training, J/C enters versioned adaptive validation, and holdout is never used for training or discovery. Every row stores tree address, lineage key, score, snapshot and tree version. Algorithm~\ref{alg:rsi} states one round end to end; the deployment worker's concrete quantile index and novelty rule are in Appendix~\ref{app:e4}.
+
+\begin{algorithm}[!t]
+\caption{One self-growing RSI round}
+\label{alg:rsi}
+\small
+\begin{algorithmic}[1]
+\REQUIRE $\mathcal{D}_t$ (snapshot $s$), $T_t$, $\pi_{\theta_t}$, candidates
+$n_c$, rate $\alpha$, budgets $g,\Delta n,\Delta M$
+\ENSURE $\mathcal{D}_{t+1}$ (snapshot $s{+}1$), $T_{t+1}$, $\pi_{\theta_{t+1}}$
+\STATE score adaptive validation (Alg.~\ref{alg:gates-body}); rank $\delta(\ell)$ and $A(e)$
+\STATE sample $n_c$ candidates from $\Sigma^{\mathrm S},\Sigma^{\mathrm J},
+\Sigma^{\mathrm C}$ by frontier-weighted deficits; add $\Sigma^{\mathrm A}$
+variants of last round's accepted $\tau$
+\STATE score and log all candidates with Alg.~\ref{alg:gates-body}
+\STATE compute $q_{1-\alpha}$ on the scored pool; admit by Eq.~\eqref{eq:accept}
+\STATE write accepted rows with lineage to training and adaptive validation;
+leave the holdout sealed
+\STATE reweight $T_t$ to obtain $T_t^w$ (Eq.~\eqref{eq:weight-update}); propose
+$\mathcal{G}_t$ from $\Sigma^{\mathrm G}$
+\IF{$\mathcal{G}_t$ satisfies (I1)--(I5)}
+  \STATE commit $T_{t+1}=\mathrm{Edit}(T_t^w,\mathcal{G}_t)$
+\ELSE
+  \STATE retain the reweighted tree: $T_{t+1}=T_t^w$
+\ENDIF
+\STATE $\pi_{\theta_{t+1}}\gets$ SFT on accepted $\tau$, then RL with
+Eq.~\eqref{eq:rl-reward}
+\RETURN $\mathcal{D}_{t+1},T_{t+1},\pi_{\theta_{t+1}}$
+\end{algorithmic}
+\end{algorithm}
 
 \paragraph{Integration.}
 Weights track deficits and policy rewards use segment credit:
@@ -30,4 +59,4 @@ w_v\leftarrow \tilde w_v \Big/ \sum_{u\in\mathrm{ch}(p)}\tilde w_u,
 r(\tau)=S^{\mathrm G}(\tau)+G(\tau)\kappa\sum_{i=1}^{m}\varphi_i g_i.
 \label{eq:rl-reward}
 \end{equation}
-In the generic design $\bar\Delta_v$ is the mass-weighted mean leaf deficit over measured children (incomplete sibling support receives no update), keeping weights positive with sibling sum $1$ (Appendix~\ref{app:proofs}). Here $g_i\in[0,1]$ is segment outcome and $\kappa\ge0$ weights signed Shapley shaping on gate-passing traces. Growth commits iff (I1)--(I5) hold on reweighted $T_t^w$, and the policy is fine-tuned on admitted traces with a KL-regularised clipped objective on $r(\tau)$~\citep{schulman2017ppo,shao2024deepseekmath}. Worker concretisations are in \S\ref{sec:experiments}.
+In the generic design $\bar\Delta_v$ is the mass-weighted mean leaf deficit over measured children (incomplete sibling support receives no update), keeping weights positive with sibling sum $1$ (Appendix~\ref{app:proofs}). Here $g_i\in[0,1]$ is segment outcome and $\kappa\ge0$ weights signed Shapley shaping on gate-passing traces. Growth commits iff (I1)--(I5) hold on reweighted $T_t^w$, and the policy is fine-tuned on admitted traces with a KL-regularised clipped objective on $r(\tau)$~\citep{schulman2017ppo,shao2024deepseekmath}. All loop constants are frozen before the runs and listed in Table~\ref{tab:app-config}.

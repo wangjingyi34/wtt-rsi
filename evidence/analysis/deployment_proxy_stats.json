@@ -1097,6 +1097,32 @@
     "partial_item_failure_n": 27,
     "same_covered_item_id_cases": 45,
     "same_covered_leaves_cases": 45,
+    "standard_top5_metrics": {
+      "definition": "precision@5 = |sel n E*| / |sel| and recall@5 = |sel n E*| / |E*| with E* the rule-verifier gold entity set; paired case-level bootstrap over the 45 cases",
+      "mean_gold_set_size": 6.155555555555556,
+      "n_boot": 4000,
+      "paired_delta": {
+        "precision_at_5": 0.035556,
+        "precision_at_5_ci95": [
+          -0.013333,
+          0.08
+        ],
+        "recall_at_5": 0.032725,
+        "recall_at_5_ci95": [
+          -0.006746,
+          0.071111
+        ]
+      },
+      "random": {
+        "precision_at_5": 0.844444,
+        "recall_at_5": 0.698483
+      },
+      "seed": 13,
+      "top-A(e)": {
+        "precision_at_5": 0.88,
+        "recall_at_5": 0.731208
+      }
+    },
     "total_sampled": 648
   },
   "note": "Supplementary descriptive statistics and paired bootstrap intervals computed from frozen raw run artifacts by experiments/compute_supplementary_stats.py. They do not modify CSVs or manifest-hashed summary files.",

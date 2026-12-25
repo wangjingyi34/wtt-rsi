@@ -624,6 +624,53 @@ def compute_e6_coverage(raw_dir: Path, benchmark_dir: Path) -> dict:
         n_items_list.append(len(ep["order_ids"]))
 
     n = len(uniq)
+
+    # Standard top-k retrieval metrics against the rule-verifier entity set E*.
+    # The worker field ``recall_at_5`` in ``E6/summary.json`` divides hits by
+    # min(|E*|, 5); because |E*| averages above 5 that capped denominator
+    # overstates recall and is not comparable with the usual definition. We
+    # recompute the standard |sel n E*| / |E*| here so the reported number is
+    # derived by committed code rather than copied from the capped field.
+    def _prec_rec(sel_key: str):
+        p, r = [], []
+        for c in uniq:
+            gold = set(c["E_star"])
+            sel = set(c[sel_key])
+            p.append(len(gold & sel) / len(sel))
+            r.append(len(gold & sel) / len(gold))
+        return p, r
+
+    p_top, r_top = _prec_rec("top5")
+    p_rnd, r_rnd = _prec_rec("rand5")
+    n_boot_e6 = 4000
+    rng_e6 = random.Random(13)
+    boot_idx = [[rng_e6.randrange(n) for _ in range(n)] for _ in range(n_boot_e6)]
+    d_prec = [fmean(p_top[i] - p_rnd[i] for i in ix) for ix in boot_idx]
+    d_rec = [fmean(r_top[i] - r_rnd[i] for i in ix) for ix in boot_idx]
+    standard_metrics = {
+        "definition": (
+            "precision@5 = |sel n E*| / |sel| and recall@5 = |sel n E*| / |E*| with E* the "
+            "rule-verifier gold entity set; paired case-level bootstrap over the 45 cases"
+        ),
+        "n_boot": n_boot_e6,
+        "seed": 13,
+        "mean_gold_set_size": fmean(len(c["E_star"]) for c in uniq),
+        "top-A(e)": {
+            "precision_at_5": round(fmean(p_top), 6),
+            "recall_at_5": round(fmean(r_top), 6),
+        },
+        "random": {
+            "precision_at_5": round(fmean(p_rnd), 6),
+            "recall_at_5": round(fmean(r_rnd), 6),
+        },
+        "paired_delta": {
+            "precision_at_5": round(fmean(p_top) - fmean(p_rnd), 6),
+            "precision_at_5_ci95": ci_from_diffs(d_prec, n_boot_e6),
+            "recall_at_5": round(fmean(r_top) - fmean(r_rnd), 6),
+            "recall_at_5_ci95": ci_from_diffs(d_rec, n_boot_e6),
+        },
+    }
+
     return {
         "n_cases": n,
         "partial_item_failure_n": sum(int(c.get("partial", 0)) for c in uniq),
@@ -633,6 +680,7 @@ def compute_e6_coverage(raw_dir: Path, benchmark_dir: Path) -> dict:
         "mean_symmetric_diff_items": sum(mean_diff_items) / n,
         "max_symmetric_diff_items": max(mean_diff_items),
         "mean_order_items": sum(n_items_list) / n,
+        "standard_top5_metrics": standard_metrics,
         "conclusion": (
             "Covered item-id sets are identical under top-A(e) and random on all cases; because apply_entity_repair "
             "replaces covered items by oracle and copies original a2 on all others, the two arms produce byte-identical "
