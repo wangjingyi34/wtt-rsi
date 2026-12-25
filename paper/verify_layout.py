@@ -145,38 +145,58 @@ def verify(paper_dir: Path) -> list[str]:
         check(hd["Conclusion"][1] <= 8, f"Conclusion on page {hd['Conclusion'][1]} > 8")
         check(hd["Limitations"][1] <= 8, f"Limitations heading on page {hd['Limitations'][1]} > 8")
         check(hd["Acknowledgments"][1] <= 8, f"Acknowledgments on page {hd['Acknowledgments'][1]} > 8")
+        def _col(x0: float) -> int:
+            # Two-column ACL layout: left col starts ~52pt, right col ~306pt.
+            return 0 if x0 < 290.0 else 1
+
+        def _pos(entry: tuple[str, int, float, float, float]) -> tuple[int, int, float]:
+            return (entry[1], _col(entry[2]), entry[3])
+
+        def _skey(pno: int, x0: float, y0: float) -> tuple[int, int, float]:
+            return (pno, _col(x0), y0)
+
         ack_pno = hd["Acknowledgments"][1]
         ref_pno = hd["References"][1]
         check(
-            (ack_pno, hd["Acknowledgments"][3]) < (ref_pno, hd["References"][3]),
+            _pos(hd["Acknowledgments"]) < _pos(hd["References"]),
             "Acknowledgments does not precede References",
         )
-        page_ack = doc[ack_pno - 1]
-        body_spans = []
-        for b in page_ack.get_text("rawdict")["blocks"]:
-            if b.get("type") != 0:
-                continue
-            for line in b.get("lines", []):
-                for s in line.get("spans", []):
-                    if s["font"] == "NimbusSanL-Bold" and abs(s["size"] - 8.0) < 0.2:
-                        continue
-                    cb = s["bbox"]
-                    if cb[1] > 60 and cb[3] < 780 and 68.0 < cb[0] and cb[2] < 526.0:
-                        body_spans.append((cb[1], cb[3]))
-        ack_y0 = hd["Acknowledgments"][3]
-        ack_y1 = hd["Acknowledgments"][4]
-        ref_y0 = hd["References"][3] if ack_pno == ref_pno else 1e9
-        lim_ends = [y1 for y0, y1 in body_spans if y0 > 70 and y1 < ack_y0 - 5]
-        ack_ends = [y1 for y0, y1 in body_spans if y0 > ack_y1 + 2 and y1 < ref_y0 - 5]
-        check(bool(lim_ends), "could not locate Limitations body end before Acknowledgments")
-        check(bool(ack_ends), "could not locate Acknowledgments body end before References")
-        if lim_ends and ack_ends:
-            lim_max = max(lim_ends)
-            ack_max = max(ack_ends)
+        lim_pos = _pos(hd["Limitations"])
+        ack_pos = _pos(hd["Acknowledgments"])
+        ref_pos = _pos(hd["References"])
+        # Collect body text spans (excluding bold 8pt line numbers) in reading order.
+        body_spans: list[tuple[int, int, float, float, float]] = []
+        for pno in range(1, 9):
+            page = doc[pno - 1]
+            for b in page.get_text("rawdict")["blocks"]:
+                if b.get("type") != 0:
+                    continue
+                for line in b.get("lines", []):
+                    for s in line.get("spans", []):
+                        if s["font"] == "NimbusSanL-Bold" and abs(s["size"] - 8.0) < 0.2:
+                            continue
+                        cb = s["bbox"]
+                        if cb[1] > 60 and cb[3] < 780 and 68.0 < cb[0] and cb[2] < 526.0:
+                            body_spans.append((pno, _col(cb[0]), cb[1], cb[3], cb[0]))
+        lim_spans = [
+            (pno, y1) for pno, col, y0, y1, _x0 in body_spans
+            if lim_pos < (pno, col, y0) < ack_pos and y0 > 70 and y1 < ack_pos[2] - 5
+        ]
+        ack_spans = [
+            (pno, y1) for pno, col, y0, y1, _x0 in body_spans
+            if ack_pos < (pno, col, y0) < ref_pos and y1 < 780.0
+        ]
+        check(bool(lim_spans), "could not locate Limitations body end before Acknowledgments")
+        check(bool(ack_spans), "could not locate Acknowledgments body end before References")
+        if lim_spans and ack_spans:
+            check(max(p for p, _ in lim_spans) <= 8, "Limitations body extends beyond page 8")
+            check(max(p for p, _ in ack_spans) <= 8, "Acknowledgments body extends beyond page 8")
+            lim_max = max(y1 for p, y1 in lim_spans if p == 8)
+            ack_max = max(y1 for p, y1 in ack_spans if p == 8)
             check(lim_max < 777.5, f"Limitations body ends below page-8 column bottom: y={lim_max:.1f}")
             check(ack_max < 777.5, f"Acknowledgments body ends below page-8 column bottom: y={ack_max:.1f}")
         check(
-            (hd["Supporting Material"][1], hd["Supporting Material"][3]) > (ref_pno, hd["References"][3]),
+            _pos(hd["Supporting Material"]) > ref_pos,
             "Supporting Material (appendices) does not start after References",
         )
 
