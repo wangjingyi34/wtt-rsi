@@ -1,0 +1,36 @@
+{
+  "cases": 45,
+  "metrics": {
+    "1": {
+      "ci95": [
+        0.05660377358490566,
+        0.2222222222222222
+      ],
+      "paired_difference": 0.1333333333333333,
+      "random_precision": 0.8666666666666667,
+      "template_groups": 17,
+      "top_precision": 1.0
+    },
+    "2": {
+      "ci95": [
+        0.047619047619047616,
+        0.23684210526315788
+      ],
+      "paired_difference": 0.13333333333333341,
+      "random_precision": 0.8555555555555555,
+      "template_groups": 17,
+      "top_precision": 0.9888888888888889
+    },
+    "5": {
+      "ci95": [
+        0.004651162790697676,
+        0.06829268292682926
+      ],
+      "paired_difference": 0.03555555555555556,
+      "random_precision": 0.8444444444444444,
+      "template_groups": 17,
+      "top_precision": 0.88
+    }
+  },
+  "resamples": 4000
+}

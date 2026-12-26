@@ -1,0 +1,30 @@
+{
+  "bootstrap_draws": 10000,
+  "cohort_sha256": "7cd6d8ec09dc1cc659cbcb408c1155618f028bb81a424b6504f9a8b4a6905eb6",
+  "comparators": [
+    "anchor",
+    "fixed"
+  ],
+  "external_panel": "ASDiv pinned release, numeric arithmetic subset, one question per story",
+  "one_sided_alpha": 0.05,
+  "panel_counts": {
+    "addition": 75,
+    "division": 75,
+    "multiplication": 75,
+    "subtraction": 75,
+    "target": 200
+  },
+  "pass_all_conditions": true,
+  "retention_margin": 0.02,
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "selection_exclusions": {
+    "invalid_numeric": 576,
+    "svamp_story_overlap": 27
+  },
+  "source_sha256": "ef8904068482919ac48c8eeaaf6df344b8a308ba66d048c2d4d87eab82dc4929",
+  "target_margin": 0
+}

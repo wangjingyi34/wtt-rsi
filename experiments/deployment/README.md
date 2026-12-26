@@ -1,7 +1,7 @@
 # Deployment-proxy experiment suite (E1–E7, open-ended generation)
 
 This directory contains the **exact training and scoring workers** that produced the deployment-proxy
-rows of `results/E1_scoring.csv` … `results/E7_cost.csv` on Hygon DCU (`bw1101-03` and `bw1101-04`, 8 DCUs
+rows of `results/E1_scoring.csv` … `results/E7_cost.csv` on Hygon DCU (`dcu-node-a` and `dcu-node-b`, 8 DCUs
 each, 144 GiB HBM per device). It complements — and must not be confused with — the frozen
 2,500-task / 3-rater production protocol in `docs/EXPERIMENTS.md` (the original 22,800 GPU·h protocol
 and the Opus 5.5 `M_ref` reference row were **not** executed).
@@ -84,7 +84,7 @@ onto whichever node has free DCUs; this changes scheduling only, not any random 
    ```
    `assemble_code.py` includes `e1_projection.py`, `toolinv_env.py`, `fast_moe.py`, `bf16_common.py`,
    `e1e7_common.py` as required by each worker. Workers communicate with a simple HTTP PUT/GET relay at
-   `RELAY_URL` (default `http://wtt-relay-svc:18888/`). The APB bundle (`apb_bundle.json`) SHA-256 in the
+   `RELAY_URL` (default `http://wttrsi-relay-svc:18888/`). The APB bundle (`apb_bundle.json`) SHA-256 in the
    recorded runs was `80cf09e342848f2e7c61ba009fe712986336652877f47632d3c3f303f68858e9`; `inventory-v1`
    `manifest.json` SHA-256 was `e46aa00ffc04d638635de9dd344d3550e04fe5f0ea616e85212477e025c35d8b`.
 3. Generate Job manifests for all 36 tasks (dry-run offline, CI-safe):

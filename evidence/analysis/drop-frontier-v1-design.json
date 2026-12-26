@@ -1,0 +1,28 @@
+{
+  "generation_cap": 16,
+  "keep": 4,
+  "pool": 12,
+  "primary": "Adaptive minus fixed paired exact numeric match",
+  "rounds": 4,
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "source_archive_sha256": "39d2278a29fd729de301b111a45f434c24834f40df8f4ff116d864589e3249d6",
+  "splits": {
+    "calibration": {
+      "passages": 144,
+      "questions": 144
+    },
+    "test": {
+      "passages": 386,
+      "questions": 600
+    },
+    "train": {
+      "passages": 72,
+      "questions": 72
+    }
+  },
+  "steps_per_round": 1
+}

@@ -4,8 +4,15 @@
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig1_overview.pdf}
-\caption{WTT-RSI training loop.}
+\caption{Architecture for tool-using agents. Logged rollouts enter tree projection and scoring. Adaptive evidence feeds post-training while the holdout measures policy outcomes.}
 \label{fig:overview}
 \end{figure*}
 
-WTT-RSI iterates five stages (Figure~\ref{fig:overview}): (1)~append-only trajectory records in a snapshot-versioned lake (\S\ref{sec:data-lake}); (2)~projection onto exercised leaves $L(\tau)$ and path shares $\pi_\tau$ of tree $T_t$ (\S\ref{sec:world-tree}); (3)~\gates{} scoring producing segment credits $\varphi_i$, mixed score $S$, gated score $S^{\mathrm G}$ and gate bit $G$ (\S\ref{sec:scoring}); (4)~deficit-driven synthesis and atomic tree edits filtered by gate, quantile and novelty (\S\ref{sec:rsi}); and (5)~policy post-training and weight updates yielding $M_{t+1},T_{t+1}$. The holdout split supplies neither discovery signals nor gradients, only final evaluation.
+Each round starts from logged tool interactions in a snapshot-versioned lake
+(Figure~\ref{fig:overview}). We project trajectories onto the exercised
+leaves of $T_t$ and assign path shares (Sections~\ref{sec:data-lake}
+and~\ref{sec:world-tree}). \gates{} computes the mixed and gated scores,
+the gate decision and segment credit (Section~\ref{sec:scoring}). Deficits
+propose new tasks and edits. Admission filters the proposed tasks, and
+post-training updates the policy on the admitted training set
+(Section~\ref{sec:rsi}). The separate holdout supplies only evaluation outcomes.

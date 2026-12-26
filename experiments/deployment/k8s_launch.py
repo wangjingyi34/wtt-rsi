@@ -17,12 +17,12 @@ from pathlib import Path
 
 from experiments.deployment.assemble_code import assemble
 
-IMAGE = "harbor.sourcefind.cn:5443/hcu/admin/base/custom@sha256:e4028da0b18fdd16f07724eb8146699029f47ef5799433d178fada08e3151ad0"
+IMAGE = os.environ.get("WTTRSI_IMAGE", "registry.example.com/wttrsi/dcu-runtime:anonymous")
 NAMESPACE = os.environ.get("WTT_K8S_NAMESPACE", "gpu-infer")
-KUEUE_QUEUE = os.environ.get("WTT_KUEUE_LOCALQUEUE", "lq-bw1100-infer-prod")
-VOLCANO_QUEUE = os.environ.get("WTT_VOLCANO_QUEUE", "vq-bw1100-infer-prod")
-NODE_POOL_LABEL = os.environ.get("WTT_NODE_POOL_SELECTOR", "fancytech.com/node-pool=bw1100")
-RELAY_URL = os.environ.get("RELAY_URL", "http://wtt-relay-svc:18888/")
+KUEUE_QUEUE = os.environ.get("WTT_KUEUE_LOCALQUEUE", "lq-dcu-infer")
+VOLCANO_QUEUE = os.environ.get("WTT_VOLCANO_QUEUE", "vq-dcu-infer")
+NODE_POOL_LABEL = os.environ.get("WTT_NODE_POOL_SELECTOR", "wttrsi.io/node-pool=dcu")
+RELAY_URL = os.environ.get("RELAY_URL", "http://wttrsi-relay-svc:18888/")
 
 # Container paths in the recorded environment:
 #   /model/bf16 (+ /model/bf16/tokenizer-compat) : Qwen4-35B-A3B BF16 weights

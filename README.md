@@ -102,3 +102,26 @@ group. It excludes the entire connected component of a candidate when any
 member is linked to the training cohort. Run against approved metadata before
 stratified sampling or freezing. Preserve the original record IDs and verify
 the resulting immutable export using `wttrsi.lake.load_authorized_export`.
+
+## Current manuscript and policy-level calibration
+
+The [LaTeX manuscript](paper/main.tex) includes the paper and supporting material.
+The [policy-level gate protocol](experiments/deployment/ASDIV_POLICY_GATE.md)
+records the paired comparison, decision margins and dataset attribution.
+
+Controlled replay supports tree-guided selection over uniform sampling.
+On AgentProcessBench, GATES has smaller score changes under a fixed probe
+panel, while calibration changes the operating point. The public QA
+comparisons on ROPES and DROP estimate small gains from growth, with
+paired intervals spanning zero. On the matched SVAMP arithmetic study,
+coverage-guided growth changes training membership but lowers exact
+match by 1.94 percentage points relative to the fixed tree.
+
+The external policy gate compares the frozen SVAMP edit with the
+unchanged supervised anchor and matched fixed-tree update on 500 ASDiv
+problems. An edit is applied only when target improvement and each
+original arithmetic subcategory's retention requirement both pass.
+The release records the gate decision, both matched comparisons, the
+bound for each class, and per-question correctness.
+
+Policy-gate outcome: the edit was rejected. Against the matched fixed policy, target accuracy changed by +0.50 percentage points with a one-sided lower bound of -1.33 points. Against the pre-edit anchor the change was -0.33 points. Full results and class-specific bounds are in [the calibration record](evidence/analysis/asdiv-policy-gate-v1-calibration.json).

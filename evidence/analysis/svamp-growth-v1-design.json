@@ -1,0 +1,30 @@
+{
+  "benchmark": "SVAMP public challenge collection, custom template split",
+  "generation_cap": 16,
+  "keep": 4,
+  "pool": 16,
+  "primary": "Adaptive minus fixed numeric exact match",
+  "rounds": 12,
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "source_archive_sha256": "5be77703a6d891ae476d7c082787ad361392aa02453b132516cdd5f4e7934e3e",
+  "splits": {
+    "calibration": {
+      "groups": 131,
+      "questions": 193
+    },
+    "test": {
+      "groups": 323,
+      "questions": 499
+    },
+    "train": {
+      "groups": 196,
+      "questions": 308
+    }
+  },
+  "stability": "Actual edits and changed training membership, positive lower 95% paired interval bound and all seeds positive",
+  "steps_per_round": 1
+}

@@ -4,7 +4,7 @@
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.90\columnwidth]{fig4_loop.pdf}
-\caption{One self-growing RSI round.}
+\caption{A curriculum round. Discovery and admission produce the training and validation updates. The tree edits commit under the versioned constraints.}
 \label{fig:rsi}
 \end{figure}
 
@@ -17,24 +17,23 @@ Admission requires
 \mathrm{AC}(\tau)=G(\tau)\,\mathbf{1}\bigl[S^{\mathrm G}(\tau)\ge q_{1-\alpha}\bigr]\,\mathbf{1}\bigl[\mathrm{nv}(\tau)\bigr],
 \label{eq:accept}
 \end{equation}
-with $q_{1-\alpha}$ computed after all round pool scores arrive and $\mathrm{nv}$ enforcing group decontamination against training and holdout together with digest non-saturation. Quantiles and novelty counter self-consumption~\citep{alemohammad2024selfconsuming}. Admitted S enters training, J/C enters versioned adaptive validation, and holdout is never used for training or discovery. Every row stores tree address, lineage key, score, snapshot and tree version. Algorithm~\ref{alg:rsi} states one round end to end; the deployment worker's concrete quantile index and novelty rule are in Appendix~\ref{app:e4}.
+with $q_{1-\alpha}$ computed after all round pool scores arrive and $\mathrm{nv}$ enforcing group decontamination against training and holdout together with digest non-saturation. Quantile and novelty filters control which generated tasks re-enter the curriculum~\citep{alemohammad2024selfconsuming}. Admitted S enters training, J/C enters versioned adaptive validation, and holdout is never used for training or discovery. Every row stores tree address, lineage key, score, snapshot and tree version. Algorithm~\ref{alg:rsi} states one round end to end; the deployment worker's concrete quantile index and novelty rule are in Appendix~\ref{app:e4}.
 
 \begin{algorithm}[!t]
 \caption{Reference self-growing RSI round}
 \label{alg:rsi}
 \small
 \begin{algorithmic}[1]
-\REQUIRE $\mathcal{D}_t$ (snapshot $s$), $T_t$, $\pi_{\theta_t}$, candidates
+\REQUIRE $\mathcal{D}_t$ (snapshot $s$), $T_t$, $\mathcal{P}_t$, candidates
 $n_c$, rate $\alpha$, budgets $g,\Delta n,\Delta M$
-\ENSURE $\mathcal{D}_{t+1}$ (snapshot $s{+}1$), $T_{t+1}$, $\pi_{\theta_{t+1}}$
+\ENSURE $\mathcal{D}_{t+1}$ (snapshot $s{+}1$), $T_{t+1}$, $\mathcal{P}_{t+1}$
 \STATE score adaptive validation (Alg.~\ref{alg:gates-body}); rank $\delta(\ell)$ and $A(e)$
 \STATE sample $n_c$ candidates from $\Sigma^{\mathrm S},\Sigma^{\mathrm J},
 \Sigma^{\mathrm C}$ by frontier-weighted deficits; add $\Sigma^{\mathrm A}$
 variants of last round's accepted $\tau$
 \STATE score and log all candidates with Alg.~\ref{alg:gates-body}
 \STATE compute $q_{1-\alpha}$ on the scored pool; admit by Eq.~\eqref{eq:accept}
-\STATE write accepted rows with lineage to training and adaptive validation;
-leave the holdout sealed
+\STATE write admitted S to training and admitted J/C to adaptive validation
 \STATE reweight $T_t$ to obtain $T_t^w$ (Eq.~\eqref{eq:weight-update}); propose
 $\mathcal{G}_t$ from $\Sigma^{\mathrm G}$
 \IF{$\mathcal{G}_t$ satisfies (I1)--(I5)}
@@ -42,9 +41,9 @@ $\mathcal{G}_t$ from $\Sigma^{\mathrm G}$
 \ELSE
   \STATE retain the reweighted tree: $T_{t+1}=T_t^w$
 \ENDIF
-\STATE $\pi_{\theta_{t+1}}\gets$ SFT on accepted $\tau$, then RL with
+\STATE $\mathcal{P}_{t+1}\gets$ SFT on admitted S, then RL with
 Eq.~\eqref{eq:rl-reward}
-\RETURN $\mathcal{D}_{t+1},T_{t+1},\pi_{\theta_{t+1}}$
+\RETURN $\mathcal{D}_{t+1},T_{t+1},\mathcal{P}_{t+1}$
 \end{algorithmic}
 \end{algorithm}
 
@@ -60,3 +59,12 @@ r(\tau)=S^{\mathrm G}(\tau)+G(\tau)\kappa\sum_{i=1}^{m}\varphi_i g_i.
 \label{eq:rl-reward}
 \end{equation}
 In the generic design $\bar\Delta_v$ is the mass-weighted mean leaf deficit over measured children (incomplete sibling support receives no update), keeping weights positive with sibling sum $1$ (Appendix~\ref{app:proofs}). Here $g_i\in[0,1]$ is segment outcome and $\kappa\ge0$ weights signed Shapley shaping on gate-passing traces. Growth commits iff (I1)--(I5) hold on reweighted $T_t^w$, and the policy is fine-tuned on admitted traces with a KL-regularised clipped objective on $r(\tau)$~\citep{schulman2017ppo,shao2024deepseekmath}. All loop constants are frozen before the runs and listed in Table~\ref{tab:app-config}.
+
+\paragraph{Validating proposed edits.}
+For the ROPES replication we additionally compare the current and proposed
+trees on a disjoint calibration pool. An edit qualifies when it changes
+the selected set, improves its exact-match rate by at least two points,
+and has a positive paired bootstrap lower bound across background
+groups. The policy and verifier stay fixed during this comparison. The
+qualifying edit is applied from the next round
+(Appendix~\ref{app:ropes-guarded}).

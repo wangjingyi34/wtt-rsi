@@ -1,13 +1,13 @@
 \section{Introduction}
 \label{sec:intro}
 
-Tool-using agents fail by skipping checks, corrupting tool calls or misallocating shared budgets---errors that outcome rewards blur and flat step averages overweight on trivial steps~\citep{lightman2023verify,li2026toolprmbench,fan2026agentprocessbench}. Self-improving loops that synthesise their own tasks~\citep{star2022,aksitov2024rest,agentgym2024} risk optimising rubric artefacts instead.
+A tool-using agent can return the right answer after skipping a check, or make a valid tool call while exhausting a shared budget. An outcome label alone cannot distinguish these trajectories~\citep{lightman2023verify,li2026toolprmbench,fan2026agentprocessbench}. Self-improving loops that synthesise their own tasks~\citep{star2022,aksitov2024rest,agentgym2024} risk optimising rubric artefacts instead.
 
-We propose \textbf{WTT-RSI}: a versioned world-task tree and \textbf{\gates{}} scorer drive deficit-based task synthesis and tree edits, with gated quantile/novelty admission and an immutable holdout.
+We introduce \method{}. Its versioned world-task tree records which criteria a trajectory exercises. The \gates{} scorer uses that record to quantify evidence, probe score sensitivity, and identify criteria for the next curriculum round. An immutable holdout measures policy performance.
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item \textbf{Scoring and theory} (\S\ref{sec:world-tree}--\S\ref{sec:scoring}). \gates{} combines conservative evidence, LP-minimax priced probes, Shapley segment credit and critical vetoes; we prove a margin-conditioned probe-stability bound (Proposition~\ref{prop:gate-stab}) and exact credit/attribution identities.
-\item \textbf{Constrained RSI loop} (\S\ref{sec:rsi}). Five synthesis operators and five tree edits obey invariants (I1)--(I5), quantile/novelty admission and group decontamination, persisted by lineage keys.
-\item \textbf{Falsifying multi-tier evidence} (\S\ref{sec:experiments}--\S\ref{sec:analysis}). Manifest-pinned runs on 16 DCUs plus separate controlled suites localise probe sensitivity, composition bottlenecks and a failure mechanism: compressed, misaligned judge scores render gates inert. Our unexecuted $2{,}500\times3$ human/Opus~5.5 protocol is explicitly marked pending.
+\item \textbf{Versioned task measurement.} A typed task tree stores criterion weights and edit history. The same path shares determine score aggregation, probe prices and the priority of curriculum edits (Sections~\ref{sec:world-tree}--\ref{sec:rsi}).
+\item \textbf{Auditable process scores.} \gates{} uses conservative rubric evidence, priced probes, segment credit and critical vetoes. We prove a margin-conditioned stability bound and exact credit identities, and measure what separate admission calibration changes on held-out queries.
+\item \textbf{Controlled tests of adaptive curricula.} We distinguish the effect of tree-guided selection from the effect of tree growth using matched update budgets, and use an independent task verifier to measure whether the policy improves (Sections~\ref{sec:results}--\ref{sec:analysis}).
 \end{itemize}

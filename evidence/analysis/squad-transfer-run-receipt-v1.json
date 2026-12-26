@@ -1,0 +1,17 @@
+{
+  "accelerator": "Hygon DCU",
+  "actor_completions": 120,
+  "benchmark_source_sha256": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8",
+  "checkpoint": "Qwen/Qwen4-35B-A3B-FP8",
+  "devices": 1,
+  "frozen_case_manifest_sha256": "d7bca952b636358705581ee61b2a0f61fa465d58c0096d7dce11cf384614693a",
+  "judge_completions": 480,
+  "model_precision": "FP8",
+  "observation_sha256": "89d1794e22201ccd340183ed81445983e69360f9c2913efd8c860bc0560305e1",
+  "runtime_helper_sha256": "5a7e3358213d5d5b69b78b1857ff0119ff17010395e7c2f0d906136952a5ca10",
+  "runtime_oci_manifest_digest": "sha256:e4028da0b18fdd16f07724eb8146699029f47ef5799433d178fada08e3151ad0",
+  "scope": "public_benchmark_transfer",
+  "weight_file_manifest_sha256": "3708eb99c0a5588be851fe4632aa3cdfd5a18c7eb1fbb2cc96d63d44e45e769b",
+  "weight_manifest_file_count": 55,
+  "worker_sha256": "88ec14e406831ffc4442eab78ed343cdb2a755cd5267b12de2b71d36b9541102"
+}

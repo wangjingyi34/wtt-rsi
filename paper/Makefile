@@ -60,7 +60,7 @@ watch:
 # ---------------------------------------------------------------------------
 # Released framework (../oss): unit tests, result slots, controlled simulation
 # ---------------------------------------------------------------------------
-OSS_DIR = ../oss
+OSS_DIR = $(if $(wildcard ../oss/wttrsi),../oss,..)
 
 .PHONY: oss-test oss-sim results-check
 oss-test:

@@ -52,19 +52,6 @@
 }
 \makeatother
 
-% Compact vertical spacing around displays and floats (official font sizes,
-% line spacing, margins and styles unchanged).
-\AtBeginDocument{%
-  \setlength{\abovedisplayskip}{3.5pt plus 1pt minus 2pt}%
-  \setlength{\belowdisplayskip}{3.5pt plus 1pt minus 2pt}%
-  \setlength{\abovedisplayshortskip}{3pt plus 1pt minus 1pt}%
-  \setlength{\belowdisplayshortskip}{3pt plus 1pt minus 1pt}%
-  \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}%
-  \setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}%
-  \setlength{\intextsep}{8pt plus 2pt minus 2pt}%
-  \setlength{\floatsep}{8pt plus 2pt minus 2pt}%
-}
-
 % Colors (for diagrams / links)
 \usepackage{xcolor}
 
@@ -119,10 +106,7 @@ Growing World-Task Decision Trees}
 % Anonymous disclosure of generative assistance
 % ============================================================================
 \section*{Acknowledgments}
-Generative AI assistance is disclosed per ACL policy: OpenAI Codex and
-WorkBuddy supported literature discovery, editing, proof review, figures and
-verification scripting. The authors take full responsibility for all content
-and results.
+Codex and WorkBuddy assisted with literature discovery, editing, figures and verification. The authors take responsibility for the manuscript.
 
 % ============================================================================
 % References
@@ -132,6 +116,7 @@ and results.
 % ============================================================================
 % Appendices
 % ============================================================================
+\clearpage
 \appendix
 \section*{Supporting Material}
 Appendices contain derivations, proofs, algorithms, reference configurations
@@ -143,5 +128,6 @@ n/a marks metrics not applicable to a row or substrate (such as GC without an
 external reference).
 \input{sections/13-appendix}
 \input{sections/14-controlled-results}
+\input{sections/15-followup}
 
 \end{document}

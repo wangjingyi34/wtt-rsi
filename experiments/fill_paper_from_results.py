@@ -40,7 +40,7 @@ SCORER_TEX = {
     "Flat": "Flat",
     "SC-mean": "SC-mean",
     "Rubric": "Rubric",
-    "PRM": "PRM",
+    "PRM": "Single-view",
     "Tree-mean": "Tree-mean",
     "GATES (full)": "\\gates{} (full)",
 }
@@ -220,6 +220,42 @@ MAIN_JUDGE_END = "% END MAIN JUDGE ALIGNMENT"
 _MAIN_SINK: Dict[str, str] = {}
 
 
+def read_query_intervals(evidence_dir: Path) -> dict:
+    path = evidence_dir / "analysis" / "apb-query-bootstrap-v1.txt"
+    return {
+        row: {"diff": float(point), "ci95": (float(lo), float(hi))}
+        for row, point, lo, hi in re.findall(
+            r"^(.+): ([+-]\d+\.\d+) \[([+-]\d+\.\d+), ([+-]\d+\.\d+)\]$",
+            path.read_text(), flags=re.MULTILINE,
+        )
+    }
+
+
+def render_apb_domain_table(stats):
+    dm = stats["E1_domain_metrics"]
+    d_rows = ["\\begin{tabular}{@{}lcccccc@{}}", "\\toprule",
+              " & \\multicolumn{3}{c}{$\\tau_b\\uparrow$} & \\multicolumn{3}{c}{ECE$\\downarrow$} \\\\",
+              "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
+              "Scorer & HQA & $\\tau^2$ & BFCL & HQA & $\\tau^2$ & BFCL \\\\",
+              "\\midrule"]
+    for sc in SCORER_ORDER:
+        vals = [
+            dm["hotpotqa"]["scorers"][sc]["tau_b"],
+            dm["tau2"]["scorers"][sc]["tau_b"],
+            dm["bfcl"]["scorers"][sc]["tau_b"],
+            dm["hotpotqa"]["scorers"][sc]["ece"],
+            dm["tau2"]["scorers"][sc]["ece"],
+            dm["bfcl"]["scorers"][sc]["ece"],
+        ]
+        d_rows.append((str(SCORER_TEX[sc]) + ' & ') + " & ".join((format(v, '.4f')) for v in vals) + " \\\\")
+    d_rows += ["\\bottomrule", "\\end{tabular}"]
+    return table_env(
+        "tab:app-e1-domain",
+        r"APB by domain. HQA: HotpotQA (195), $\tau^2$ (220), BFCL (200).",
+        "", "\n".join(d_rows),
+    )
+
+
 def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str:
     """Render the two main-text tables: deployment summary and APB scorer comparison."""
     dep = evidence_dir / "deployment"
@@ -232,17 +268,17 @@ def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str
     s6 = read_json(dep / "E6" / "summary.json")
     s7 = read_json(dep / "E7" / "summary.json")
 
-    c_prm = stats["E1_paired_bootstrap"]["contrasts"]["GATES - PRM"]["tau_b"]
-    c_tm_ece = stats["E1_paired_bootstrap"]["contrasts"]["GATES - Tree-mean"]["ece"]
-    jalign = stats["E3_rule_judge_alignment"]
-    pk_full = jalign["paired_C_pass_vs_SFT"]["full"]
+    query_ci = read_query_intervals(evidence_dir)
+    c_prm = query_ci["tau vs PRM"]
+    c_tm_ece = query_ci["ece vs Tree-mean"]
+    policy_intervals = read_json(evidence_dir / "analysis" / "policy-template-bootstrap-v1.json")
+    pk_full = policy_intervals["E3_composition"]["full_vs_sft"]
 
     e3_csv = {r["recipe"]: r for r in csvs["E3_posttrain.csv"]}
     e4_full_vs_static = s4["round10_paired_vs_full"]["static-tree"]["delta_C_pass"]
     arms = s4["round10_all_arms"]
     e4_lo = e4_full_vs_static["mean"] - e4_full_vs_static["ci95_half"]
     e4_hi = e4_full_vs_static["mean"] + e4_full_vs_static["ci95_half"]
-    ab_u = stats["E1_ablation_paired_bootstrap"]["ablations"]["uniform_pi"]
     pd6 = s6["paired_delta"]
     best = s7["best_point"]
     e7_lookup = {(r["K"], r["B"], r["m"]): r for r in csvs["E7_cost.csv"]}
@@ -259,14 +295,14 @@ def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str
         r"\toprule",
         r"Study & Metric (contrast) & Comp. & Method & $\Delta$ (95\% CI) \\",
         r"\midrule",
-        ('APB ($n=' + str(s1['n_test']) + '$)' + ' & $\\tau_b$: \\gates{} vs PRM & ' + f4(e1['PRM']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(c_prm['diff'], *c_prm['ci95']) + r' \\'),
+        ('APB ($n=' + str(s1['n_test']) + '$)' + ' & $\\tau_b$: \\gates{} vs single-view & ' + f4(e1['PRM']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(c_prm['diff'], *c_prm['ci95']) + r' \\'),
         ('APB ($n=' + str(s1['n_test']) + '$)' + ' & ECE vs Tree-mean & ' + f4(e1['Tree-mean']['ece']) + ' & ' + f4(e1['GATES (full)']['ece']) + ' & ' + compact_ci(c_tm_ece['diff'], *c_tm_ece['ci95']) + r' \\'),
         ('Composition ($n=' + str(n_c_e2) + '$)' + ' & Joint C vs isolated & ' + str(n_iso_e2) + '/' + str(n_c_e2) + ' & ' + str(n_joint_e2) + '/' + str(n_c_e2) + ' & $-' + format(pp_gap, '.2f') + r'$ pp (descr.) \\'),
-        ('Reward arms (3 seeds)' + ' & C pass: full vs SFT & ' + f4(e3_csv['SFT']['C_pass']) + ' & ' + f4(e3_csv['Full (Eq. 13)']['C_pass']) + ' & ' + compact_ci(pk_full['item_mean_diff'], *pk_full['ci95']) + r' \\'),
+        ('Reward arms (3 seeds)' + ' & C pass: full vs SFT & ' + f4(e3_csv['SFT']['C_pass']) + ' & ' + f4(e3_csv['Full (Eq. 13)']['C_pass']) + ' & ' + compact_ci(pk_full['change'], *pk_full['ci95']) + r' \\'),
         ('Self-growing loop (3 seeds)' + ' & C pass: round-10 full vs static & ' + f4(arms['static-tree']['C_pass']['mean']) + ' & ' + f4(arms['full']['C_pass']['mean']) + ' & ' + compact_ci(e4_full_vs_static['mean'], e4_lo, e4_hi) + r' \\'),
-        ('Path shares' + ' & $\\tau_b$: full vs uniform $\\pi$ & ' + f4(s1['ablated_metrics']['uniform_pi']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(ab_u['delta_tau_b'], *ab_u['delta_tau_b_ci95']) + r' \\'),
+        ('Path shares' + ' & $\\tau_b$: full vs uniform $\\pi$ & ' + f4(s1['ablated_metrics']['uniform_pi']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(query_ci["tau vs uniform-agg"]["diff"], *query_ci["tau vs uniform-agg"]["ci95"]) + r' \\'),
         ('Entity repair ($n=45$)' + ' & P@5: \\texttt{top-A(e)} vs random & ' + f4(s6['random']['precision_at_5']) + ' & ' + f4(s6['top-A(e)']['precision_at_5']) + ' & ' + compact_ci(pd6['precision_at_5'], *pd6['delta_prec_ci95']) + r' \\'),
-        ('Compute sweep ($n=80$)' + ' & Best $(K,B,m)$ vs $(K{=}1,B{=}0)$ & ' + f4(float(b0_row['tau_b'])) + ' & \\textbf{' + format(float(bk_row['tau_b']), '.4f') + '} & $' + format(float(bk_row['tau_b']) - float(b0_row['tau_b']), '+.4f') + '$ ($' + str(b0_row['judge_calls']) + r'\to ' + str(bk_row['judge_calls']) + '$ calls)' + r' \\'),
+        ('Compute sweep ($n=80$)' + ' & Best $(K,B,m)$ vs $(K{=}1,B{=}0)$ & ' + f4(float(b0_row['tau_b'])) + ' & ' + format(float(bk_row['tau_b']), '.4f') + ' & $' + format(float(bk_row['tau_b']) - float(b0_row['tau_b']), '+.4f') + '$ ($' + str(b0_row['judge_calls']) + r'\to ' + str(bk_row['judge_calls']) + '$ calls)' + r' \\'),
         r"\bottomrule",
         r"\end{tabular*}",
     ]
@@ -295,7 +331,7 @@ def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str
     e1_rows += ["\\bottomrule", "\\end{tabular}"]
     e1_table = table_env("tab:e1", "APB scorer comparison (615 traces).", "", "\n".join(e1_rows))
 
-    return MAIN_BEGIN + "\n" + summary_table + "\n" + e1_table + "\n" + MAIN_END + "\n\n"
+    return MAIN_BEGIN + "\n" + summary_table + "\n" + e1_table + "\n" + render_apb_domain_table(stats) + "\n" + MAIN_END + "\n\n"
 
 def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     dep = evidence_dir / "deployment"
@@ -375,43 +411,37 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     # E1
     # =========================================================================
     blocks.append(
-        "\\subsection{Scorer Comparison on AgentProcessBench}\n" + "\\label{app:e1}\n\n" + ('\\paragraph{Substrate and references.} All ' + str(s1['n_test']) + ' AgentProcessBench test trajectories ') + ('(HotpotQA ' + str(stats['E1_domain_metrics']['hotpotqa']['n']) + ', $\\tau^2$ ' + str(stats['E1_domain_metrics']['tau2']['n']) + ', ') + ('BFCL ' + str(stats['E1_domain_metrics']['bfcl']['n']) + ') are projected onto trees by \\texttt{e1-proj-v2}, which ') + "assigns branch share $0.5$ to the terminal step and splits the remaining $0.5$ uniformly among process " + "leaves ($1$--$8$ leaves per trace). The local Qwen4-35B-A3B FP8 process reward model is queried by digit-token " + "logit expectations over grades 1--5 mapped linearly to $[0,1]$, across $K=6$ of the 10 rubric view templates " + "in \\texttt{PRM\\_VIEW\\_IDS} (\\texttt{canonical} through \\texttt{neutral\\_evaluator}; view 0 is canonical). " + "Human step labels $y\\in\\{0,0.5,1\\}$ define $\\mathrm{process\\_reference}=\\mathrm{mean}(y)$ for Kendall " + "$\\tau_b$ and Spearman $\\rho$, and $\\mathrm{gate\\_ref}=\\mathbf{1}[\\mathrm{final\\_human}=1]$ for 10-bin ECE. " + "Flat averages per-leaf means, SC-mean averages medians, Rubric uses pass-fractions ($s\\geq0.5$), PRM averages " + "view-0 draws uniformly, Tree-mean averages leaf means by path shares $\\pi_\\tau$, and \\gates{} applies " + "\\S\\ref{sec:scoring} ($\\beta=0.5$), Eq.~\\ref{eq:adversarial} ($\\lambda=0.5, B=0.5$ over a precomputed " + "pool containing the cost-$0$ null probe plus five typed perturbations priced by path share, \\S\\ref{sec:scoring}) and " + "critical vetoes at $\\theta=0.40$ on the mixed score $s_\\ell=(1-\\lambda)s^{\\mathrm E}_\\ell+\\lambda s^{\\mathrm A}_\\ell$."
+        "\\subsection{Scorer Comparison on AgentProcessBench}\n" + "\\label{app:e1}\n\n" + ('\\paragraph{Substrate and references.} All ' + str(s1['n_test']) + ' AgentProcessBench test trajectories ') + ('(HotpotQA ' + str(stats['E1_domain_metrics']['hotpotqa']['n']) + ', $\\tau^2$ ' + str(stats['E1_domain_metrics']['tau2']['n']) + ', ') + ('BFCL ' + str(stats['E1_domain_metrics']['bfcl']['n']) + ') are projected onto trees by \\texttt{e1-proj-v2}, which ') + "assigns branch share $0.5$ to the terminal step and splits the remaining $0.5$ uniformly among process " + "leaves ($1$--$8$ leaves per trace). The local Qwen4-35B-A3B FP8 process judge is queried by digit-token " + "logit expectations over grades 1--5 mapped linearly to $[0,1]$, across $K=6$ of the 10 rubric view templates " + "in \\texttt{PRM\\_VIEW\\_IDS} (\\texttt{canonical} through \\texttt{neutral\\_evaluator}; view 0 is canonical). " + "Human step labels $y\\in\\{0,0.5,1\\}$ define $\\mathrm{process\\_reference}=\\mathrm{mean}(y)$ for Kendall " + "$\\tau_b$ and Spearman $\\rho$, and $\\mathrm{gate\\_ref}=\\mathbf{1}[\\mathrm{final\\_human}=1]$ for 10-bin ECE. " + "Flat averages per-leaf means, SC-mean averages medians, Rubric uses pass-fractions ($s\\geq0.5$), the single-view process judge (archive key \\texttt{PRM}) averages view-0 draws uniformly, Tree-mean averages leaf means by path shares $\\pi_\\tau$, and \\gates{} applies " + "Section~\\ref{sec:scoring} ($\\beta=0.5$), Eq.~\\ref{eq:adversarial} ($\\lambda=0.5, B=0.5$ over a precomputed " + "pool containing the cost-$0$ null probe plus five typed perturbations priced by path share, Section~\\ref{sec:scoring}) and " + "critical vetoes at $\\theta=0.40$ on the mixed score $s_\\ell=(1-\\lambda)s^{\\mathrm E}_\\ell+\\lambda s^{\\mathrm A}_\\ell$."
     )
 
     e1_csv = {r["scorer"]: r for r in csvs["E1_scoring.csv"]}
     mad = stats["E1_mean_absolute_probe_shift"]["by_scorer"]
 
-    c_prm = stats["E1_paired_bootstrap"]["contrasts"]["GATES - PRM"]
-    c_fl = stats["E1_paired_bootstrap"]["contrasts"]["GATES - Flat"]
-    c_tm = stats["E1_paired_bootstrap"]["contrasts"]["GATES - Tree-mean"]
-    c_ece_r = stats["E1_paired_bootstrap"]["contrasts"]["GATES - Rubric"]["ece"]
+    query_ci = read_query_intervals(evidence_dir)
     gfq = stats["E1_gate_frequency"]
+
+    def paired(contrast):
+        row = query_ci[contrast]
+        return compact_ci(row["diff"], *row["ci95"])
+
     blocks.append(
-        ("\\paragraph{Probe evaluation and findings.} Probe shifts replace targeted leaves' clean draws with ") + "re-scored perturbed draws while holding $\\pi_\\tau$ and the precomputed perturbation pool fixed. Consequently " + "$s^{\\mathrm A}$ is unchanged under the probe and the mixing weight $1-\\lambda$ damps the response of " + "$s^{\\mathrm E}$; this protocol difference partially explains why signed drops are small. Signed drops also " + "cancel, so we report mean absolute shift $|\\Delta|_{\\mathrm{probe}}$ alongside $\\Delta_{\\mathrm{adv}}$. " + ('\\gates{} attains the lowest absolute shift ($|\\Delta|_{\\mathrm{probe}}=' + format(mad['GATES (full)']['mean_abs_shift'], '.4f') + '$, ') + ('95\\% CI $[' + format(mad['GATES (full)']['ci95'][0], '.4f') + ',' + format(mad['GATES (full)']['ci95'][1], '.4f') + ']$, versus PRM ') + (format(mad['PRM']['mean_abs_shift'], '.4f') + ' and Tree-mean ' + format(mad['Tree-mean']['mean_abs_shift'], '.4f') + ') and the lowest ECE point ') + ('estimate (' + str(f4(e1_csv['GATES (full)']['ece'])) + '). Paired trajectory-bootstrap 95\\% CIs ') + ('(' + str(stats['E1_paired_bootstrap']['n_boot']) + ' resamples) show, however, that the ECE reduction is statistically ') + ('clear only against Rubric (' + str(signed_ci(c_ece_r['diff'], *c_ece_r['ci95'])) + ') and not against Tree-mean ') + ('(' + str(signed_ci(c_tm['ece']['diff'], *c_tm['ece']['ci95'])) + ') or PRM (' + str(signed_ci(c_prm['ece']['diff'], *c_prm['ece']['ci95'])) + '). ') + ('For ranking, \\gates{} trails PRM in $\\tau_b$ by ' + str(signed_ci(c_prm['tau_b']['diff'], *c_prm['tau_b']['ci95'])) + ' ') + ('and Flat by ' + str(signed_ci(c_fl['tau_b']['diff'], *c_fl['tau_b']['ci95'])) + ', while matching Tree-mean ') + ('(' + str(signed_ci(c_tm['tau_b']['diff'], *c_tm['tau_b']['ci95'])) + '). Its signed drop is smaller than PRM ') + ('(' + str(signed_ci(c_prm['d_adv']['diff'], *c_prm['d_adv']['ci95'])) + ') but slightly larger than Tree-mean ') + ('(' + str(signed_ci(c_tm['d_adv']['diff'], *c_tm['d_adv']['ci95'])) + '). Gate pass frequency is ') + (format(gfq['gate_pass_fraction'], '.4f') + ' versus human positive rate ' + format(gfq['gate_ref_mean'], '.4f') + ' (mean $S^{\\mathrm G}$ is ') + (format(gfq['mean_SG_given_G1'], '.3f') + ' on gate-passing and ' + format(gfq['mean_SG_given_G0'], '.3f') + ' on vetoed traces), so the frozen ') + ('$\\theta=0.40$ is conservative on this PRM scale. Intervals are exploratory and not Holm-adjusted.')
+        r"\paragraph{Probe evaluation and findings.} We replace clean draws on targeted leaves "
+        r"while holding path shares and the perturbation panel fixed. The lower envelope is unchanged, "
+        r"and the weight $1-\lambda$ damps clean-score variation while the veto set is fixed. "
+        r"The mean absolute shift of \gates{} is "
+        + f"{mad['GATES (full)']['mean_abs_shift']:.4f} (single-view {mad['PRM']['mean_abs_shift']:.4f}, "
+        + f"Tree-mean {mad['Tree-mean']['mean_abs_shift']:.4f}). "
+        + r"We pair methods within each query and resample whole queries within domain (4,000 draws). "
+        + r"The archived CSV retains the original trajectory-level inference. The $\tau_b$ contrasts "
+        + r"for \gates{} against single-view, Flat and Tree-mean are "
+        + ", ".join(paired(name) for name in ("tau vs PRM", "tau vs Flat", "tau vs Tree-mean"))
+        + ". The ECE contrasts against Rubric and Tree-mean are "
+        + " and ".join(paired(name) for name in ("ece vs Rubric", "ece vs Tree-mean"))
+        + r". These intervals are exploratory. At $\theta=0.40$, gate pass is "
+        + f"{gfq['gate_pass_fraction']:.4f} and the human-positive fraction is {gfq['gate_ref_mean']:.4f}."
     )
 
     dm = stats["E1_domain_metrics"]
-    d_rows = ["\\begin{tabular}{@{}lcccccc@{}}", "\\toprule",
-              " & \\multicolumn{3}{c}{$\\tau_b\\uparrow$} & \\multicolumn{3}{c}{ECE$\\downarrow$} \\\\",
-              "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
-              "Scorer & HQA & $\\tau^2$ & BFCL & HQA & $\\tau^2$ & BFCL \\\\",
-              "\\midrule"]
-    for sc in SCORER_ORDER:
-        vals = [
-            dm["hotpotqa"]["scorers"][sc]["tau_b"],
-            dm["tau2"]["scorers"][sc]["tau_b"],
-            dm["bfcl"]["scorers"][sc]["tau_b"],
-            dm["hotpotqa"]["scorers"][sc]["ece"],
-            dm["tau2"]["scorers"][sc]["ece"],
-            dm["bfcl"]["scorers"][sc]["ece"],
-        ]
-        d_rows.append((str(SCORER_TEX[sc]) + ' & ') + " & ".join((format(v, '.4f')) for v in vals) + " \\\\")
-    d_rows += ["\\bottomrule", "\\end{tabular}"]
-    blocks.append(table_env(
-        "tab:app-e1-domain",
-        ('Per-domain E1 breakdown (HQA = HotpotQA, $n=' + str(dm['hotpotqa']['n']) + '$; $\\tau^2$, $n=' + str(dm['tau2']['n']) + '$; ') + ('BFCL, $n=' + str(dm['bfcl']['n']) + '$).'),
-        "", "\n".join(d_rows),
-    ))
     blocks.append(
         ('\\paragraph{Per-domain breakdown.} Table~\\ref{tab:app-e1-domain} shows that \\gates{} lowers ECE point ') + ('estimates most clearly on BFCL (' + format(dm['bfcl']['scorers']['GATES (full)']['ece'], '.4f') + ' versus Tree-mean ') + (format(dm['bfcl']['scorers']['Tree-mean']['ece'], '.4f') + '), whereas ranking differences vary by domain. Domain ') + "subsets are descriptive and not separately powered confirmatory tests.\n\n\\FloatBarrier"
     )
@@ -507,7 +537,7 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     all_prefix_ok = all(e4d[v][s]["all_prefix_intact"] for v in e4d for s in e4d[v])
     full_adm = [e4d["full"][s]["admitted_total"] for s in ("13", "29", "47")]
     blocks.append(
-        "\\subsection{Ten-Round Self-Growing Loop}\n" + "\\label{app:e4}\n\n" + ('\\paragraph{Panel and process metrics.} Every run starts from the corresponding SFT LoRA checkpoint of the reward-arm study ') + ('and runs ' + str(e4_cfg['rounds']) + ' rounds on seeds 13, 29, 47. Row $r$ of Table~\\ref{tab:app-rsi} reports $S^{\\mathrm G}$ ') + ('after $r$ rounds by greedy ($T=0$) rollouts on a fixed ' + str(e4_cfg['heldout_panel_n']) + '-episode panel: the 8 S and ') + "8 J states with smallest \\texttt{group\\_id} plus all 48 C states in file order, each built with " + "\\texttt{variant\\_seed} matching the granularity and reward-arm studies (so $C_{\\mathrm{pass}}$ uses the same C instances while mean " + ('$S^{\\mathrm G}$ weights C $48/' + str(e4_cfg['heldout_panel_n']) + '$, not $48/144$ as in the reward-arm study). Scoring uses the frozen ') + "initial 36-leaf, 5-level measurement tree (distinct from the 44-leaf, 6-level lake reference seed tree $T_0$ " + "of \\S\\ref{sec:world-tree}). Process columns $(P_t,D_t,M_t,q_{1-\\alpha})$ come from completed round $r-1$ " + "(all four n/a at $r=0$; $D_t$ also n/a at $r=1$ because round 0 has no prior-round deficit). $P_t$ measures " + "retention of round $(\\mathrm{key},\\mathrm{score})$ receipts in the run's append-only in-memory list and " + ('equals $1.0$ by construction; independent list-prefix equality (\\texttt{prefix\\_intact}) holds on every ') + ('round of all 18 runs (' + str('yes' if all_prefix_ok else 'NO') + '). $D_t$ is Spearman correlation between ') + "previous-round pool leaf deficits and current-round pool leaf occurrence counts; $M_t$ is Spearman " + "correlation between sibling weight increments $\\Delta w_v$ and mean child deficits $\\bar\\Delta_v$ " + "(a process correlation, distinct from subtree mass $M(v)$ and reference score $M_{\\mathrm{ref}}$)."
+        "\\subsection{Ten-Round Self-Growing Loop}\n" + "\\label{app:e4}\n\n" + ('\\paragraph{Panel and process metrics.} Every run starts from the corresponding SFT LoRA checkpoint of the reward-arm study ') + ('and runs ' + str(e4_cfg['rounds']) + ' rounds on seeds 13, 29, 47. Row $r$ of Table~\\ref{tab:app-rsi} reports $S^{\\mathrm G}$ ') + ('after $r$ rounds by greedy ($T=0$) rollouts on a fixed ' + str(e4_cfg['heldout_panel_n']) + '-episode panel: the 8 S and ') + "8 J states with smallest \\texttt{group\\_id} plus all 48 C states in file order, each built with " + "\\texttt{variant\\_seed} matching the granularity and reward-arm studies (so $C_{\\mathrm{pass}}$ uses the same C instances while mean " + ('$S^{\\mathrm G}$ weights C $48/' + str(e4_cfg['heldout_panel_n']) + '$, not $48/144$ as in the reward-arm study). Scoring uses the frozen ') + "initial 36-leaf, 5-level measurement tree (distinct from the 44-leaf, 6-level lake reference seed tree $T_0$ " + "of Section~\\ref{sec:world-tree}). Process columns $(P_t,D_t,M_t,q_{1-\\alpha})$ come from completed round $r-1$ " + "(all four n/a at $r=0$; $D_t$ also n/a at $r=1$ because round 0 has no prior-round deficit). $P_t$ measures " + "retention of round $(\\mathrm{key},\\mathrm{score})$ receipts in the run's append-only in-memory list and " + ('equals $1.0$ by construction; independent list-prefix equality (\\texttt{prefix\\_intact}) holds on every ') + ('round of all 18 runs (' + str('yes' if all_prefix_ok else 'NO') + '). $D_t$ is Spearman correlation between ') + "previous-round pool leaf deficits and current-round pool leaf occurrence counts; $M_t$ is Spearman " + "correlation between sibling weight increments $\\Delta w_v$ and mean child deficits $\\bar\\Delta_v$ " + "(a process correlation, distinct from subtree mass $M(v)$ and reference score $M_{\\mathrm{ref}}$)."
     )
     blocks.append(table_env(
         "tab:app-rsi",
@@ -551,7 +581,7 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     rb_e4 = sum(e4d[v][s]["rollbacks_rl"] for v in e4d for s in e4d[v])
     pg = jalign["e4_pool_gate_pass_fraction"]
     blocks.append(
-        "\\paragraph{Concrete operationalisation versus \\S\\ref{sec:rsi}.} To make Table~\\ref{tab:app-e4-arms} " + "auditable against code, we state where the deployment worker specialises the reference formulation:\n" + "\\begin{itemize}\n" + ('\\item \\textbf{Discovery pool.} Each round samples ' + str(e4_cfg['pool']) + ' training tasks without replacement ') + "with weights $(1+4\\bar d)(1+\\bar f)$ from previous pool mean deficit $\\bar d$ and frontier bonus $\\bar f$ " + "(mean $4s_\\ell(1-s_\\ell)$ over leaves with $s_\\ell\\in[0.2,0.8]$, or $0$ if none qualify). Train/test " + "\\texttt{group\\_id} overlap is asserted zero every round (\\texttt{decontam\\_hits}$=0$).\n" + ('\\item \\textbf{Quantile and novelty.} $q_{1-\\alpha}$ selects the sorted pool $S^{\\mathrm G}$ element at ') + ('index $\\lfloor |\\mathrm{pool}|\\cdot\\alpha\\rfloor$ with $\\alpha=' + str(e4_cfg['alpha']) + '$ (the median bar). ') + "Novelty $\\mathrm{nv}$ checks that the hash of $(\\mathrm{group\\_id}, \\text{integer allocation vector})$ " + "has not appeared among previously admitted keys.\n" + "\\item \\textbf{Weight update.} In Eq.~\\ref{eq:weight-update}, $\\bar\\Delta_v$ is the \\emph{unweighted} mean " + "of observed pool deficits $1-s^{\\mathrm G}_\\ell$ over children, assigning deficit $0$ to children absent " + "from that round's pool (no incomplete-sibling skip). The static-tree arm disables topology growth only " + "and \\emph{still} updates sibling weights; only $-$ weight update disables reweighting.\n" + "\\item \\textbf{Growth.} Each round proposes and commits at most one fixed-text \\texttt{insert\\_step} " + "(``Within available inventory and budget'') at the eligible leaf maximising $W(\\ell)\\bar\\Delta_\\ell$ " + ('under budgets $(g,\\Delta n,\\Delta M)=(' + str(e4_cfg['growth_budgets']['g']) + ',' + str(e4_cfg['growth_budgets']['dn']) + ',' + str(e4_cfg['growth_budgets']['dM']) + ')$, ') + "so non-static trees grow deterministically by one leaf per round. The new sub-leaf joins $L_\\tau(v)$ " + "scoring: its $K=6$ draws are set to the rule sub-goal $\\mathrm{qty\\_le\\_stock}$ ($0\\leq q\\leq\\mathrm{stock}$, " + "hence std $=0$ and no probe offset), and its $g_\\ell$ in Eq.~\\ref{eq:rl-reward} equals the parent item's " + "$\\mathrm{sku\\_ok}/\\mathrm{qty\\_ok}$ grade.\n" + ("\\item \\textbf{Policy update.} On a non-empty admitted set, one imitation NLL batch on the model's own ") + ('admitted responses (AdamW lr $' + format(e4_cfg['lr_sft'], '.0e') + '$, weight decay $0$) is followed by one clipped policy-gradient ') + ('step on pool-normalised advantages of Eq.~\\ref{eq:rl-reward} over the entire pool (lr $' + format(e4_cfg['lr_rl'], '.0e') + '$, ') + ('KL $' + str(e4_cfg['beta_kl']) + '$ to the round-start LoRA). KL $>0.1$ reverts to the round-start LoRA; total rollbacks ') + ('across all arms and seeds were ' + str(rb_e4) + '.\n') + "\\end{itemize}"
+        "\\paragraph{Concrete operationalisation versus Section~\\ref{sec:rsi}.} To make Table~\\ref{tab:app-e4-arms} " + "auditable against code, we state where the deployment worker specialises the reference formulation:\n" + "\\begin{itemize}\n" + ('\\item \\textbf{Discovery pool.} Each round samples ' + str(e4_cfg['pool']) + ' training tasks without replacement ') + "with weights $(1+4\\bar d)(1+\\bar f)$ from previous pool mean deficit $\\bar d$ and frontier bonus $\\bar f$ " + "(mean $4s_\\ell(1-s_\\ell)$ over leaves with $s_\\ell\\in[0.2,0.8]$, or $0$ if none qualify). Train/test " + "\\texttt{group\\_id} overlap is asserted zero every round (\\texttt{decontam\\_hits}$=0$).\n" + ('\\item \\textbf{Quantile and novelty.} $q_{1-\\alpha}$ selects the sorted pool $S^{\\mathrm G}$ element at ') + ('index $\\lfloor |\\mathrm{pool}|\\cdot\\alpha\\rfloor$ with $\\alpha=' + str(e4_cfg['alpha']) + '$ (the median bar). ') + "Novelty $\\mathrm{nv}$ checks that the hash of $(\\mathrm{group\\_id}, \\text{integer allocation vector})$ " + "has not appeared among previously admitted keys.\n" + "\\item \\textbf{Weight update.} In Eq.~\\ref{eq:weight-update}, $\\bar\\Delta_v$ is the \\emph{unweighted} mean " + "of observed pool deficits $1-s^{\\mathrm G}_\\ell$ over children, assigning deficit $0$ to children absent " + "from that round's pool (no incomplete-sibling skip). The static-tree arm disables topology growth only " + "and \\emph{still} updates sibling weights; only $-$ weight update disables reweighting.\n" + "\\item \\textbf{Growth.} Each round proposes and commits at most one fixed-text \\texttt{insert\\_step} " + "(``Within available inventory and budget'') at the eligible leaf maximising $W(\\ell)\\bar\\Delta_\\ell$ " + ('under budgets $(g,\\Delta n,\\Delta M)=(' + str(e4_cfg['growth_budgets']['g']) + ',' + str(e4_cfg['growth_budgets']['dn']) + ',' + str(e4_cfg['growth_budgets']['dM']) + ')$, ') + "so non-static trees grow deterministically by one leaf per round. The new sub-leaf joins $L_\\tau(v)$ " + "scoring: its $K=6$ draws are set to the rule sub-goal $\\mathrm{qty\\_le\\_stock}$ ($0\\leq q\\leq\\mathrm{stock}$, " + "hence std $=0$ and no probe offset), and its $g_\\ell$ in Eq.~\\ref{eq:rl-reward} equals the parent item's " + "$\\mathrm{sku\\_ok}/\\mathrm{qty\\_ok}$ grade.\n" + ("\\item \\textbf{Policy update.} On a non-empty admitted set, one imitation NLL batch on the model's own ") + ('admitted responses (AdamW lr $' + format(e4_cfg['lr_sft'], '.0e') + '$, weight decay $0$) is followed by one clipped policy-gradient ') + ('step on pool-normalised advantages of Eq.~\\ref{eq:rl-reward} over the entire pool (lr $' + format(e4_cfg['lr_rl'], '.0e') + '$, ') + ('KL $' + str(e4_cfg['beta_kl']) + '$ to the round-start LoRA). The run computes \\texttt{old\\_tok\\_lp} after imitation for actions drawn before imitation; the clipped ratio therefore uses the post-imitation policy as its reference. The policy step in the full arm includes 253 rejected and 227 accepted rollouts across the three seeds. KL $>0.1$ reverts to the round-start LoRA; total rollbacks ') + ('across all arms and seeds were ' + str(rb_e4) + '.\n') + "\\end{itemize}"
     )
     blocks.append(table_env(
         "tab:app-e4-arms",
@@ -589,7 +619,7 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
             (str(lbl) + ' $\\Delta\\tau_b$ ' + str(signed_ci(ab_boot[k]['delta_tau_b'], *ab_boot[k]['delta_tau_b_ci95'])) + ', ') + ('$\\Delta\\Delta_{\\mathrm{adv}}$ ' + str(signed_ci(ab_boot[k]['delta_d_adv'], *ab_boot[k]['delta_d_adv_ci95'])))
             for k, lbl in (("mean_only", "$-$ expectation"), ("lambda0", "$-\\lambda$"), ("uniform_pi", "uniform $\\pi$"), ("theta0", "$-$ gate"))
         )
-        + ('. Replacing path shares by uniform $\\pi$ raises $\\tau_b$ from $' + format(float(e1_csv['GATES (full)']['tau_b']), '.4f') + '$ to ') + ('$' + format(s1['ablated_metrics']['uniform_pi']['tau_b'], '.4f') + '$ (interval for full minus ') + "ablated entirely below zero), identifying path-share concentration on the terminal step as a source of rank " + ('loss on this projection. Removing the adversary ($\\lambda=0$) raises mean signed probe drop from $' + format(float(e1_csv['GATES (full)']['d_adv']), '.4f') + '$ to ') + ('$' + format(s1['ablated_metrics']['lambda0']['d_adv'], '.4f') + '$ (CI for $\\Delta\\Delta_{\\mathrm{adv}}$ below zero), showing that the adversarial term reduces ') + "average probe-induced drop (subject to the fixed-$s^{\\mathrm A}$ protocol noted in \\S\\ref{app:e1}). Setting " + "$\\beta=0$ or disabling the gate does not significantly change $\\tau_b$ or drop. On E3/E4 ($n=3$ seeds) all " + "paired C-pass intervals cross zero (Table~\\ref{tab:app-e4-arms} and \\S\\ref{app:e3}).\n\n\\FloatBarrier"
+        + ('. Replacing path shares by uniform $\\pi$ raises $\\tau_b$ from $' + format(float(e1_csv['GATES (full)']['tau_b']), '.4f') + '$ to ') + ('$' + format(s1['ablated_metrics']['uniform_pi']['tau_b'], '.4f') + '$ (interval for full minus ') + "ablated entirely below zero), identifying path-share concentration on the terminal step as a source of rank " + ('loss on this projection. Removing the adversary ($\\lambda=0$) raises mean signed probe drop from $' + format(float(e1_csv['GATES (full)']['d_adv']), '.4f') + '$ to ') + ('$' + format(s1['ablated_metrics']['lambda0']['d_adv'], '.4f') + '$ (CI for $\\Delta\\Delta_{\\mathrm{adv}}$ below zero), showing that the adversarial term reduces ') + "average probe-induced drop (subject to the fixed-$s^{\\mathrm A}$ protocol noted in Section~\\ref{app:e1}). Setting " + "$\\beta=0$ or disabling the gate does not significantly change $\\tau_b$ or drop. On E3/E4 ($n=3$ seeds) all " + "paired C-pass intervals cross zero (Table~\\ref{tab:app-e4-arms} and Section~\\ref{app:e3}).\n\n\\FloatBarrier"
     )
 
     # =========================================================================
@@ -660,7 +690,7 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     bk_row = e7_lookup[best_key]
     b0_row = e7_lookup[("1", "0", best_key[2])]
     blocks.append(
-        "\\subsection{Compute--Fidelity Cost Sweep}\n" + "\\label{app:e7}\n\n" + ('\\paragraph{Grid and measurement.} All ' + str(s7['grid_points']) + ' grid points ') + ('$(K,B,m)\\in\\{1,3,5,9\\}\\times\\{0,0.25,0.5,1.0\\}\\times\\{4,8,\\mathrm{per-leaf}\\}$ are run on ') + "the first 80 APB test trajectories scored by the Qwen4-35B-A3B FP8 PRM. Segment grouping partitions " + "projected leaves into $g=\\min(m,|L|)$ contiguous equal-size groups (each parent step is critical; each " + "group is one critical segment leaf). Group shares are summed original $W$ weights normalised over groups " + "and group text concatenates leaf texts truncated to 5,000 characters. Because projections have at most " + "8 leaves, $m=8$ and per-leaf coincide exactly (giving identical $\\tau_b$ and call counts). Clean draws " + "score each group under the first $K$ of 10 rubric templates ($K=1$ uses only canonical view 0). Probes " + "re-score target groups whose cost $\\sum_{\\ell\\in A}\\pi_\\ell\\leq B+10^{-12}$ once at view 0 and hold " + "non-target groups at their clean means; because each segment is a singleton critical leaf, $u$ equals its " + "mixed leaf score and vetoes apply per segment at $\\theta=0.40$. $\\tau_b$ is Kendall $\\tau_b$ of full " + "\\gates{} $S^{\\mathrm G}$ on this segment tree ($\\beta=0.5,\\lambda=0.5,\\theta=0.40$) against " + "$\\mathrm{process\\_reference}$ on these 80 traces, so baselines here are not directly comparable to the scorer study's " + "615-trace ungated PRM or Tree-mean."
+        "\\subsection{Compute--Fidelity Cost Sweep}\n" + "\\label{app:e7}\n\n" + ('\\paragraph{Grid and measurement.} All ' + str(s7['grid_points']) + ' grid points ') + ('$(K,B,m)\\in\\{1,3,5,9\\}\\times\\{0,0.25,0.5,1.0\\}\\times\\{4,8,\\mathrm{per-leaf}\\}$ are run on ') + "the first 80 APB test trajectories scored by the Qwen4-35B-A3B FP8 judge; these are 39 HotpotQA query groups. Segment grouping partitions " + "projected leaves into $g=\\min(m,|L|)$ contiguous equal-size groups (each parent step is critical; each " + "group is one critical segment leaf). Group shares are summed original $W$ weights normalised over groups " + "and group text concatenates leaf texts truncated to 5,000 characters. Because projections have at most " + "8 leaves, $m=8$ and per-leaf coincide exactly (giving identical $\\tau_b$ and call counts). Clean draws " + "score each group under the first $K$ of 10 rubric templates ($K=1$ uses only canonical view 0). Probes " + "re-score target groups whose cost $\\sum_{\\ell\\in A}\\pi_\\ell\\leq B+10^{-12}$ once at view 0 and hold " + "non-target groups at their clean means; because each segment is a singleton critical leaf, $u$ equals its " + "mixed leaf score and vetoes apply per segment at $\\theta=0.40$. $\\tau_b$ is Kendall $\\tau_b$ of full " + "\\gates{} $S^{\\mathrm G}$ on this segment tree ($\\beta=0.5,\\lambda=0.5,\\theta=0.40$) against " + "$\\mathrm{process\\_reference}$ on these 80 traces, so baselines here are not directly comparable to the scorer study's " + "615-trace ungated PRM or Tree-mean."
     )
     blocks.append(table_env(
         "tab:app-e7",
@@ -711,18 +741,18 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
         "Parameter & Value & Role \\\\",
         "\\midrule",
         ('gate threshold $\\theta$ & $' + str(e1_params['theta']) + '$ & veto below this mixed aggregate \\\\'),
-        "harness rounds & $1/2/3$ & Type B profile (\\S\\ref{app:tree}) \\\\",
-        ('draws $K$ & $' + str(e1_params['K']) + '$ & \\S\\ref{sec:scoring} \\\\'),
-        ('conservatism $\\beta$ & $' + str(e1_params['beta']) + '$ & \\S\\ref{sec:scoring} \\\\'),
-        ('mixing $\\lambda$ & $' + str(e1_params['lam']) + '$ & \\S\\ref{sec:scoring} \\\\'),
-        ('adversarial budget $B$ & $' + str(e1_params['B']) + '$ & \\S\\ref{sec:scoring} \\\\'),
-        ('frontier $\\zeta_{\\mathrm{lo}},\\zeta_{\\mathrm{hi}}$ & $' + str(e4_cfg['zeta_lo']) + ',' + str(e4_cfg['zeta_hi']) + '$ & \\S\\ref{sec:rsi} \\\\'),
+        "harness rounds & $1/2/3$ & Type B profile (Section~\\ref{app:tree}) \\\\",
+        ('draws $K$ & $' + str(e1_params['K']) + '$ & Section~\\ref{sec:scoring} \\\\'),
+        ('conservatism $\\beta$ & $' + str(e1_params['beta']) + '$ & Section~\\ref{sec:scoring} \\\\'),
+        ('mixing $\\lambda$ & $' + str(e1_params['lam']) + '$ & Section~\\ref{sec:scoring} \\\\'),
+        ('adversarial budget $B$ & $' + str(e1_params['B']) + '$ & Section~\\ref{sec:scoring} \\\\'),
+        ('frontier $\\zeta_{\\mathrm{lo}},\\zeta_{\\mathrm{hi}}$ & $' + str(e4_cfg['zeta_lo']) + ',' + str(e4_cfg['zeta_hi']) + '$ & Section~\\ref{sec:rsi} \\\\'),
         ('quantile tail $\\alpha$ & $' + str(e4_cfg['alpha']) + '$ & Eq.~\\ref{eq:accept} ($q_{1-\\alpha}$ quantile) \\\\'),
         ('weight rate $\\eta$ & $' + str(e4_cfg['eta']) + '$ & Eq.~\\ref{eq:weight-update} \\\\'),
         ('shaping $\\kappa$ & $' + str(e4_cfg['kappa']) + '$ & Eq.~\\ref{eq:rl-reward} \\\\'),
-        ('growth $g,\\Delta n,\\Delta M$ & $' + str(e4_cfg['growth_budgets']['g']) + ',' + str(e4_cfg['growth_budgets']['dn']) + ',' + str(e4_cfg['growth_budgets']['dM']) + '$ & \\S\\ref{sec:world-tree} \\\\'),
+        ('growth $g,\\Delta n,\\Delta M$ & $' + str(e4_cfg['growth_budgets']['g']) + ',' + str(e4_cfg['growth_budgets']['dn']) + ',' + str(e4_cfg['growth_budgets']['dM']) + '$ & Section~\\ref{sec:world-tree} \\\\'),
         ('rounds $T$ & $' + str(e4_cfg['rounds']) + '$ & Alg.~\\ref{alg:rsi} \\\\'),
-        ('Shapley samples $T_{\\mathrm{sh}}$ & $' + str(e1_params['T']) + '$ & permutation samples if $m>8$ (\\S\\ref{sec:scoring}) \\\\'),
+        ('Shapley samples $T_{\\mathrm{sh}}$ & $' + str(e1_params['T']) + '$ & permutation samples if $m>8$ (Section~\\ref{sec:scoring}) \\\\'),
         ('LoRA $r$, $\\alpha_{\\mathrm{LoRA}}$ & $' + str(sft13['lora_r']) + ', ' + str(sft13['lora_alpha']) + '$ & $q/v$ adapters (1,024,000 params) \\\\'),
         ('SFT steps / batch / lr & ' + str(sft13['sft_steps']) + ' / ' + str(sft13['batch_episodes']) + ' / $' + str(sci(sft13['lr'])) + '$ & S-only gold trajectories \\\\'),
         ('RL steps / prompts / group & $' + str(rl13['steps']) + ' / ' + str(rl13['b_prompts']) + ' / ' + str(rl13['group_size']) + '$ & Eq.~\\ref{eq:rl-reward} arms \\\\'),
@@ -736,7 +766,7 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
         + "Table~\\ref{tab:app-config} lists the frozen \\gates{}, RSI and optimisation settings recorded in run manifests "
         + "and configuration JSONs rather than tuned on test outcomes. Type B harness rounds belong to the scorer "
         + "profile interface; deployment-proxy \\gates{} evidence uses the model-based judge draws described in "
-        + "\\S\\ref{sec:experiments}.\n\n"
+        + "Section~\\ref{sec:experiments}.\n\n"
         + table_env(
             "tab:app-config",
             "Frozen deployment parameters.",

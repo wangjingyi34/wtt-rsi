@@ -107,7 +107,7 @@ def eval_one_traj(idx, proj, goal, K, B, m, ab_ids, digit_ids):
 def main():
     t_start = time.monotonic()
     import urllib.request
-    bundle = json.loads(urllib.request.urlopen(os.environ.get("RELAY_URL", "http://wtt-relay-svc:18888/") + "apb_bundle.json", timeout=300).read().decode())
+    bundle = json.loads(urllib.request.urlopen(os.environ.get("RELAY_URL", "http://wttrsi-relay-svc:18888/") + "apb_bundle.json", timeout=300).read().decode())
     test80 = bundle["test"][:80]
     assert len(test80) == 80, len(test80)
     FMT = os.environ.get("LEAF_FMT", "compact_ao")

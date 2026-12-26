@@ -16,7 +16,7 @@ BETA_KL = 0.02
 CLIP_EPS = 0.2
 N_INNER = 2
 KAPPA = 0.2
-RELAY = os.environ.get("RELAY_URL", "http://wtt-relay-svc:18888/")
+RELAY = os.environ.get("RELAY_URL", "http://wttrsi-relay-svc:18888/")
 
 
 def get_relay_bytes(rel):

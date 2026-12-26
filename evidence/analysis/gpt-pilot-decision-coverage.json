@@ -1,0 +1,10 @@
+{
+  "frozen_holdout": 180,
+  "matched_complete": 136,
+  "source": "gpt-repeat-pilot-v1.json",
+  "verified_agreements": {
+    "calibrated_gate": 119,
+    "calibrated_tree_mean": 124
+  },
+  "without_complete_reference": 44
+}

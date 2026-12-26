@@ -1,0 +1,197 @@
+{
+  "cuts": [
+    {
+      "fold": 0,
+      "held_out_effects": [
+        [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ]
+        ]
+      ],
+      "mean_lift": 0.0,
+      "plan": null,
+      "swap_rate": 0.0
+    },
+    {
+      "fold": 1,
+      "held_out_effects": [
+        [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ]
+        ]
+      ],
+      "mean_lift": 0.0,
+      "plan": null,
+      "swap_rate": 0.0
+    },
+    {
+      "fold": 2,
+      "held_out_effects": [
+        [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ]
+        ],
+        [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            false
+          ]
+        ]
+      ],
+      "mean_lift": 0.0,
+      "plan": null,
+      "swap_rate": 0.0
+    }
+  ],
+  "pools_per_seed": 12,
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "unconditional": "Exploratory development replay; no policy update"
+}

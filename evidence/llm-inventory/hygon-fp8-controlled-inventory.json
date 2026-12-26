@@ -6342,7 +6342,7 @@
   "conditional_c_total": 45,
   "earlier_bf16_exact": 141,
   "fixture_rows_independently_validated": true,
-  "gpu": "DCU4 BW1101",
+  "gpu": "Hygon DCU (anonymized node)",
   "gpu_count": 1,
   "groups": 36,
   "inference_inputs_sha256": "bf48ee6f685d5b3401b934a7a34d109129721cb2ef5032275e3c2ae271f64e35",

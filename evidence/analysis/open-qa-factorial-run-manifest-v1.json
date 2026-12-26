@@ -1,0 +1,31 @@
+{
+  "arms": [
+    "static",
+    "weight",
+    "growth",
+    "full"
+  ],
+  "article_counts": {
+    "calibration": 7,
+    "test": 12,
+    "train": 15
+  },
+  "candidate_count": 12,
+  "cases": 192,
+  "cases_sha256": "3190068b1373cbba1d6b84c18ad2e4ac77eaa210743c3f807a11a0b105268e2a",
+  "code_sha256": {
+    "bf16_common.py": "499e5e51ace1f90f9b3f9d3652b5445bcbedd497c3cefa2cbd16f90fec0b115b",
+    "fast_moe.py": "16a14d4eaa27b5a49ee6dcee70a477a730421fd21cc871462789c46229708a0d",
+    "main.py": "98b695bb43ccff36133710aa335b38a31d84d279b60da65a9bf890d54805c8de",
+    "production_e1_hygon_smoke.py": "5a7e3358213d5d5b69b78b1857ff0119ff17010395e7c2f0d906136952a5ca10",
+    "squad_gate_transfer.py": "88ec14e406831ffc4442eab78ed343cdb2a755cd5267b12de2b71d36b9541102",
+    "toolinv_env.py": "b3d761a7b3aa1d22add5aff6ba06374040448e4e9fa9f225a23dae148e1e7d1c"
+  },
+  "hardware": "two Hygon DCU nodes, two accelerators per job",
+  "initial_status": "completed_and_verified",
+  "prior_pilot_exact_question_overlap": 0,
+  "rounds": 4,
+  "selected_count": 4,
+  "source_sha256": "80a5225e94905956a6446d296ca1093975c4d3b3260f1d6c8f68bc2ab77182d8",
+  "updates_per_round": 1
+}

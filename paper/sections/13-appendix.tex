@@ -7,10 +7,9 @@
 
 \begin{table}[h]
 \centering
-\scriptsize
+\footnotesize
 \setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}ll@{}}
+\begin{tabular}{@{}p{0.40\columnwidth}p{0.55\columnwidth}@{}}
 \toprule
 Symbol & Meaning \\
 \midrule
@@ -23,14 +22,14 @@ $\Delta_\ell$, $A(v)$, $A(e)$ & share-weighted leaf deficit, node and entity att
 $\varphi_i$, $N=\{1..m\}$ & Shapley credit, segment set \\
 $\Delta(\tau)$, $c(\delta)$, $B$, $\gamma$ & perturbations, price, budget, shadow price \\
 $\theta,\beta,\lambda,K$ & gate threshold, conservatism, mixing, draws \\
-$\eta,\kappa,\alpha,g,\Delta n,\Delta M$ & weight rate, RL shaping, quantile tail parameter, growth budgets \\
+$\eta,\kappa,\alpha$, $g,\Delta n,\Delta M$ & weight rate, RL shaping, quantile tail parameter, growth budgets \\
 $\delta(\ell)$, $q_{1-\alpha}$ & discovery deficit, round quantile \\
 $T_{\mathrm{sh}}$ & permutation samples for Shapley credit when $m>8$ \\
 $m_v$, $u_v$ & exercised share mass and pre-veto mean of critical node $v$ \\
 $b_v(\delta)$ & affected share bound in node $v$ for probe $\delta$ \\
 $P_t,D_t,M_t$ (E4) & ledger retention, deficit--pool and weight--deficit correlations \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \caption{Notation.}
 \label{tab:notation}
 \end{table}
@@ -195,7 +194,7 @@ currency price and are never synthesised from billing units.
 \label{app:results}
 
 The tables below report the deployment-proxy matrix (Table~\ref{tab:experiments})
-executed on 16 Hygon DCUs using public benchmark substrates (\S\ref{sec:experiments}).
+executed on 16 Hygon DCUs using public benchmark substrates (Section~\ref{sec:experiments}).
 Every measured cell comes from a pinned run manifest (\texttt{dlrsi.manifest/v2})
 binding snapshot identifier, tree version, parameter hash and code commit;
 \texttt{check\_results.py} verifies each filled CSV row against its manifest and
@@ -267,34 +266,9 @@ E7 & Cost & $K,B,m$ grid & Latency, tokens, marginal gain (\ref{tab:app-e7}) \\
 \subsection{Scorer Comparison on AgentProcessBench}
 \label{app:e1}
 
-\paragraph{Substrate and references.} All 615 AgentProcessBench test trajectories (HotpotQA 195, $\tau^2$ 220, BFCL 200) are projected onto trees by \texttt{e1-proj-v2}, which assigns branch share $0.5$ to the terminal step and splits the remaining $0.5$ uniformly among process leaves ($1$--$8$ leaves per trace). The local Qwen4-35B-A3B FP8 process reward model is queried by digit-token logit expectations over grades 1--5 mapped linearly to $[0,1]$, across $K=6$ of the 10 rubric view templates in \texttt{PRM\_VIEW\_IDS} (\texttt{canonical} through \texttt{neutral\_evaluator}; view 0 is canonical). Human step labels $y\in\{0,0.5,1\}$ define $\mathrm{process\_reference}=\mathrm{mean}(y)$ for Kendall $\tau_b$ and Spearman $\rho$, and $\mathrm{gate\_ref}=\mathbf{1}[\mathrm{final\_human}=1]$ for 10-bin ECE. Flat averages per-leaf means, SC-mean averages medians, Rubric uses pass-fractions ($s\geq0.5$), PRM averages view-0 draws uniformly, Tree-mean averages leaf means by path shares $\pi_\tau$, and \gates{} applies \S\ref{sec:scoring} ($\beta=0.5$), Eq.~\ref{eq:adversarial} ($\lambda=0.5, B=0.5$ over a precomputed pool containing the cost-$0$ null probe plus five typed perturbations priced by path share, \S\ref{sec:scoring}) and critical vetoes at $\theta=0.40$ on the mixed score $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$.
+\paragraph{Substrate and references.} All 615 AgentProcessBench test trajectories (HotpotQA 195, $\tau^2$ 220, BFCL 200) are projected onto trees by \texttt{e1-proj-v2}, which assigns branch share $0.5$ to the terminal step and splits the remaining $0.5$ uniformly among process leaves ($1$--$8$ leaves per trace). The local Qwen4-35B-A3B FP8 process judge is queried by digit-token logit expectations over grades 1--5 mapped linearly to $[0,1]$, across $K=6$ of the 10 rubric view templates in \texttt{PRM\_VIEW\_IDS} (\texttt{canonical} through \texttt{neutral\_evaluator}; view 0 is canonical). Human step labels $y\in\{0,0.5,1\}$ define $\mathrm{process\_reference}=\mathrm{mean}(y)$ for Kendall $\tau_b$ and Spearman $\rho$, and $\mathrm{gate\_ref}=\mathbf{1}[\mathrm{final\_human}=1]$ for 10-bin ECE. Flat averages per-leaf means, SC-mean averages medians, Rubric uses pass-fractions ($s\geq0.5$), the single-view process judge (archive key \texttt{PRM}) averages view-0 draws uniformly, Tree-mean averages leaf means by path shares $\pi_\tau$, and \gates{} applies Section~\ref{sec:scoring} ($\beta=0.5$), Eq.~\ref{eq:adversarial} ($\lambda=0.5, B=0.5$ over a precomputed pool containing the cost-$0$ null probe plus five typed perturbations priced by path share, Section~\ref{sec:scoring}) and critical vetoes at $\theta=0.40$ on the mixed score $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$.
 
-\paragraph{Probe evaluation and findings.} Probe shifts replace targeted leaves' clean draws with re-scored perturbed draws while holding $\pi_\tau$ and the precomputed perturbation pool fixed. Consequently $s^{\mathrm A}$ is unchanged under the probe and the mixing weight $1-\lambda$ damps the response of $s^{\mathrm E}$; this protocol difference partially explains why signed drops are small. Signed drops also cancel, so we report mean absolute shift $|\Delta|_{\mathrm{probe}}$ alongside $\Delta_{\mathrm{adv}}$. \gates{} attains the lowest absolute shift ($|\Delta|_{\mathrm{probe}}=0.0295$, 95\% CI $[0.0269,0.0323]$, versus PRM 0.0459 and Tree-mean 0.0404) and the lowest ECE point estimate (0.0918). Paired trajectory-bootstrap 95\% CIs (4000 resamples) show, however, that the ECE reduction is statistically clear only against Rubric ($-0.0826$ ($[-0.1314,-0.0085]$)) and not against Tree-mean ($-0.0086$ ($[-0.0602,+0.0592]$)) or PRM ($-0.0602$ ($[-0.1078,+0.0135]$)). For ranking, \gates{} trails PRM in $\tau_b$ by $-0.0417$ ($[-0.0812,-0.0008]$) and Flat by $-0.0333$ ($[-0.0620,-0.0045]$), while matching Tree-mean ($+0.0017$ ($[-0.0194,+0.0223]$)). Its signed drop is smaller than PRM ($-0.0050$ ($[-0.0094,-0.0005]$)) but slightly larger than Tree-mean ($+0.0026$ ($[+0.0000,+0.0051]$)). Gate pass frequency is 0.2959 versus human positive rate 0.4894 (mean $S^{\mathrm G}$ is 0.701 on gate-passing and 0.280 on vetoed traces), so the frozen $\theta=0.40$ is conservative on this PRM scale. Intervals are exploratory and not Holm-adjusted.
-
-\begin{table}[!htb]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
- & \multicolumn{3}{c}{$\tau_b\uparrow$} & \multicolumn{3}{c}{ECE$\downarrow$} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
-Scorer & HQA & $\tau^2$ & BFCL & HQA & $\tau^2$ & BFCL \\
-\midrule
-Flat & 0.4191 & 0.3749 & 0.2413 & 0.0628 & 0.1547 & 0.2211 \\
-SC-mean & 0.4350 & 0.3521 & 0.2269 & 0.0782 & 0.1689 & 0.2232 \\
-Rubric & 0.4153 & 0.3975 & 0.2306 & 0.1098 & 0.1961 & 0.2252 \\
-PRM & 0.4321 & 0.3970 & 0.2278 & 0.1212 & 0.1575 & 0.2214 \\
-Tree-mean & 0.4002 & 0.3354 & 0.2248 & 0.0694 & 0.1050 & 0.1565 \\
-\gates{} (full) & 0.4046 & 0.3396 & 0.2173 & 0.0883 & 0.1558 & 0.1168 \\
-\bottomrule
-\end{tabular}
-}
-\caption{Per-domain APB breakdown.}
-\label{tab:app-e1-domain}
-\end{table}
-
+\paragraph{Probe evaluation and findings.} We replace clean draws on targeted leaves while holding path shares and the perturbation panel fixed. The lower envelope is unchanged, and the weight $1-\lambda$ damps clean-score variation while the veto set is fixed. The mean absolute shift of \gates{} is 0.0295 (single-view 0.0459, Tree-mean 0.0404). We pair methods within each query and resample whole queries within domain (4,000 draws). The archived CSV retains the original trajectory-level inference. The $\tau_b$ contrasts for \gates{} against single-view, Flat and Tree-mean are $-0.0417\ [-0.0911,+0.0069]$, $-0.0333\ [-0.0608,-0.0035]$, $+0.0017\ [-0.0231,+0.0271]$. The ECE contrasts against Rubric and Tree-mean are $-0.0826\ [-0.1480,+0.0120]$ and $-0.0086\ [-0.0754,+0.0736]$. These intervals are exploratory. At $\theta=0.40$, gate pass is 0.2959 and the human-positive fraction is 0.4894.
 
 \paragraph{Per-domain breakdown.} Table~\ref{tab:app-e1-domain} shows that \gates{} lowers ECE point estimates most clearly on BFCL (0.1168 versus Tree-mean 0.1565), whereas ranking differences vary by domain. Domain subsets are descriptive and not separately powered confirmatory tests.
 
@@ -365,7 +339,7 @@ Reference (Opus 5.5) & \pend & \pend & \pend & n/a & n/a \\
 \subsection{Ten-Round Self-Growing Loop}
 \label{app:e4}
 
-\paragraph{Panel and process metrics.} Every run starts from the corresponding SFT LoRA checkpoint of the reward-arm study and runs 10 rounds on seeds 13, 29, 47. Row $r$ of Table~\ref{tab:app-rsi} reports $S^{\mathrm G}$ after $r$ rounds by greedy ($T=0$) rollouts on a fixed 64-episode panel: the 8 S and 8 J states with smallest \texttt{group\_id} plus all 48 C states in file order, each built with \texttt{variant\_seed} matching the granularity and reward-arm studies (so $C_{\mathrm{pass}}$ uses the same C instances while mean $S^{\mathrm G}$ weights C $48/64$, not $48/144$ as in the reward-arm study). Scoring uses the frozen initial 36-leaf, 5-level measurement tree (distinct from the 44-leaf, 6-level lake reference seed tree $T_0$ of \S\ref{sec:world-tree}). Process columns $(P_t,D_t,M_t,q_{1-\alpha})$ come from completed round $r-1$ (all four n/a at $r=0$; $D_t$ also n/a at $r=1$ because round 0 has no prior-round deficit). $P_t$ measures retention of round $(\mathrm{key},\mathrm{score})$ receipts in the run's append-only in-memory list and equals $1.0$ by construction; independent list-prefix equality (\texttt{prefix\_intact}) holds on every round of all 18 runs (yes). $D_t$ is Spearman correlation between previous-round pool leaf deficits and current-round pool leaf occurrence counts; $M_t$ is Spearman correlation between sibling weight increments $\Delta w_v$ and mean child deficits $\bar\Delta_v$ (a process correlation, distinct from subtree mass $M(v)$ and reference score $M_{\mathrm{ref}}$).
+\paragraph{Panel and process metrics.} Every run starts from the corresponding SFT LoRA checkpoint of the reward-arm study and runs 10 rounds on seeds 13, 29, 47. Row $r$ of Table~\ref{tab:app-rsi} reports $S^{\mathrm G}$ after $r$ rounds by greedy ($T=0$) rollouts on a fixed 64-episode panel: the 8 S and 8 J states with smallest \texttt{group\_id} plus all 48 C states in file order, each built with \texttt{variant\_seed} matching the granularity and reward-arm studies (so $C_{\mathrm{pass}}$ uses the same C instances while mean $S^{\mathrm G}$ weights C $48/64$, not $48/144$ as in the reward-arm study). Scoring uses the frozen initial 36-leaf, 5-level measurement tree (distinct from the 44-leaf, 6-level lake reference seed tree $T_0$ of Section~\ref{sec:world-tree}). Process columns $(P_t,D_t,M_t,q_{1-\alpha})$ come from completed round $r-1$ (all four n/a at $r=0$; $D_t$ also n/a at $r=1$ because round 0 has no prior-round deficit). $P_t$ measures retention of round $(\mathrm{key},\mathrm{score})$ receipts in the run's append-only in-memory list and equals $1.0$ by construction; independent list-prefix equality (\texttt{prefix\_intact}) holds on every round of all 18 runs (yes). $D_t$ is Spearman correlation between previous-round pool leaf deficits and current-round pool leaf occurrence counts; $M_t$ is Spearman correlation between sibling weight increments $\Delta w_v$ and mean child deficits $\bar\Delta_v$ (a process correlation, distinct from subtree mass $M(v)$ and reference score $M_{\mathrm{ref}}$).
 
 \begin{table}[!htb]
 \centering
@@ -391,13 +365,13 @@ Round (E4) & $S^{\mathrm G}\uparrow$ & $P_t$ & $D_t$ & $M_t$ & levels / leaves &
 \end{table}
 
 
-\paragraph{Concrete operationalisation versus \S\ref{sec:rsi}.} To make Table~\ref{tab:app-e4-arms} auditable against code, we state where the deployment worker specialises the reference formulation:
+\paragraph{Concrete operationalisation versus Section~\ref{sec:rsi}.} To make Table~\ref{tab:app-e4-arms} auditable against code, we state where the deployment worker specialises the reference formulation:
 \begin{itemize}
 \item \textbf{Discovery pool.} Each round samples 16 training tasks without replacement with weights $(1+4\bar d)(1+\bar f)$ from previous pool mean deficit $\bar d$ and frontier bonus $\bar f$ (mean $4s_\ell(1-s_\ell)$ over leaves with $s_\ell\in[0.2,0.8]$, or $0$ if none qualify). Train/test \texttt{group\_id} overlap is asserted zero every round (\texttt{decontam\_hits}$=0$).
 \item \textbf{Quantile and novelty.} $q_{1-\alpha}$ selects the sorted pool $S^{\mathrm G}$ element at index $\lfloor |\mathrm{pool}|\cdot\alpha\rfloor$ with $\alpha=0.5$ (the median bar). Novelty $\mathrm{nv}$ checks that the hash of $(\mathrm{group\_id}, \text{integer allocation vector})$ has not appeared among previously admitted keys.
 \item \textbf{Weight update.} In Eq.~\ref{eq:weight-update}, $\bar\Delta_v$ is the \emph{unweighted} mean of observed pool deficits $1-s^{\mathrm G}_\ell$ over children, assigning deficit $0$ to children absent from that round's pool (no incomplete-sibling skip). The static-tree arm disables topology growth only and \emph{still} updates sibling weights; only $-$ weight update disables reweighting.
 \item \textbf{Growth.} Each round proposes and commits at most one fixed-text \texttt{insert\_step} (``Within available inventory and budget'') at the eligible leaf maximising $W(\ell)\bar\Delta_\ell$ under budgets $(g,\Delta n,\Delta M)=(1,1,0.1)$, so non-static trees grow deterministically by one leaf per round. The new sub-leaf joins $L_\tau(v)$ scoring: its $K=6$ draws are set to the rule sub-goal $\mathrm{qty\_le\_stock}$ ($0\leq q\leq\mathrm{stock}$, hence std $=0$ and no probe offset), and its $g_\ell$ in Eq.~\ref{eq:rl-reward} equals the parent item's $\mathrm{sku\_ok}/\mathrm{qty\_ok}$ grade.
-\item \textbf{Policy update.} On a non-empty admitted set, one imitation NLL batch on the model's own admitted responses (AdamW lr $2e-05$, weight decay $0$) is followed by one clipped policy-gradient step on pool-normalised advantages of Eq.~\ref{eq:rl-reward} over the entire pool (lr $2e-05$, KL $0.02$ to the round-start LoRA). KL $>0.1$ reverts to the round-start LoRA; total rollbacks across all arms and seeds were 0.
+\item \textbf{Policy update.} On a non-empty admitted set, one imitation NLL batch on the model's own admitted responses (AdamW lr $2e-05$, weight decay $0$) is followed by one clipped policy-gradient step on pool-normalised advantages of Eq.~\ref{eq:rl-reward} over the entire pool (lr $2e-05$, KL $0.02$ to the round-start LoRA). The run computes \texttt{old\_tok\_lp} after imitation for actions drawn before imitation; the clipped ratio therefore uses the post-imitation policy as its reference. The policy step in the full arm includes 253 rejected and 227 accepted rollouts across the three seeds. KL $>0.1$ reverts to the round-start LoRA; total rollbacks across all arms and seeds were 0.
 \end{itemize}
 
 \begin{table}[!htb]
@@ -459,7 +433,7 @@ $-$ quantile rule & n/a & n/a & -0.0417 & 0.0003 \\
 \end{table}
 
 
-\paragraph{Bootstrap intervals.} Paired bootstrap 95\% CIs (4000 resamples, full minus ablated) on E1 are: $-$ expectation $\Delta\tau_b$ $-0.0056$ ($[-0.0239,+0.0135]$), $\Delta\Delta_{\mathrm{adv}}$ $+0.0007$ ($[-0.0023,+0.0036]$); $-\lambda$ $\Delta\tau_b$ $-0.0062$ ($[-0.0236,+0.0095]$), $\Delta\Delta_{\mathrm{adv}}$ $-0.0066$ ($[-0.0096,-0.0036]$); uniform $\pi$ $\Delta\tau_b$ $-0.0331$ ($[-0.0571,-0.0092]$), $\Delta\Delta_{\mathrm{adv}}$ $-0.0042$ ($[-0.0057,-0.0027]$); $-$ gate $\Delta\tau_b$ $+0.0011$ ($[-0.0167,+0.0189]$), $\Delta\Delta_{\mathrm{adv}}$ $+0.0022$ ($[-0.0001,+0.0044]$). Replacing path shares by uniform $\pi$ raises $\tau_b$ from $0.3325$ to $0.3656$ (interval for full minus ablated entirely below zero), identifying path-share concentration on the terminal step as a source of rank loss on this projection. Removing the adversary ($\lambda=0$) raises mean signed probe drop from $0.0056$ to $0.0121$ (CI for $\Delta\Delta_{\mathrm{adv}}$ below zero), showing that the adversarial term reduces average probe-induced drop (subject to the fixed-$s^{\mathrm A}$ protocol noted in \S\ref{app:e1}). Setting $\beta=0$ or disabling the gate does not significantly change $\tau_b$ or drop. On E3/E4 ($n=3$ seeds) all paired C-pass intervals cross zero (Table~\ref{tab:app-e4-arms} and \S\ref{app:e3}).
+\paragraph{Bootstrap intervals.} Paired bootstrap 95\% CIs (4000 resamples, full minus ablated) on E1 are: $-$ expectation $\Delta\tau_b$ $-0.0056$ ($[-0.0239,+0.0135]$), $\Delta\Delta_{\mathrm{adv}}$ $+0.0007$ ($[-0.0023,+0.0036]$); $-\lambda$ $\Delta\tau_b$ $-0.0062$ ($[-0.0236,+0.0095]$), $\Delta\Delta_{\mathrm{adv}}$ $-0.0066$ ($[-0.0096,-0.0036]$); uniform $\pi$ $\Delta\tau_b$ $-0.0331$ ($[-0.0571,-0.0092]$), $\Delta\Delta_{\mathrm{adv}}$ $-0.0042$ ($[-0.0057,-0.0027]$); $-$ gate $\Delta\tau_b$ $+0.0011$ ($[-0.0167,+0.0189]$), $\Delta\Delta_{\mathrm{adv}}$ $+0.0022$ ($[-0.0001,+0.0044]$). Replacing path shares by uniform $\pi$ raises $\tau_b$ from $0.3325$ to $0.3656$ (interval for full minus ablated entirely below zero), identifying path-share concentration on the terminal step as a source of rank loss on this projection. Removing the adversary ($\lambda=0$) raises mean signed probe drop from $0.0056$ to $0.0121$ (CI for $\Delta\Delta_{\mathrm{adv}}$ below zero), showing that the adversarial term reduces average probe-induced drop (subject to the fixed-$s^{\mathrm A}$ protocol noted in Section~\ref{app:e1}). Setting $\beta=0$ or disabling the gate does not significantly change $\tau_b$ or drop. On E3/E4 ($n=3$ seeds) all paired C-pass intervals cross zero (Table~\ref{tab:app-e4-arms} and Section~\ref{app:e3}).
 
 \FloatBarrier
 
@@ -494,7 +468,7 @@ random & 0.8444 & 0.6985 & -0.0052 & 0.7926 & 1.0000 & 2.622 \\
 \subsection{Compute--Fidelity Cost Sweep}
 \label{app:e7}
 
-\paragraph{Grid and measurement.} All 48 grid points $(K,B,m)\in\{1,3,5,9\}\times\{0,0.25,0.5,1.0\}\times\{4,8,\mathrm{per-leaf}\}$ are run on the first 80 APB test trajectories scored by the Qwen4-35B-A3B FP8 PRM. Segment grouping partitions projected leaves into $g=\min(m,|L|)$ contiguous equal-size groups (each parent step is critical; each group is one critical segment leaf). Group shares are summed original $W$ weights normalised over groups and group text concatenates leaf texts truncated to 5,000 characters. Because projections have at most 8 leaves, $m=8$ and per-leaf coincide exactly (giving identical $\tau_b$ and call counts). Clean draws score each group under the first $K$ of 10 rubric templates ($K=1$ uses only canonical view 0). Probes re-score target groups whose cost $\sum_{\ell\in A}\pi_\ell\leq B+10^{-12}$ once at view 0 and hold non-target groups at their clean means; because each segment is a singleton critical leaf, $u$ equals its mixed leaf score and vetoes apply per segment at $\theta=0.40$. $\tau_b$ is Kendall $\tau_b$ of full \gates{} $S^{\mathrm G}$ on this segment tree ($\beta=0.5,\lambda=0.5,\theta=0.40$) against $\mathrm{process\_reference}$ on these 80 traces, so baselines here are not directly comparable to the scorer study's 615-trace ungated PRM or Tree-mean.
+\paragraph{Grid and measurement.} All 48 grid points $(K,B,m)\in\{1,3,5,9\}\times\{0,0.25,0.5,1.0\}\times\{4,8,\mathrm{per-leaf}\}$ are run on the first 80 APB test trajectories scored by the Qwen4-35B-A3B FP8 judge; these are 39 HotpotQA query groups. Segment grouping partitions projected leaves into $g=\min(m,|L|)$ contiguous equal-size groups (each parent step is critical; each group is one critical segment leaf). Group shares are summed original $W$ weights normalised over groups and group text concatenates leaf texts truncated to 5,000 characters. Because projections have at most 8 leaves, $m=8$ and per-leaf coincide exactly (giving identical $\tau_b$ and call counts). Clean draws score each group under the first $K$ of 10 rubric templates ($K=1$ uses only canonical view 0). Probes re-score target groups whose cost $\sum_{\ell\in A}\pi_\ell\leq B+10^{-12}$ once at view 0 and hold non-target groups at their clean means; because each segment is a singleton critical leaf, $u$ equals its mixed leaf score and vetoes apply per segment at $\theta=0.40$. $\tau_b$ is Kendall $\tau_b$ of full \gates{} $S^{\mathrm G}$ on this segment tree ($\beta=0.5,\lambda=0.5,\theta=0.40$) against $\mathrm{process\_reference}$ on these 80 traces, so baselines here are not directly comparable to the scorer study's 615-trace ungated PRM or Tree-mean.
 
 \begin{table*}[!t]
 \centering
@@ -583,7 +557,7 @@ $K$ & $B$ & calls & p50/p95 s & $\tau_b$ & $\Delta\tau_b$/1k \\
 \section{Configuration}
 \label{app:config}
 
-Table~\ref{tab:app-config} lists the frozen \gates{}, RSI and optimisation settings recorded in run manifests and configuration JSONs rather than tuned on test outcomes. Type B harness rounds belong to the scorer profile interface; deployment-proxy \gates{} evidence uses the model-based judge draws described in \S\ref{sec:experiments}.
+Table~\ref{tab:app-config} lists the frozen \gates{}, RSI and optimisation settings recorded in run manifests and configuration JSONs rather than tuned on test outcomes. Type B harness rounds belong to the scorer profile interface; deployment-proxy \gates{} evidence uses the model-based judge draws described in Section~\ref{sec:experiments}.
 
 \begin{table}[!htb]
 \centering
@@ -595,18 +569,18 @@ Table~\ref{tab:app-config} lists the frozen \gates{}, RSI and optimisation setti
 Parameter & Value & Role \\
 \midrule
 gate threshold $\theta$ & $0.4$ & veto below this mixed aggregate \\
-harness rounds & $1/2/3$ & Type B profile (\S\ref{app:tree}) \\
-draws $K$ & $6$ & \S\ref{sec:scoring} \\
-conservatism $\beta$ & $0.5$ & \S\ref{sec:scoring} \\
-mixing $\lambda$ & $0.5$ & \S\ref{sec:scoring} \\
-adversarial budget $B$ & $0.5$ & \S\ref{sec:scoring} \\
-frontier $\zeta_{\mathrm{lo}},\zeta_{\mathrm{hi}}$ & $0.2,0.8$ & \S\ref{sec:rsi} \\
+harness rounds & $1/2/3$ & Type B profile (Section~\ref{app:tree}) \\
+draws $K$ & $6$ & Section~\ref{sec:scoring} \\
+conservatism $\beta$ & $0.5$ & Section~\ref{sec:scoring} \\
+mixing $\lambda$ & $0.5$ & Section~\ref{sec:scoring} \\
+adversarial budget $B$ & $0.5$ & Section~\ref{sec:scoring} \\
+frontier $\zeta_{\mathrm{lo}},\zeta_{\mathrm{hi}}$ & $0.2,0.8$ & Section~\ref{sec:rsi} \\
 quantile tail $\alpha$ & $0.5$ & Eq.~\ref{eq:accept} ($q_{1-\alpha}$ quantile) \\
 weight rate $\eta$ & $0.2$ & Eq.~\ref{eq:weight-update} \\
 shaping $\kappa$ & $0.2$ & Eq.~\ref{eq:rl-reward} \\
-growth $g,\Delta n,\Delta M$ & $1,1,0.1$ & \S\ref{sec:world-tree} \\
+growth $g,\Delta n,\Delta M$ & $1,1,0.1$ & Section~\ref{sec:world-tree} \\
 rounds $T$ & $10$ & Alg.~\ref{alg:rsi} \\
-Shapley samples $T_{\mathrm{sh}}$ & $200$ & permutation samples if $m>8$ (\S\ref{sec:scoring}) \\
+Shapley samples $T_{\mathrm{sh}}$ & $200$ & permutation samples if $m>8$ (Section~\ref{sec:scoring}) \\
 LoRA $r$, $\alpha_{\mathrm{LoRA}}$ & $8, 16$ & $q/v$ adapters (1,024,000 params) \\
 SFT steps / batch / lr & 40 / 8 / $1\times10^{-4}$ & S-only gold trajectories \\
 RL steps / prompts / group & $16 / 6 / 4$ & Eq.~\ref{eq:rl-reward} arms \\
@@ -629,7 +603,7 @@ Loop SFT / RL lr per round & $2\times10^{-5}$ / $2\times10^{-5}$ & pool $16$ per
 
 \paragraph{Supporting proposition statements.} Propositions~\ref{prop:split}--\ref{prop:gate}
 state the structural and scoring properties referenced from
-\S\ref{sec:world-tree}--\S\ref{sec:scoring}; their proofs follow below.
+Section~\ref{sec:world-tree}--Section~\ref{sec:scoring}; their proofs follow below.
 
 \begin{proposition}[Mass-preserving split]
 \label{prop:split}
@@ -649,7 +623,7 @@ depth rises by at most $g$ and net leaves by at most $\Delta n$ per round. These
 If every exercised leaf mentions an entity,
 $\sum_e A(e)=\sum_{\ell\in L(\tau)}\Delta_\ell=1-S(\tau)$: attribution is an
 accounting identity in score units, and ranking $A(e)$ triggers discovery and
-growth (\S\ref{sec:rsi}).
+growth (Section~\ref{sec:rsi}).
 \end{proposition}
 
 \begin{proposition}[Local influence under an expected budget]
@@ -682,7 +656,7 @@ changes.
 
 \paragraph{Monotone, bounded growth (Proposition~\ref{prop:grow}).} Insert-step
 and graft leave or add leaves, sprout adds one, ramify removes one and adds
-$k\geq2$, and only prune removes leaves without replacement. By (I1)--(I2) depth
+$k\geq2$, and only prune can reduce the number of leaves. By (I1)--(I2) depth
 rises by at most $g$ and net leaves by at most $\Delta n$. At depth
 $D$, every node occurs on a leaf path, so the total number of nodes is bounded
 by $(D+1)|L|$. These are bounds on the accepted tree, independent of intermediate
@@ -771,7 +745,7 @@ is preserved and no weight collapses to zero in finite rounds.
 \label{app:lake}
 
 Table~\ref{tab:lake} reports the historical inventory that sizes the schema in
-\S\ref{sec:data-lake} (517,650 gold, 119,537 eval and 745,086 ops rows); the
+Section~\ref{sec:data-lake} (517,650 gold, 119,537 eval and 745,086 ops rows); the
 gold schema has 21 business columns plus the \texttt{assigned\_day} partition
 (22 columns in the catalog). Table~\ref{tab:growth} is computed from the
 definitions in Appendix~\ref{app:counts}, not measured from a run.
@@ -808,7 +782,7 @@ $A(v)=2^{|L(v)|}-1-\sum_{u\in\mathrm{ch}(v)}\big(2^{|L(u)|}-1\big)$ and never
 enumerates subsets. Building $T_0$ and applying the uniform insert-step schedule
 for twelve rounds, it returns, for every $r\in\{0,\dots,12\}$, the levels, node
 and leaf counts, $|J|$ and $\log_{10}|C|$ printed in Table~\ref{tab:growth}: all
-thirteen rows agree with the closed forms in \S\ref{sec:world-tree}. As a
+thirteen rows agree with the closed forms in Section~\ref{sec:world-tree}. As a
 classification check, all $2^{12}-1=4095$ leaf subsets of the \textsc{ops} root
 of $T_0$ are enumerated and typed: $12$ are S, $33$ are J and $4050$ are C,
 matching the definition counts and covering the space without overlap.

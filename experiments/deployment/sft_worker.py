@@ -10,7 +10,7 @@ SEED = int(os.environ.get("SEED", "13"))
 SFT_STEPS = 40
 BATCH_EP = 8
 LR = 1e-4
-RELAY = os.environ.get("RELAY_URL", "http://wtt-relay-svc:18888/")
+RELAY = os.environ.get("RELAY_URL", "http://wttrsi-relay-svc:18888/")
 
 def put_relay(rel, data: bytes):
     req = urllib.request.Request(RELAY + rel, data=data, method="PUT")

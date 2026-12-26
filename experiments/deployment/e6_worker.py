@@ -10,7 +10,7 @@ PART = int(os.environ.get("SHARD_PART", "0"))
 NPARTS = int(os.environ.get("SHARD_NPARTS", "2"))
 TARGET_N = int(os.environ.get("TARGET_N", "100"))  # per shard -> 200 paired cases total
 COLLECT_MAX_SEC = float(os.environ.get("COLLECT_MAX_SEC", "1500"))
-RELAY = os.environ.get("RELAY_URL", "http://wtt-relay-svc:18888/")
+RELAY = os.environ.get("RELAY_URL", "http://wttrsi-relay-svc:18888/")
 
 def put_json(rel, obj):
     data = json.dumps(obj, sort_keys=True, allow_nan=False).encode()

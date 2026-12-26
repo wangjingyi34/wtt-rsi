@@ -4,7 +4,7 @@
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.84\textwidth]{fig2_tree.pdf}
-\caption{Typed seed path, growth edits, and template classes.}
+\caption{World-task tree. Path weights define leaf mass, typed edits change the next tree version, and the lowest common ancestor determines the task class.}
 \label{fig:tree}
 \end{figure*}
 
@@ -20,13 +20,13 @@ Z_\tau&=\sum_{\ell'\in L(\tau)}W(\ell'),
 with $\pi_\tau(\ell)=W(\ell)/Z_\tau$ over the exercised leaves $L(\tau)$ and $M(\mathrm{root})=1$.
 
 \paragraph{Seed and admissible edits.}
-Seed $T_0$ has $3$ roots (gold, eval, ops), $11$ task categories and $22$ branches of two steps each ($6$ levels, $124$ nodes, $44$ leaves; Figure~\ref{fig:tree}a). Five operators form $T_{t+1}=\mathrm{Edit}(T_t,\mathcal{G}_t)$: \textbf{ramify} splits a high-dispersion leaf into $k\ge2$ children with weights $\alpha_j w_\ell$ ($\sum_j\alpha_j=1$); \textbf{insert-step} adds a step and leaf taking half a sibling's weight; \textbf{sprout} adds a leaf for an uncovered entity; \textbf{graft} attaches a subtree for an entity attributed over $\ge2$ tasks; \textbf{prune} collapses a subtree below a mass floor unexercised for two rounds (Figure~\ref{fig:tree}b). Every edit must satisfy \textbf{(I1)} depth gain $\le g$, \textbf{(I2)} net added leaves $\le\Delta n$, \textbf{(I3)} sibling sums $=1$, \textbf{(I4)} mass-preserving splits with added mass charged to $\Delta M$, and \textbf{(I5)} atomic commit. Under (I1)--(I5), splits preserve mass and growth is monotone and bounded (Propositions~\ref{prop:split}, \ref{prop:grow}, Appendix~\ref{app:proofs}). The uniform insert-step schedule (a structural projection, not a run; Table~\ref{tab:growth}) reaches $18$ levels and $308$ leaves at round $12$.
+Seed $T_0$ has $3$ roots (gold, eval, ops), $11$ task categories and $22$ branches of two steps each ($6$ levels, $124$ nodes, $44$ leaves; Figure~\ref{fig:tree}a). Five operators form $T_{t+1}=\mathrm{Edit}(T_t,\mathcal{G}_t)$: \textbf{ramify} splits a high-dispersion leaf into $k\ge2$ children with conditional weights $\alpha_j$ under a node retaining $w_\ell$; \textbf{insert-step} adds a step and leaf taking half a sibling's weight; \textbf{sprout} adds a leaf for an uncovered entity; \textbf{graft} attaches a subtree for an entity attributed over $\ge2$ tasks; \textbf{prune} collapses a subtree below a mass floor unexercised for two rounds (Figure~\ref{fig:tree}b). Every edit must satisfy \textbf{(I1)} depth gain $\le g$, \textbf{(I2)} net added leaves $\le\Delta n$, \textbf{(I3)} sibling sums $=1$, \textbf{(I4)} mass-preserving splits with added mass charged to $\Delta M$, and \textbf{(I5)} atomic commit. Under (I1)--(I5), splits preserve mass and net growth is bounded, and leaf count is nondecreasing in rounds without pruning (Propositions~\ref{prop:split}, \ref{prop:grow}, Appendix~\ref{app:proofs}). The uniform insert-step schedule (a structural projection, not a run; Table~\ref{tab:growth}) reaches $18$ levels and $308$ leaves at round $12$.
 
 \paragraph{Granularity and attribution.}
-With root depth $d(\mathrm{root})=0$, non-empty $L(\tau)$ is \textbf{S} if $|L(\tau)|=1$, \textbf{J} if $|L(\tau)|\ge2$ and $\mathrm{LCA}$ has depth $>0$, and \textbf{C} if $d(\mathrm{LCA})=0$ (Figure~\ref{fig:tree}c). Closed-form subset counts $|S|,|J|,|C|$ are given and verified in Appendix~\ref{app:counts}. For leaf deficit $\Delta_\ell=\pi_\tau(\ell)(1-s_\ell)$, node and entity attributions are
+For a nonempty $L(\tau)$ within one root, with $d(\mathrm{root})=0$, its class is \textbf{S} if $|L(\tau)|=1$, \textbf{J} if $|L(\tau)|\ge2$ and $\mathrm{LCA}$ has depth $>0$, and \textbf{C} if $d(\mathrm{LCA})=0$ (Figure~\ref{fig:tree}c). Closed-form subset counts $|S|,|J|,|C|$ are given and verified in Appendix~\ref{app:counts}. For leaf deficit $\Delta_\ell=\pi_\tau(\ell)(1-s_\ell)$, node and entity attributions are
 \begin{equation}
 A(v)=\sum_{\ell\in L(v)\cap L(\tau)}\Delta_\ell,\quad
-A(e)=\sum_{\ell:\,e\in\mu(\ell)}\frac{\Delta_\ell}{|\mu(\ell)|}.
+A(e)=\sum_{\substack{\ell\in L(\tau)\\ e\in\mu(\ell)}}\frac{\Delta_\ell}{|\mu(\ell)|}.
 \label{eq:attribution}
 \end{equation}
-Since $\mu(\ell)\neq\emptyset$ and $\sum_{\ell\in L(\tau)}\pi_\tau(\ell)=1$, double counting gives $\sum_e A(e)=\sum_{\ell\in L(\tau)}\Delta_\ell=1-S(\tau)$ (Proposition~\ref{prop:partition}), so ranking $A(e)$ localises discovery (\S\ref{sec:rsi}).
+Since $\mu(\ell)\neq\emptyset$ and $\sum_{\ell\in L(\tau)}\pi_\tau(\ell)=1$, double counting gives $\sum_e A(e)=\sum_{\ell\in L(\tau)}\Delta_\ell=1-S(\tau)$ (Proposition~\ref{prop:partition}), so ranking $A(e)$ localises discovery (Section~\ref{sec:rsi}).

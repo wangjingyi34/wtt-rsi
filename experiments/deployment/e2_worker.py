@@ -84,6 +84,6 @@ report["cases"] = [{"id": e["id"], "row_id": e["row_id"], "group_id": e["group_i
                     "samples_exact": samples[i]} for i, e in enumerate(eps)]
 print("E2_BASE_RESULT=" + json.dumps({k: v for k, v in report.items() if k != "cases"}, sort_keys=True), flush=True)
 import urllib.request
-req = urllib.request.Request(os.environ.get("RELAY_URL", "http://wtt-relay-svc:18888/") + "results/E2/base_raw.json", data=json.dumps(report).encode(), method="PUT")
+req = urllib.request.Request(os.environ.get("RELAY_URL", "http://wttrsi-relay-svc:18888/") + "results/E2/base_raw.json", data=json.dumps(report).encode(), method="PUT")
 urllib.request.urlopen(req, timeout=120).read()
 print("E2_UPLOADED elapsed_s=" + str(round(time.monotonic() - t0, 1)), flush=True)

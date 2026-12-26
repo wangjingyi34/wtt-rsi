@@ -22,14 +22,17 @@ def read_rows(path, required):
         return list(reader)
 
 
-def audit(roster, ratings, rubric_version):
+def audit(roster, ratings, rubric_version, *, allow_provisional=False):
     from krippendorff import alpha
 
+    task_types = {"S", "J", "C"}
+    if allow_provisional:
+        task_types.update(("unresolved", "cross_root_review"))
     subjects = {}
     for row in roster:
         key = row["blind_sample_id"]
         if (not key or key in subjects or row["split"] not in {"calibration", "test"}
-                or row["type"] not in {"S", "J", "C"}):
+                or row["type"] not in task_types):
             raise ValueError("roster has an invalid ID, split or task type")
         subjects[key] = (row["split"], row["type"])
     if not subjects:

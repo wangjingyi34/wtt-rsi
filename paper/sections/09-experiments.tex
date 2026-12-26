@@ -1,14 +1,44 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We keep three evidence tiers strictly separate and never pool them: (i)~\textbf{deployment-proxy runs} on 16 Hygon DCUs (two $8$-DCU nodes), pinned by seven \texttt{dlrsi.manifest/v2} manifests at code commit \texttt{4db1431}; (ii)~\textbf{controlled restricted-choice and transfer replays}; and (iii)~an \textbf{internal production protocol} ($2{,}500$ episodes $\times$ $3$ blind human labels $=7{,}500$, Krippendorff $\alpha$, Opus~5.5 reference $M_{\mathrm{ref}}$, generalisation gap $GC$) that is \emph{unexecuted} ($0/7{,}500$ labels; Opus~5.5 never queried; cells \pend{} or n/a). Full protocols, manifests and per-experiment tables are in Appendix~\ref{app:results}; controlled fixtures and replays are in Appendix~\ref{app:controlled}.
+We evaluate score reliability on public APB traces, composition on synthetic inventory tasks, and curriculum transfer on public reading-comprehension benchmarks. The E1--E7 manifests record the inputs, configurations and outputs. The controlled restricted-choice experiments appear in Appendix~\ref{app:controlled}; the internal benchmark protocol is in Appendix~\ref{app:results}.
 
-\paragraph{Deployment-proxy design.}
-The APB study scores all $615$ AgentProcessBench (APB)~\citep{fan2026agentprocessbench} test traces (HotpotQA $195$, $\tau^2$ $220$, BFCL $200$) with a local Qwen4-35B-A3B FP8 judge~\citep{qwen2026qwenfour}, using digit-logit expectations over grades $1$--$5$ mapped to $[0,1]$ across $K=6$ of $10$ rubric templates and fixed projection \texttt{e1-proj-v2} (branch share $0.5$ to the terminal step, $0.5$ uniformly over $1$--$8$ process leaves). Human labels $y\in\{0,0.5,1\}$ define $\mathrm{process\_reference}=\mathrm{mean}(y)$ for Kendall $\tau_b$ and $\mathrm{gate\_ref}=\mathbf{1}[\mathrm{final\_human}=1]$ for $10$-bin ECE. Baselines are Flat, SC-mean, Rubric, PRM and Tree-mean; \gates{} uses frozen $\beta=0.5$, $\lambda=0.5$, $B=0.5$, $\theta=0.40$, $T_{\mathrm{sh}}=200$, and a cost-$0$ null plus five typed probes priced by path share. The open-ended task suite \texttt{toolinv-v3-prio-budget} uses \texttt{inventory} splits with disjoint template groups ($144$ train / $144$ validation / $144$ test; $48$ each S, J, C per split) and a Qwen3-0.6B judge~\citep{qwen2025technical}. Ground truth is computed by a deterministic rule verifier, never the judge. The policy study is Qwen4-35B-A3B BF16 with a frozen backbone and LoRA ($r=8,\alpha=16$) on \texttt{q\_proj}/\texttt{v\_proj} in the $10$ full-attention layers ($20$ modules, $1{,}024{,}000$ parameters), seeds $\{13,29,47\}$. SFT uses only the $48$ S train episodes; RL compares four reward arms (outcome, flat, gate, full) from the same SFT anchor; the self-growing loop runs $10$ rounds over six curricula; module ablations remove one component at a time; entity repair ranks entities by $A(e)$ against random selection; and the compute sweep covers all $48$ $(K,B,m)$ settings on the first $80$ APB traces.
+\paragraph{Public traces and inventory tasks.}
+On 615 AgentProcessBench (APB) traces~\citep{fan2026agentprocessbench},
+Qwen4-35B-A3B FP8~\citep{qwen2026qwenfour} scores six rubric views per leaf.
+The projection allocates half the path share to the terminal step. Human
+mean step ratings define the rank reference and final correctness defines
+the calibration reference. Single-view, flat, rubric and Tree-mean baselines use
+the same judge (Table~\ref{tab:e1}). In the inventory suite, disjoint template
+groups provide 144 tasks per split (48 each of S, J and C). A deterministic
+verifier grades outcomes while Qwen3-0.6B~\citep{qwen2025technical} supplies
+process rewards. The 35B BF16 policy uses q/v LoRA on ten attention layers.
+SFT uses the 48 training S tasks. Reward arms share an SFT anchor, and the
+ten-round curriculum compares six variants. Tables~\ref{tab:main-config}
+and~\ref{tab:app-config} specify the fixed settings.
 
-The frozen \gates{}, RSI and optimisation settings are recorded in run manifests and configuration JSONs rather than tuned on test outcomes; Appendix~\ref{app:config} lists them.
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l p{0.67\columnwidth}@{}}
+\toprule
+Setting & Frozen values \\
+\midrule
+\gates{} (APB) & $K=6$, $\beta=\lambda=B=0.50$; $\theta=0.40$;
+$T_{\mathrm{sh}}=200$ \\
+RSI reference & $\alpha=0.50$, $\eta=\kappa=0.20$;
+$(g,\Delta n,\Delta M)=(1,1,0.10)$ \\
+35B inventory & LoRA $r=8$, scale $\alpha_{\mathrm{LoRA}}=16$;
+seeds 13, 29, 47 \\
+\bottomrule
+\end{tabular}
+\caption{Key reference settings. Calibration selects a separate cutoff for each study. The appendix gives optimizer and batch settings.}
+\label{tab:main-config}
+\end{table}
+
 \paragraph{Metrics and inference.}
-Pass is exact full-episode correctness; C-pass is exact pass on cross-branch compositions; $S^{\mathrm G}$ is the gated tree score. Confidence intervals are $4{,}000$ paired bootstrap draws (trajectory-level in APB; item-level over $48$ C items after averaging seeds in RL; joint resampling of $144$ test rows for $H$) and $n=3$ Student-$t$ intervals for the loop. All intervals are exploratory and not Holm-adjusted.
+Pass is exact full-episode correctness; C-pass is exact pass on cross-branch compositions; $S^{\mathrm G}$ is the gated tree score. APB contrasts use paired resampling by query, stratified by domain (123 groups). The $48$ C items in the original policy study share 12 templates; we resample these templates for the C-pass contrasts and report the archived item-level analysis in the supplement. The $n=3$ loop intervals are descriptive. The admission follow-up uses 135 calibration traces from 27 disjoint APB query groups. It chooses $\theta$ by balanced accuracy, then measures calibration and ranking on the unchanged test groups (Appendix~\ref{app:followup}).
 
 \paragraph{Controlled suites.}
 The controlled inventory contains $432$ four-option episodes ($144$ test; target $\min(\text{request},\text{stock})$, no cross-line budget), Qwen3-0.6B judges ($K=6$ clean draws, $\theta$ calibrated on a calibration split), a Qwen2.5-0.5B-Instruct actor~\citep{qwen2024technical} trained by a $4$-option logit head or rank-$8$ LoRA on the last $4$ layers, five Qwen4-35B head recipes on frozen features, and a $10$-round replay ($24$ states/round, gate/median/novelty filters). The transfer study reaggregates released blind predictions of five external judges on $410$ APB test episodes ($192$ HotpotQA, $218$ $\tau^2$; query-id hash split) with $10{,}000$ query-group bootstraps.

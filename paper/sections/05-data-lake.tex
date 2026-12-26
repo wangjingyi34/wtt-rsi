@@ -3,6 +3,10 @@
 
 The lake follows lakehouse storage--compute separation~\citep{armbrust2021lakehouse,iceberg2020} with SQL reads~\citep{trino2013} across three zones: \emph{raw} (verbatim prompts, tool I/O, generations), \emph{scored} (leaf judge draws, probe responses, Shapley credits, verifier labels) and \emph{curriculum} (admitted S/J/C tasks, tree snapshots $T_t$, admission receipts). Immutable Iceberg-style snapshots pin every score and admission to a \texttt{snapshot\_id} and \texttt{tree\_version}.
 
-Three fields enforce loop hygiene: \texttt{group\_id} (template lineage key shared by surface variants, so splits decontaminate by group rather than string overlap); \texttt{split\_tag} $\in\{\texttt{train},\texttt{val},\texttt{calib},\texttt{test},\texttt{holdout}\}$ with \texttt{pool\_role} $\in\{\texttt{adaptive},\texttt{fixed}\}$ separating discovery pools from evaluation-only panels; and \texttt{tree\_version,judge\_id,view\_id} recording the exact scorer configuration. Failed traces retain leaf scores and veto masks rather than being dropped, keeping leaf deficits and attribution estimable on frontier failures.
-
-The schema is sized by a historical production inventory of $1{,}382{,}273$ rows across seven tables (Appendix~\ref{app:lake}). Every experiment reported below reads a frozen snapshot of this schema rather than a live table, so a score quoted in \S\ref{sec:results} resolves to the same rows a reviewer would read.
+A lineage key groups surface variants before splitting. Split and pool tags
+identify which records can inform discovery and which belong to fixed evaluation
+panels. The scorer records the tree version, judge and rubric view with each
+result. We retain failed traces with their leaf scores and veto masks, so
+discovery can identify the criteria that failed.
+ 
+A historical seven-table inventory motivates the schema (Appendix~\ref{app:lake}). The public experiments use frozen benchmark exports identified in their run manifests. Group splits keep surface variants together; key-level deduplication is applied before freezing each cohort.

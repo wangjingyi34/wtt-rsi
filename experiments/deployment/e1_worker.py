@@ -15,7 +15,7 @@ RUN_TAG = os.environ.get("RUN_TAG", "E1v6")
 
 def main():
     t_start = time.monotonic()
-    bundle = json.loads(urllib.request.urlopen(os.environ.get("RELAY_URL", "http://wtt-relay-svc:18888/") + "apb_bundle.json", timeout=300).read().decode())
+    bundle = json.loads(urllib.request.urlopen(os.environ.get("RELAY_URL", "http://wttrsi-relay-svc:18888/") + "apb_bundle.json", timeout=300).read().decode())
     proc, log, boot = C.start_server(port=18791, max_model_len=8192)
     print(f"E1V6_SERVER_READY boot_s={boot:.1f} part={PART} fmt={FMT}", flush=True)
     try:

@@ -34,9 +34,9 @@ from transformers import AutoModelForMultimodalLM, AutoTokenizer, AutoModelForCa
 _ORIG_URLOPEN = urllib.request.urlopen
 def _resilient_urlopen(req, timeout=300, *args, **kwargs):
     url = req.get_full_url() if hasattr(req, "get_full_url") else str(req)
-    if "wtt-relay-svc" not in url:
+    if "wttrsi-relay-svc" not in url:
         return _ORIG_URLOPEN(req, timeout=timeout, *args, **kwargs)
-    rel = url.split("wtt-relay-svc:18888/", 1)[-1].split("?", 1)[0].lstrip("/") if "wtt-relay-svc:18888/" in url else ""
+    rel = url.split("wttrsi-relay-svc:18888/", 1)[-1].split("?", 1)[0].lstrip("/") if "wttrsi-relay-svc:18888/" in url else ""
     method = "GET" if isinstance(req, str) else req.get_method()
     if rel and method in ("PUT", "POST") and os.path.isdir("/exp-results"):
         try:

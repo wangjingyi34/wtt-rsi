@@ -1,0 +1,4786 @@
+{
+  "plan": {
+    "calibration_evidence_sha256": "6c781f9bb14ecef17bdfb2f60faf503a3c3c5fe00f03a3b0e6ba0c0054172bb8",
+    "calibration_sha256": "2e4876254f964aff11f80dd90009c620abf0caa6fb787ce6c121c6c5e3b84ac3",
+    "edit": {
+      "gain": 0.03472222222222222,
+      "margin": 0.2,
+      "mass": 0.75,
+      "swap_rate": 0.4722222222222222,
+      "target": "support"
+    },
+    "edit_qualifies": true,
+    "gate_pass": 137,
+    "theta": 0.75,
+    "theta_qualifies": true
+  },
+  "records": [
+    {
+      "rows": [
+        {
+          "evidence": {
+            "relevance": 0.2617036210799264,
+            "relevance:refine": 0.20404567290757186,
+            "support": 0.3172831948727375,
+            "support:refine": 0.24882951339187925
+          },
+          "exact": 1,
+          "group": "bbcc8f9085517195f2b303c1216e46ec97bc35437065633cf9f1ab9754a89f66",
+          "id": "60b82102-a797-498c-98be-2b87f0f7cdca"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9990851768903025,
+            "relevance:refine": 0.9864224254524344,
+            "support": 0.9998601922862747,
+            "support:refine": 0.9273558910856263
+          },
+          "exact": 0,
+          "group": "f47b98de2678d2e6dd239ac310a7573638ecc2fef046812e2d7c81de2ad0642e",
+          "id": "c785c56f-92a7-416d-93fb-e1fb7e2dbcc9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.20487203637687817,
+            "relevance:refine": 0.7271908104121956,
+            "support": 0.812117166449185,
+            "support:refine": 0.3400152790048847
+          },
+          "exact": 1,
+          "group": "e2d23ec95615385cccefa24b26b5435a1999420fd57bff8372660982db1c4599",
+          "id": "662b13d2-587a-475b-9197-bc90109e9ada"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2432579317693126,
+            "relevance:refine": 0.6776449709998772,
+            "support": 0.9897564128948236,
+            "support:refine": 0.15796399352382456
+          },
+          "exact": 1,
+          "group": "94c3347d6d40cfa81bdc7c6ae8f5891349e7b6ffdabbacab1e3d2633ae2559b6",
+          "id": "be384560-af4b-4cb6-acfe-d9aca7700d9c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8263198674017384,
+            "relevance:refine": 0.9543836599840253,
+            "support": 0.9970428698388475,
+            "support:refine": 0.8974894298048615
+          },
+          "exact": 1,
+          "group": "1985ab009ca78ff51b8a60e3b8b0ecfee554bd431b73651fef924e3b62c1fd4b",
+          "id": "0b065274-1800-4ced-a20c-e9b699266ea6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2863439240277679,
+            "relevance:refine": 0.302148001456466,
+            "support": 0.3021227810852963,
+            "support:refine": 0.28306882801422856
+          },
+          "exact": 1,
+          "group": "a1ad9356ad6eb1ef2ce5a2a823ea9410d029ecf6fbb9aec29be4d9a91299c9ea",
+          "id": "c150af00-4fc9-48f6-85cf-5f83f2f7c97d"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9947055871623149,
+            "relevance:refine": 0.9778435933760189,
+            "support": 0.9964876992039525,
+            "support:refine": 0.9539527883041219
+          },
+          "exact": 1,
+          "group": "b1fb0ae38152186809a0aed5ce80c48348b2b8a34e479162eb649688748f1d35",
+          "id": "28e19388-8308-4c47-b631-a31f003da6c2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.42024645476795963,
+            "relevance:refine": 0.8865076831563945,
+            "support": 0.7907959054438215,
+            "support:refine": 0.37598653318128744
+          },
+          "exact": 0,
+          "group": "74029fdd22df17d802fb7e1007a3c4a8608321b53dc6d2acda1e01651bca6009",
+          "id": "8e156221-de64-44df-b35a-7cd333a179dc"
+        },
+        {
+          "evidence": {
+            "relevance": 0.17973671140836223,
+            "relevance:refine": 0.3759928076511457,
+            "support": 0.5451626595025354,
+            "support:refine": 0.2588290247154611
+          },
+          "exact": 0,
+          "group": "6b7c2e1e6f8dc9a26b8a986ae36b3fca5ee6c36d6bb3fbb167ce74a23a3d9c82",
+          "id": "564db07f-95c3-41b9-806c-5f39c5e51edf"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9733714265468307,
+            "relevance:refine": 0.9749694660912751,
+            "support": 0.982283158047684,
+            "support:refine": 0.9741147711238475
+          },
+          "exact": 1,
+          "group": "8585a9aed2312b4ee06f2579e7c6320421487f36f1b21fbcbd7132493c12a92c",
+          "id": "3ef49a77-0c27-42b2-9563-f7ba30ba2e11"
+        },
+        {
+          "evidence": {
+            "relevance": 0.33447349337851906,
+            "relevance:refine": 0.5998586430879751,
+            "support": 0.6521680507665665,
+            "support:refine": 0.8589013709446532
+          },
+          "exact": 1,
+          "group": "00f02d5d895989985d7c0720e6ee983eeb542303703f285f65e81ad3ea3fc07c",
+          "id": "083c5417-74d0-4d2c-b1b3-41a6ccdcf8ac"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9314496299384084,
+            "relevance:refine": 0.9640578014411527,
+            "support": 0.9713972745384507,
+            "support:refine": 0.9262537633124686
+          },
+          "exact": 1,
+          "group": "9ec4e49226de158ddd5975f9ec224cea89777a33f41745a1a32e5067a9a734d9",
+          "id": "aa2930f0-7ea8-4987-b20e-43ae41a3d805"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5458199633306625,
+            "relevance:refine": 0.7261613584485552,
+            "support": 0.9486210966791067,
+            "support:refine": 0.4196096489797765
+          },
+          "exact": 1,
+          "group": "94a6c5ae1303ceef243a7ba4b7e664cfd1039341e2cf7c1bee5cdfe24a799f03",
+          "id": "5f91c123-936b-4e42-ba4c-ee53aec844e2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9177484630272306,
+            "relevance:refine": 0.9640706943556095,
+            "support": 0.9484637561506699,
+            "support:refine": 0.9481865502652165
+          },
+          "exact": 1,
+          "group": "c872371025b16c69375c6b5f1e65da3e050fe2a6832b2504b2515b3b3b03556f",
+          "id": "a20a2229-3c8d-4ccc-af06-e6e02e553d95"
+        },
+        {
+          "evidence": {
+            "relevance": 0.38975405293957477,
+            "relevance:refine": 0.3974938368579718,
+            "support": 0.9343853409370045,
+            "support:refine": 0.5422917562763166
+          },
+          "exact": 1,
+          "group": "ddca0efa0afe3b071f6c5c8205405968427d95e35c91ea0aab9516fd8f68d375",
+          "id": "5888728a-771e-4220-9aea-ab5258642531"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5968845975900638,
+            "relevance:refine": 0.9185101901437306,
+            "support": 0.8593273621262723,
+            "support:refine": 0.805620881533843
+          },
+          "exact": 1,
+          "group": "fee7e36e6b96530a532f29f73edbcb95efef020a821b50a78794839d476cf25b",
+          "id": "8fb1c455-40ff-44ed-bca4-cc3eb241b2fd"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6739475328847809,
+            "relevance:refine": 0.8098753078896666,
+            "support": 0.9588444349407608,
+            "support:refine": 0.6689494132776391
+          },
+          "exact": 1,
+          "group": "701faea5ad684dc397a31d91ace9f0a576dfaa28d3c23c78fd8634379e937d90",
+          "id": "604e2e58-bc7e-43b0-b59f-281be3a321b7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5192866899627079,
+            "relevance:refine": 0.5201519208724428,
+            "support": 0.5465461826321402,
+            "support:refine": 0.419175043893029
+          },
+          "exact": 1,
+          "group": "e7c91f1855d9c41777ea09df5e22ef62e799056fef65c7ec40ddbf6d4452931d",
+          "id": "94611fd3-eb08-410b-97f8-f94aa61a4cd8"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7700820468230298,
+            "relevance:refine": 0.8864969496848237,
+            "support": 0.9541683518702722,
+            "support:refine": 0.8092385021014834
+          },
+          "exact": 1,
+          "group": "f0081cfa47618c9244c7119e87e12386cc139980b673e97dea668f1435475b49",
+          "id": "4ef8bcce-ce47-4231-8c55-0e9201d81135"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2799248365727153,
+            "relevance:refine": 0.22780926891066966,
+            "support": 0.3360684351902409,
+            "support:refine": 0.7427082151752717
+          },
+          "exact": 0,
+          "group": "19f9657028e9048380cd3052119de6d070dd7a90665fd65058b99d46eacfae4f",
+          "id": "b8f342f7-e198-4a08-bde4-88a003cbc52c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2358122991202858,
+            "relevance:refine": 0.5309599563677575,
+            "support": 0.9348888959992658,
+            "support:refine": 0.1505503145178188
+          },
+          "exact": 1,
+          "group": "dc4a16062870d969369eb849bfc0559b68d113cfdc8e1db28a130bbfc929a8da",
+          "id": "9f2a5cb8-b8a1-4ca2-908c-9f870887cf85"
+        },
+        {
+          "evidence": {
+            "relevance": 0.14475056310416934,
+            "relevance:refine": 0.1869008333385665,
+            "support": 0.3968103196799162,
+            "support:refine": 0.26901142677288187
+          },
+          "exact": 1,
+          "group": "6ebdd1e43ed254fb6ae36625ed7fafe12c7e80172ff3ef49cc0c6ecbbaf96358",
+          "id": "39c28647-b4c6-4200-b538-5931caf43c64"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6499897803732124,
+            "relevance:refine": 0.8098837671338935,
+            "support": 0.8590501562408187,
+            "support:refine": 0.8097195132840388
+          },
+          "exact": 1,
+          "group": "d5cb77da167cb1561598a51df58a467e958d0c0e60402e2cbdb2399b07b16b27",
+          "id": "2f21ec77-3091-4a96-9eac-465cf661b763"
+        },
+        {
+          "evidence": {
+            "relevance": 0.20487203855910271,
+            "relevance:refine": 0.16885993631675497,
+            "support": 0.43883784409582005,
+            "support:refine": 0.49360114641556463
+          },
+          "exact": 0,
+          "group": "70526b9115e265d4aaf839289df27be42512bc9096f3a36151a78b54e595dded",
+          "id": "2d24ae84-d765-4c59-a43f-57172a4d76c0"
+        },
+        {
+          "evidence": {
+            "relevance": 0.35134707891344386,
+            "relevance:refine": 0.8442893027644288,
+            "support": 0.7487800954741641,
+            "support:refine": 0.7252962482587648
+          },
+          "exact": 1,
+          "group": "2f675f1996b2ca1e0bd27bb7dbebbf7e5972608a128a78b2d61325ed3feea794",
+          "id": "719f4738-2e63-4a58-af9b-f26ed656adc3"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7014326550840568,
+            "relevance:refine": 0.5998497814873092,
+            "support": 0.7906128213777268,
+            "support:refine": 0.7249057605234571
+          },
+          "exact": 1,
+          "group": "8c3143e175a6558850b8143fd185e6fc4b49f31e543aa274c54d98233a0f533a",
+          "id": "067847d6-2b7b-413c-b7f0-dbf35dd96666"
+        },
+        {
+          "evidence": {
+            "relevance": 0.152787805966068,
+            "relevance:refine": 0.16179476748148108,
+            "support": 0.17048601793030188,
+            "support:refine": 0.19715596196561658
+          },
+          "exact": 1,
+          "group": "921a8357b3c5caa770ef59e9b2954173b50da0f508312b677d83ebf9baa05953",
+          "id": "db58e2a1-fc29-4543-a7a9-ee53bbbc75e2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3717098039718183,
+            "relevance:refine": 0.3186335234177815,
+            "support": 0.24766639441905025,
+            "support:refine": 0.28070659014276583
+          },
+          "exact": 1,
+          "group": "8633f71e9bb8757ef41c9d47815ef69734af4fb77009b5ab061674f8af7a2eaf",
+          "id": "bb71a03c-d8e9-432f-b4fb-52724c754bd6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7254868479775425,
+            "relevance:refine": 0.8736074608349198,
+            "support": 0.8097801379706671,
+            "support:refine": 0.723184300016371
+          },
+          "exact": 0,
+          "group": "349e4723dfcf4f28776eca99e27d7497b81eaa12e72f9b44456d3519ee11a988",
+          "id": "849e3cd1-3512-4a04-a8ba-30ffae655ecb"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6994351962288723,
+            "relevance:refine": 0.7261236537657256,
+            "support": 0.7021306366515438,
+            "support:refine": 0.8569424076895388
+          },
+          "exact": 0,
+          "group": "88a69a76271d9de6f11b1962bb88499765e18700436816d7d3c624dee87e0800",
+          "id": "709d91e9-5e81-4e98-a299-525790dcebd5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6253141436077198,
+            "relevance:refine": 0.726161529111127,
+            "support": 0.7904872149886063,
+            "support:refine": 0.7250522428907951
+          },
+          "exact": 0,
+          "group": "9ac53647b04794176ab2ed4ec487c99d0105ab28a91bc840641445cdaf8c1e0f",
+          "id": "a233dfbd-d4d2-40e9-ab3a-73e4d3f76df4"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6759283267731516,
+            "relevance:refine": 0.8982334230736936,
+            "support": 0.9270013173665123,
+            "support:refine": 0.5447638600149538
+          },
+          "exact": 1,
+          "group": "830b82fa02b4376c8b4de96275f1f94474efef5231b2383b1754374b80b643a4",
+          "id": "fa3c5a16-297a-4556-b4cb-f24f02c02560"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3166453980179059,
+            "relevance:refine": 0.37599730296069434,
+            "support": 0.9961638193467119,
+            "support:refine": 0.23625658954144596
+          },
+          "exact": 1,
+          "group": "de1232f75a3beaaf136eb3526edf6aaeafc58d9b62c90d4e92f600b5af00c1ce",
+          "id": "3328887d-5a8e-4729-9e1c-c40c0096bb6c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.15734100420210462,
+            "relevance:refine": 0.17829302670567915,
+            "support": 0.4201929806898322,
+            "support:refine": 0.27170313240350824
+          },
+          "exact": 0,
+          "group": "bf06305b1a700b0efeb36f5763ef4e4796edee26d3b3648234a68b0045f267db",
+          "id": "beac5866-5ade-4607-a233-41d47960396b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.49376531008669544,
+            "relevance:refine": 0.677746128303139,
+            "support": 0.7261321130099526,
+            "support:refine": 0.5461198044594257
+          },
+          "exact": 1,
+          "group": "bea8f397f0fb262474d3acf2619bc01a37f100b6e281834849d17113adeff8a3",
+          "id": "5baadd60-9317-4c60-876e-65ed50d3752b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8952762953569844,
+            "relevance:refine": 0.9826355921920746,
+            "support": 0.9977855925750213,
+            "support:refine": 0.8430339531511827
+          },
+          "exact": 0,
+          "group": "83bc988ca60f910d2428d1e3c79488fe270ab358c750ff5fec93061cde614ca9",
+          "id": "36b46a3e-9f2a-4dc8-b48a-4274b1778845"
+        },
+        {
+          "evidence": {
+            "relevance": 0.25730466654709405,
+            "relevance:refine": 0.15371230385512313,
+            "support": 0.6507102169799988,
+            "support:refine": 0.1358675452875071
+          },
+          "exact": 0,
+          "group": "984ac146d6fa67a66e84b64eeba1cb674db54d3a33558122b6b13d2643855fd4",
+          "id": "f056a7c0-d67b-47c0-90c1-5e82a492d396"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9711790721114265,
+            "relevance:refine": 0.9717542039923901,
+            "support": 0.9973270831505419,
+            "support:refine": 0.8715741816761268
+          },
+          "exact": 1,
+          "group": "4d186135f91048d4f1a97e08ac87dc703a75c99f278395e71e3553413c6040ca",
+          "id": "0c5d2576-e0bf-4f9b-aa60-bba6de609c40"
+        },
+        {
+          "evidence": {
+            "relevance": 0.07309419253874569,
+            "relevance:refine": 0.11352862861348023,
+            "support": 0.32071292858930384,
+            "support:refine": 0.21863780340194167
+          },
+          "exact": 1,
+          "group": "a2095d75e4c39deaeef3930c187e3fd5c90b9ec4e635ed4d90a17fb737be7753",
+          "id": "5690e5fe-8803-4381-9a81-cd6e8c9a2500"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9543134880863756,
+            "relevance:refine": 0.9965252488796135,
+            "support": 0.99604499678844,
+            "support:refine": 0.9826220628581516
+          },
+          "exact": 1,
+          "group": "acc836525324d17b33c0ee021b0673312ca4da492ebd061d5bb49b714bf21358",
+          "id": "0ffc7530-ae96-4a3d-9fdc-9573b3128a41"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5920414652975995,
+            "relevance:refine": 0.8981824545217784,
+            "support": 0.8268759850243823,
+            "support:refine": 0.6242347185174536
+          },
+          "exact": 1,
+          "group": "baef4b116ed0c508b651f7fbdee63b632241fef8c219560eb52bc9d561310bef",
+          "id": "a5789650-4927-494c-99d6-ec74edbb8fd1"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3757534157210777,
+            "relevance:refine": 0.7024111193880789,
+            "support": 0.9182520117133045,
+            "support:refine": 0.6522274929858489
+          },
+          "exact": 1,
+          "group": "eb7674df24a73f06755249e78c5b03eab239e1e3cd82c8a02cdf55d624201fa3",
+          "id": "cb5ffcd2-5038-478a-a224-0ddae60c8a8e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7751823791822599,
+            "relevance:refine": 0.9087140458435305,
+            "support": 0.8952762953569844,
+            "support:refine": 0.7162699196739173
+          },
+          "exact": 1,
+          "group": "b071c04fdeb9b8e98bff3c663c79d71a7109fd29fc9006376c3892abfc723e2d",
+          "id": "60e4c23e-f9f0-4829-b6aa-6ea461fa86a9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5195562880508344,
+            "relevance:refine": 0.7024076226112794,
+            "support": 0.7703811004585632,
+            "support:refine": 0.5995800380127354
+          },
+          "exact": 1,
+          "group": "afa4fe97d12ce6c2af8cd70acbcc3253dec01d9eb414d562d06da7ed649dcf4a",
+          "id": "cafa601e-8b20-4768-87c7-2312949ecfad"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9925608682704732,
+            "relevance:refine": 0.964074191132409,
+            "support": 0.99755359947211,
+            "support:refine": 0.9915798871554984
+          },
+          "exact": 1,
+          "group": "f014cc554f25e2325e40d424664f0253c325baca23cf34270f75ef9894527ecb",
+          "id": "cca9182a-1978-4908-a55b-40b539dee67b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3007347644485026,
+            "relevance:refine": 0.33652950511151203,
+            "support": 0.9746982633041252,
+            "support:refine": 0.37458070719803715
+          },
+          "exact": 1,
+          "group": "d9249e8699a2b647101f8954658053899f0c4517dacf554a62aae1842472f203",
+          "id": "3c34e34a-63ba-4cc9-8be1-e2076c880832"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7241023337812893,
+            "relevance:refine": 0.8442760229564399,
+            "support": 0.8734139090351862,
+            "support:refine": 0.7889862933661683
+          },
+          "exact": 0,
+          "group": "f0c11af02ff8218b047facf2a51a26c118ec0edf39a43b8b99c11a8717c92ce7",
+          "id": "851825a4-60e4-46c9-80c6-e857e7a160e5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.29433580153628836,
+            "relevance:refine": 0.2727694517991064,
+            "support": 0.9794074578413646,
+            "support:refine": 0.5188962022274002
+          },
+          "exact": 1,
+          "group": "2e8937456c136ee782309b9beccd8cf6fdb42c28d8b7267c91f150cc38027042",
+          "id": "5107aa1f-c384-4305-bfa9-b5673574db20"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8913085411592687,
+            "relevance:refine": 0.954401469330482,
+            "support": 0.8862257468976739,
+            "support:refine": 0.9438674916739636
+          },
+          "exact": 1,
+          "group": "7f203a7b6c5e3b1c235980b44f811395bab39b05409f1ce1789fec8effedd3a8",
+          "id": "025dce01-1c4c-4641-9d1e-0c55272d04e9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9116687605871211,
+            "relevance:refine": 0.8595532247224171,
+            "support": 0.9861739788289932,
+            "support:refine": 0.8072795388463689
+          },
+          "exact": 0,
+          "group": "cf1db62dc74dc5323ecd60411d71b85d25a6da93ba6fcf66c77a255da84e5e74",
+          "id": "e46622d3-1fbe-416c-a862-6980b8f87ed2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8846873376071706,
+            "relevance:refine": 0.7488659527968525,
+            "support": 0.9905043179639175,
+            "support:refine": 0.8276082206123436
+          },
+          "exact": 0,
+          "group": "f2a72a96ea650b4d696c1e24c2e4725697d8b16a44e364eeaa6911a48b842746",
+          "id": "d9ce31e5-f671-4d3c-8f9c-02ebe634dd90"
+        },
+        {
+          "evidence": {
+            "relevance": 0.897578843318156,
+            "relevance:refine": 0.8595667540563402,
+            "support": 0.9272300042683996,
+            "support:refine": 0.9183319552075083
+          },
+          "exact": 1,
+          "group": "30fdd598fd46c3b4b4046908f59a54216a21dbfaf3d9c71194d85d0c07ee25f3",
+          "id": "cc759ac1-211a-4acc-806f-81b3902f63df"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8426810963094737,
+            "relevance:refine": 0.9826433604552283,
+            "support": 0.898220142613528,
+            "support:refine": 0.9341413355690348
+          },
+          "exact": 1,
+          "group": "e2a31349c47ab2dadfe1e6037d2279fe599852fd4f62d40ae600f030b527379c",
+          "id": "c9723146-b2ce-4cad-830b-1f46dfa58c03"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8702687940549138,
+            "relevance:refine": 0.9352127464439653,
+            "support": 0.8973882435993782,
+            "support:refine": 0.7882325487495706
+          },
+          "exact": 1,
+          "group": "043f3f0ea440eadc38d8f4e9e4766b3c9ce78cce70b5bd77618dd4dc6c38ce00",
+          "id": "becd402e-3133-48c4-82a0-b8409a8ee740"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8579674266488588,
+            "relevance:refine": 0.9905988711743299,
+            "support": 0.9747605840054314,
+            "support:refine": 0.842230526409015
+          },
+          "exact": 1,
+          "group": "a086ea5cb50604b0a3cec5d9b4a07c1e2faa8b260431d337b967b22703c8680d",
+          "id": "94448176-beeb-41ed-b93b-e530bad66563"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8029681999425963,
+            "relevance:refine": 0.8982379519599846,
+            "support": 0.8731074811685454,
+            "support:refine": 0.7887472959989182
+          },
+          "exact": 1,
+          "group": "559475c28a4dfd2133b2b2997d6e34d01ce69d7bef25a991f60fad2611658564",
+          "id": "0ae3f382-aeaa-44b5-85da-fe10d3580360"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4677175896870505,
+            "relevance:refine": 0.7261185622863932,
+            "support": 0.5997444461185868,
+            "support:refine": 0.46802267879303755
+          },
+          "exact": 0,
+          "group": "6066f0122c6f84ee0aa4b1814bc45db1dd98e40dd00e237382c3b11529fba999",
+          "id": "0e742066-5357-41ec-b0be-f49483223443"
+        },
+        {
+          "evidence": {
+            "relevance": 0.312552971804012,
+            "relevance:refine": 0.5006801840019381,
+            "support": 0.834398112301643,
+            "support:refine": 0.44292417311840104
+          },
+          "exact": 1,
+          "group": "9e69c024c95ae535561689820be508acb1e06ee50c9d099d4c186fed7a3c5b85",
+          "id": "4f31acf1-cbef-443f-a674-e07c90a91363"
+        },
+        {
+          "evidence": {
+            "relevance": 0.41902856152569107,
+            "relevance:refine": 0.5998525286629223,
+            "support": 0.8095939068949183,
+            "support:refine": 0.54560428773797
+          },
+          "exact": 1,
+          "group": "e351f55b4e0fd2fa46ab75f96339af0b68e70021d7d2f3b81060926336493c1e",
+          "id": "0bd3f8fc-b694-4f06-ab1e-9628d5625376"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9351700443205434,
+            "relevance:refine": 0.8442842296380122,
+            "support": 0.8594724983423756,
+            "support:refine": 0.8276925300772037
+          },
+          "exact": 1,
+          "group": "0b1d6a3e22f732d6ec363e61e1ca5d46f898c6197ace15ecde6fe58a2601e7cd",
+          "id": "0b99389d-8ecd-4084-b7c8-e886820ea08b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8693410753047396,
+            "relevance:refine": 0.8277407411743811,
+            "support": 0.8097422875077733,
+            "support:refine": 0.7704178628182735
+          },
+          "exact": 1,
+          "group": "9426006adc02c6e7507d48262462e5d4c58986f85070b8cb1badadec9ff486f2",
+          "id": "7b65d8e8-3cc7-4b82-ae12-0b4123c53afd"
+        },
+        {
+          "evidence": {
+            "relevance": 0.675419462699574,
+            "relevance:refine": 0.6777055579110054,
+            "support": 0.8735298232701023,
+            "support:refine": 0.7258422527709774
+          },
+          "exact": 1,
+          "group": "78e98715a2a3e91e9dfaf53d46024eb1024b7d5f7a5058299cb43ae37f097393",
+          "id": "e3b6f52f-c746-4e2c-a671-de6fe20bb559"
+        },
+        {
+          "evidence": {
+            "relevance": 0.748107350250814,
+            "relevance:refine": 0.9185843277784184,
+            "support": 0.9484637561506699,
+            "support:refine": 0.8726536067663929
+          },
+          "exact": 1,
+          "group": "c95ce4d0efa9dc708427362500ceea207ed75a80ceb07b342f39c3c4fd00b9c2",
+          "id": "235c12b0-1986-49ac-a8b0-466ada8de7d7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6975674708949564,
+            "relevance:refine": 0.6262833279623568,
+            "support": 0.5722431593726724,
+            "support:refine": 0.7480061640453307
+          },
+          "exact": 1,
+          "group": "16a4160e83332d7438475f12dac331f81a8001068d7e1104398323f3b53f9d4a",
+          "id": "233c0389-4ec2-428e-b049-829fd5df3032"
+        },
+        {
+          "evidence": {
+            "relevance": 0.10004188482706056,
+            "relevance:refine": 0.1352611511205265,
+            "support": 0.4816649501671263,
+            "support:refine": 0.15500187186121944
+          },
+          "exact": 1,
+          "group": "c1c9e69d0c4886c6332dd0c0592ae567579ce119b8095ba996c9bb58c4388cdf",
+          "id": "72587685-f47b-40d0-87d6-f93b646e2d6b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5978026313549821,
+            "relevance:refine": 0.5201492053662234,
+            "support": 0.7903422378106401,
+            "support:refine": 0.44391607877249994
+          },
+          "exact": 1,
+          "group": "bf54cd540d217950fad20560f406e285ac063ca485b21dbd0bbbcb40ffb8b954",
+          "id": "d4c715cd-4a81-464f-9300-eb331a6a2212"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5995425503446702,
+            "relevance:refine": 0.859575633103814,
+            "support": 0.9778006265512851,
+            "support:refine": 0.5998239513394185
+          },
+          "exact": 0,
+          "group": "fb28f49258c216771b34065a5aa6b82045ac67d33bf14265ff70dd3dcc7d2ca1",
+          "id": "1056d720-8461-419d-bc63-61fbf147f7c6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9347863682712508,
+            "relevance:refine": 0.9089263553671346,
+            "support": 0.8594252604354266,
+            "support:refine": 0.9347863682712508
+          },
+          "exact": 0,
+          "group": "b63e158e01189afa4b20e32dfcde875c1f85fd71a0a5629a486862e2e1a2bf9f",
+          "id": "8d9ad3b5-fb56-4631-9026-9f2e5d2a8c6a"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7751823791822599,
+            "relevance:refine": 0.6776449709998772,
+            "support": 0.7173624176530269,
+            "support:refine": 0.5972281822961208
+          },
+          "exact": 0,
+          "group": "981f233d1cdd6449fc2e47e937659c015f982a4ee19beffb429cf8d03e766a02",
+          "id": "8585784e-3ded-4148-8dfc-59ee158e8596"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5873997345989624,
+            "relevance:refine": 0.8277364631643955,
+            "support": 0.9085717816480205,
+            "support:refine": 0.7018865294862093
+          },
+          "exact": 1,
+          "group": "991da67ad40ea9891dcc57967f8cb415bedcf2e82966ffbd7e2578ccddaa7227",
+          "id": "6ddb5ffc-4468-4649-9480-51a6055038c9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.843970445398703,
+            "relevance:refine": 0.9717469615072284,
+            "support": 0.9775949034240534,
+            "support:refine": 0.8436150406052682
+          },
+          "exact": 1,
+          "group": "928ed32829c40e99f272ff8c35501c9895fb2938912ef788f1efebdca318d44e",
+          "id": "8832e7ee-93f5-4d8a-84f2-478bb19b606b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.18951460294962397,
+            "relevance:refine": 0.21107785686888825,
+            "support": 0.18508384364898112,
+            "support:refine": 0.23545316279927825
+          },
+          "exact": 1,
+          "group": "55b18b60a0dbed125d308cd9b5dd653ac7696db2a49f63163b6b28a8a3dd1862",
+          "id": "e1cf42a1-8eb7-4cb0-9982-d1d30f82fcaf"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8981499707158783,
+            "relevance:refine": 0.9273609787572541,
+            "support": 0.8982306970959197,
+            "support:refine": 0.873578104655448
+          },
+          "exact": 1,
+          "group": "37f2a7276fe90b953bf9b50bedb01283cb1f3c2f28094cc8fe7af92586d0ca38",
+          "id": "874d35dc-2415-43c6-9031-4cb6d7be4d94"
+        },
+        {
+          "evidence": {
+            "relevance": 0.59860605809715,
+            "relevance:refine": 0.8736227911210299,
+            "support": 0.9958164082145213,
+            "support:refine": 0.9417492057642907
+          },
+          "exact": 1,
+          "group": "732100ef7d1f54fd82fdcd096950b132892dada3530e9c86391d05f051a36512",
+          "id": "c98d9916-c123-44c1-8a45-a2b0de89d62c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5978026313549821,
+            "relevance:refine": 0.9186074706063019,
+            "support": 0.9422413347926643,
+            "support:refine": 0.6776679472669159
+          },
+          "exact": 1,
+          "group": "e38234614686f21a6eb50c13aa74e25a461fd2f477f41677a84384678720e7d3",
+          "id": "d68349fb-8231-4b7e-aab6-4bfdb0a4a32f"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7044808946256297,
+            "relevance:refine": 0.8981361438855073,
+            "support": 0.8090479023827057,
+            "support:refine": 0.7661514772880932
+          },
+          "exact": 1,
+          "group": "e83b2bcc9b8373aca193a1ae01d7581c61319589a73770e4c0abd26988d0a4aa",
+          "id": "78d67aa0-cd86-439d-a47d-0a6a6a492400"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4677175896870505,
+            "relevance:refine": 0.7024092417267835,
+            "support": 0.3361709565420685,
+            "support:refine": 0.25564600923456815
+          },
+          "exact": 1,
+          "group": "22d431b76783ff6804dab6e76d945c7a3c19b17a2dd21801ef3880e64447371f",
+          "id": "82fe3ba5-9a06-4f0d-a57d-95b398553f51"
+        },
+        {
+          "evidence": {
+            "relevance": 0.0959782545180912,
+            "relevance:refine": 0.21118153865270856,
+            "support": 0.6480265407081528,
+            "support:refine": 0.3254238911644429
+          },
+          "exact": 1,
+          "group": "edb784697611426f7eff0ab75d84d397aa9b9c3d1210a6d06397223eafa7d25f",
+          "id": "97655b1a-45f8-4400-be58-d1e4bb2b6b85"
+        },
+        {
+          "evidence": {
+            "relevance": 0.1688321437811744,
+            "relevance:refine": 0.15567338495019717,
+            "support": 0.27204832397696127,
+            "support:refine": 0.33106666772201404
+          },
+          "exact": 1,
+          "group": "922919fbd6ed19e6ec7f16efff7444f0dc3394cd34eb2a697070123715722b21",
+          "id": "9c9d4610-7b92-4737-aced-2c94b260e3e6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3190762004359672,
+            "relevance:refine": 0.42018077637749884,
+            "support": 0.9651618664848302,
+            "support:refine": 0.5995786887815873
+          },
+          "exact": 1,
+          "group": "c6c2abd212f56476fe0e63801b1bbb17ce001459bf8f1b519b6efcee97dcf50f",
+          "id": "4aee9d42-48c0-4d0e-865e-7d1cdcbf510b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4385674383523903,
+            "relevance:refine": 0.5200809008851079,
+            "support": 0.44375167066664856,
+            "support:refine": 0.5132069875225984
+          },
+          "exact": 0,
+          "group": "aaaa13f5a0cde5c0ea1703db0be1aa2f6665e780bc5a2edb900ef21e971b2785",
+          "id": "d4a5e5bd-c11c-43d2-894f-9a758417f1e5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.926383279293229,
+            "relevance:refine": 0.984514365213192,
+            "support": 0.9795219472285739,
+            "support:refine": 0.8072795388463689
+          },
+          "exact": 1,
+          "group": "aca2a1e5918180c4e194649e18fa4d3d7ae6dbeb3abb2aa5a3466d3cc1c3eb4f",
+          "id": "dbb6940a-289b-47a9-958c-bf2fd3ddc318"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8000215737978582,
+            "relevance:refine": 0.9969216893830847,
+            "support": 0.9802541828165352,
+            "support:refine": 0.9531612732345678
+          },
+          "exact": 1,
+          "group": "93cc33f7c36acf478cf6626e99d7c55e426ddbe7be9397c84de329a9bb24f190",
+          "id": "cf58c930-8f7a-457e-b078-baaf29d2a5ef"
+        },
+        {
+          "evidence": {
+            "relevance": 0.44242483390935416,
+            "relevance:refine": 0.7261478303287143,
+            "support": 0.9267673667685649,
+            "support:refine": 0.6767687544961678
+          },
+          "exact": 1,
+          "group": "046c26dee957194cbdcf2ebef81bf9ee5c718c0bf4e4a199c616d9bb21bbc52c",
+          "id": "0330296a-fbf5-4f4c-a011-5650a0366d64"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9525741275135176,
+            "relevance:refine": 0.8735527995371412,
+            "support": 0.9810362647845933,
+            "support:refine": 0.8404887298878942
+          },
+          "exact": 1,
+          "group": "1311c21c51dedb04f649d1e9c030e5e6f357f5d30598be97805f0a65e0c20eb5",
+          "id": "520f10a5-cbf5-4331-94ef-0566f8971d0b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.790280595491337,
+            "relevance:refine": 0.9089298563969009,
+            "support": 0.971641626138506,
+            "support:refine": 0.6771528419715036
+          },
+          "exact": 1,
+          "group": "0192da453269645a0a793ee0e6c82c03fce47f51528f26d3c4eb569f4ce9b25a",
+          "id": "bf8dc6ca-7449-4dfa-b6ec-ee483e1f5584"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5694219377612857,
+            "relevance:refine": 0.7704410135404715,
+            "support": 0.9348408106134852,
+            "support:refine": 0.4417043973025677
+          },
+          "exact": 1,
+          "group": "bfe9b7f86e0972cfe8796c19ea2d03759ee44cf1b1040bb203632878b8084dae",
+          "id": "77402b5e-481f-4c7b-8730-2715045ec95b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8272770123586286,
+            "relevance:refine": 0.8864874341917115,
+            "support": 0.9543256923987089,
+            "support:refine": 0.8594430068138369
+          },
+          "exact": 1,
+          "group": "edcb69c15d893c40192b0b7e13bd77db9ce371be9c04a2ef72bdb30a47f51bff",
+          "id": "a505714f-aa61-4fa7-aaed-633d6fcafb76"
+        },
+        {
+          "evidence": {
+            "relevance": 0.858980369314002,
+            "relevance:refine": 0.9826355921920746,
+            "support": 0.9351470680535046,
+            "support:refine": 0.8267614956371729
+          },
+          "exact": 1,
+          "group": "d1c9abf8398c80558637016e821a1a9d3fcd30db14b533d11ec476cb6e43f896",
+          "id": "18562866-e71d-4fb0-89ad-a9a3260d7c5e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6997787809349293,
+            "relevance:refine": 0.4940559723230216,
+            "support": 0.990211887354269,
+            "support:refine": 0.7023413553936663
+          },
+          "exact": 1,
+          "group": "2ccd52bb7cccc1be82c7afb1afe2fa7fff73edb900731bc11a6bb23caded2b8d",
+          "id": "e142bc0a-0824-4d47-a2bc-022df7e681d4"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5061887395662665,
+            "relevance:refine": 0.886506755305114,
+            "support": 0.7704356175222754,
+            "support:refine": 0.3555063353502679
+          },
+          "exact": 1,
+          "group": "2eedd2780f5a76483cab61546a24f1fd933f9dd887d77bcbd9b9db90d08ca0c8",
+          "id": "4e367ec8-1bea-4b79-b50c-ca74e86ae936"
+        },
+        {
+          "evidence": {
+            "relevance": 0.36905712238057153,
+            "relevance:refine": 0.46862628999666,
+            "support": 0.677386792569451,
+            "support:refine": 0.4675880737062901
+          },
+          "exact": 1,
+          "group": "7e353131e901b81d5a47638587b4d5f5ebc16a41d2015ac74d1019f636b671ab",
+          "id": "8deb6fc8-28f4-4750-b89b-e2230c4cca93"
+        },
+        {
+          "evidence": {
+            "relevance": 0.21894977078675498,
+            "relevance:refine": 0.3760017800033028,
+            "support": 0.984514365213192,
+            "support:refine": 0.37540642290880755
+          },
+          "exact": 1,
+          "group": "6a8d89b2efcfa02baace90ee1f8c65ae17d8db9a43d878f6398eb0487da0c051",
+          "id": "d32f3cc5-62cf-48a6-b0b0-dfcb9ad2c821"
+        },
+        {
+          "evidence": {
+            "relevance": 0.25906975411285194,
+            "relevance:refine": 0.18670728153883287,
+            "support": 0.9482481925845196,
+            "support:refine": 0.3648933081291294
+          },
+          "exact": 1,
+          "group": "584d11bdc6cdcc358a9b0a246394f08d6f44673256fba81d685e7f897e0cc0a9",
+          "id": "b42d2e36-d57e-4364-9b21-9b19ec70cbc5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.16243899478950385,
+            "relevance:refine": 0.25993512733894836,
+            "support": 0.4682331064085062,
+            "support:refine": 0.23590373269973702
+          },
+          "exact": 1,
+          "group": "73afab469b8c9f423f5977d097ee891976444e62b2cd57ceae97627ee1d49861",
+          "id": "af6c1a02-bda1-4153-844a-e279392c71ac"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5422917562763166,
+            "relevance:refine": 0.6261903601114291,
+            "support": 0.7485097127314047,
+            "support:refine": 0.5432194750264907
+          },
+          "exact": 0,
+          "group": "0c1533fca8ed653479993c83709516fbaf2cf03ba829076ac9732154c90e6ee4",
+          "id": "1ff61714-cb99-4381-92e3-20684b981148"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7487800954741641,
+            "relevance:refine": 0.8736336684027824,
+            "support": 0.9998929796916085,
+            "support:refine": 0.726090459181165
+          },
+          "exact": 0,
+          "group": "93cfb362137468c9ef7819902d3173638f1326c6aac5b05782424db4fab576c0",
+          "id": "c817ecb0-1480-4c7f-b3fc-58b10f1efcd2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9590548625562294,
+            "relevance:refine": 0.9778364349288448,
+            "support": 0.9717037343542226,
+            "support:refine": 0.9085717816480205
+          },
+          "exact": 1,
+          "group": "18ac741cf788b553babbd06970411cc7bf31bf0444276e5ad16919ebfafd3422",
+          "id": "5d3bb8e9-0dcb-44cb-99c2-a03c2ed49f6f"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9211998123597988,
+            "relevance:refine": 0.9826189740429275,
+            "support": 0.9742159573293308,
+            "support:refine": 0.7241023337812893
+          },
+          "exact": 1,
+          "group": "697f8cc598624c8eb965452babc81d99b2560c97f0da549997e7b840403b2114",
+          "id": "19b8780c-8f03-46b7-af8b-4f4dd8ddfc79"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5180927754852324,
+            "relevance:refine": 0.8442603056376782,
+            "support": 0.677597733092928,
+            "support:refine": 0.747762158677361
+          },
+          "exact": 0,
+          "group": "f8015a0897e13067618997bc2430b28b995274df50707fe6089afbe115c6149f",
+          "id": "7b1c7a2f-fbff-40c2-9902-a08be5b6f450"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4648963680756637,
+            "relevance:refine": 0.6262857523802485,
+            "support": 0.8259210679141568,
+            "support:refine": 0.441056230243977
+          },
+          "exact": 0,
+          "group": "979a5fb5b1f50fffc464a1ce5e0bda3f45ae9c3c8703a71fbe30c8d891910b98",
+          "id": "1981dc9b-0790-4f77-b115-283e228256b1"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6253141436077198,
+            "relevance:refine": 0.7024082310006683,
+            "support": 0.9483931697624859,
+            "support:refine": 0.7258422527709774
+          },
+          "exact": 1,
+          "group": "3d922f86484f03b1a1d0bfd42dc4908418a08d4f795ed3060312a8e9d33f6c88",
+          "id": "bacc493b-b278-401e-b13a-4c9498ee6c2b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5436068288827854,
+            "relevance:refine": 0.989388277978743,
+            "support": 0.8735706984752095,
+            "support:refine": 0.7699795254712023
+          },
+          "exact": 1,
+          "group": "cbebedc96dd9fc6bc1c85dc15618c9d190064948962c30c0422209667cd434d4",
+          "id": "71335d94-3993-4a43-96b8-43c1a0790ed7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9900260157659148,
+            "relevance:refine": 0.9995823237012643,
+            "support": 0.9996631959507736,
+            "support:refine": 0.9952247524292182
+          },
+          "exact": 1,
+          "group": "cb454e22ceeb5f262489b34016a2d695600861bd5f90e15dfc920005f0851e86",
+          "id": "139e2d59-5964-446b-bbe7-c4bd282a37ab"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5725482484786595,
+            "relevance:refine": 0.8595381767328364,
+            "support": 0.9716554529688769,
+            "support:refine": 0.7008037998942495
+          },
+          "exact": 0,
+          "group": "ade37ec4688f70067ec4cd8552c319e3366a02a7807de951cbb73644e40e3247",
+          "id": "304e65de-ac05-40f7-9a3a-11781d420ecb"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6981201236224034,
+            "relevance:refine": 0.9960614407490791,
+            "support": 0.6774667360636548,
+            "support:refine": 0.3756828293328936
+          },
+          "exact": 1,
+          "group": "8859b105f240682cdf2e8da95f0c75eac078b63922dbcd33e16c8edf5b26d43c",
+          "id": "b2993bc0-0776-4558-a955-509fbb64ee86"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4391884849277491,
+            "relevance:refine": 0.9893764761097567,
+            "support": 0.9916418624899371,
+            "support:refine": 0.9767343071556869
+          },
+          "exact": 1,
+          "group": "b47773f0bbe25fe41bdf6112da1371c4088707e250ce76f00c855de165a8158f",
+          "id": "21301338-13ea-4e0d-9087-fff752eb09ae"
+        },
+        {
+          "evidence": {
+            "relevance": 0.21043114278824238,
+            "relevance:refine": 0.20410001116099924,
+            "support": 0.9803161581509741,
+            "support:refine": 0.39596578889741624
+          },
+          "exact": 1,
+          "group": "6bd4f1cc4057e9927a09ddfbf5f2089ecd848604e9def2d76671158f2c6a5649",
+          "id": "129a6b9b-1a52-454d-9375-d915649fe127"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5460581621401225,
+            "relevance:refine": 0.8982398256693277,
+            "support": 0.1919482494726294,
+            "support:refine": 0.6261765332810583
+          },
+          "exact": 1,
+          "group": "e3b8a59d8399233a45d136aac549fe5a7dd6a159051f8f7c7b81a6ce93193a6a",
+          "id": "1cb93982-1dfe-4127-be3e-f99f37d8f004"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8715741816761268,
+            "relevance:refine": 0.9423271929017207,
+            "support": 0.9272300042683996,
+            "support:refine": 0.8044471622487253
+          },
+          "exact": 1,
+          "group": "e0dea1e9c95a176142d3021e44ec67a68dc3021c4d925b14c98ecbeb1b927183",
+          "id": "f5eedbe9-3602-4da6-bc74-477f76483a61"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8275904742339333,
+            "relevance:refine": 0.9681363301307395,
+            "support": 0.8595273162786969,
+            "support:refine": 0.8442091442700292
+          },
+          "exact": 1,
+          "group": "03c0d6e17d1ab78a49b4eef8fe38ab8e2710d0e9072ac68d45f171e46f0e2cbb",
+          "id": "669ddd9d-679a-4f24-8fbc-f1b7433a87ec"
+        },
+        {
+          "evidence": {
+            "relevance": 0.1614719212831543,
+            "relevance:refine": 0.2727745432784389,
+            "support": 0.18169567466347675,
+            "support:refine": 0.28589004962561543
+          },
+          "exact": 1,
+          "group": "5cce97dd7b19ca00f53de48dfc435aa5bdb3d48f21ed574b63dfffbceec6e622",
+          "id": "efb09ff9-c974-4a63-8858-13b6e7d8acaf"
+        },
+        {
+          "evidence": {
+            "relevance": 0.519042684594738,
+            "relevance:refine": 0.4686880619047245,
+            "support": 0.9080682329619466,
+            "support:refine": 0.5716143041828652
+          },
+          "exact": 1,
+          "group": "22628f9938c018fb38238216945a8dcfe88335628f0a3c465cca556bed27d392",
+          "id": "3193c07f-38c5-4237-af92-42ceaf30953c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.771334704515624,
+            "relevance:refine": 0.6769844300888603,
+            "support": 0.9124505141571716,
+            "support:refine": 0.704480883714507
+          },
+          "exact": 0,
+          "group": "1e721c1fd4791eb0c350606f2841e639e21b9e49af5644168126c47f88ebe042",
+          "id": "51c3c8d3-c846-4af9-a163-cabd4c49688c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.680731790838131,
+            "relevance:refine": 0.6774667360636548,
+            "support": 0.8419606597026874,
+            "support:refine": 0.5936806094114442
+          },
+          "exact": 1,
+          "group": "6c278b65037dbbaa1873c72f01ba2755c364d19d4ec03c4af9143d7e38ddff95",
+          "id": "329f3969-fdd8-41f2-bedc-870c43880f3b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.41975843427594195,
+            "relevance:refine": 0.9423447819934742,
+            "support": 0.9967992300036184,
+            "support:refine": 0.4683780835864724
+          },
+          "exact": 1,
+          "group": "705c76b5b0bb36e62eb4fb8aa92fb5fa01608e5e984306ee9a4ca55c3d52b2b4",
+          "id": "31d85410-4611-47ec-8b52-c85cf357b810"
+        },
+        {
+          "evidence": {
+            "relevance": 0.174515988589796,
+            "relevance:refine": 0.2728126862493666,
+            "support": 0.599728781420419,
+            "support:refine": 0.37572031700095876
+          },
+          "exact": 0,
+          "group": "c9d4aeaf6760dd7d4da8c37db527be51af20738381fb351f3cc51bbf09c354bb",
+          "id": "58ac8a91-a737-428f-b587-270930208c55"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9543617694717214,
+            "relevance:refine": 0.9955416323367675,
+            "support": 0.974957224620389,
+            "support:refine": 0.9845560610540641
+          },
+          "exact": 1,
+          "group": "69000b75ae137a854b213e52c9028b84bee16b93a3c2ceddee11d244273afaa9",
+          "id": "9c1d93c7-ea42-4245-9860-65c6063fd759"
+        },
+        {
+          "evidence": {
+            "relevance": 0.95259684385965,
+            "relevance:refine": 0.9749758576532496,
+            "support": 0.9678198192394365,
+            "support:refine": 0.9587550214274663
+          },
+          "exact": 0,
+          "group": "e866e16f7edc2127597119aa312c2c96ae955f1add9dee44af65fa88b9d1a37e",
+          "id": "78614451-76fd-4cc6-a8dd-18a0b624595d"
+        },
+        {
+          "evidence": {
+            "relevance": 0.789697205108424,
+            "relevance:refine": 0.9186119604966507,
+            "support": 0.9916215829963704,
+            "support:refine": 0.747615676310023
+          },
+          "exact": 1,
+          "group": "644c69aaf9e074b37cbc9fc93d0706d6bf55f107d321134e77f74a343668caa2",
+          "id": "1d83e356-5cec-43b0-a4ad-374349c5a607"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9326169774006677,
+            "relevance:refine": 0.9487121204328951,
+            "support": 0.9864163955076678,
+            "support:refine": 0.9351332412231337
+          },
+          "exact": 1,
+          "group": "4f768d6f3460dd0164c701b1a3536031136d05597658d0be08fb406e696fcd2f",
+          "id": "c04bad13-73b7-45cc-8285-a9f8e5da02c9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8713043149697992,
+            "relevance:refine": 0.9543791664768364,
+            "support": 0.959299648103567,
+            "support:refine": 0.8552837503770129
+          },
+          "exact": 1,
+          "group": "ca6e480b4810f463c311d59f36428b05ad51a3d7d322be06a93301305e6a3eb3",
+          "id": "e2dcadac-7478-48ac-aa19-16963a4c8ae5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.38646561678288127,
+            "relevance:refine": 0.33653216400599345,
+            "support": 0.5464510127131407,
+            "support:refine": 0.46744159133895213
+          },
+          "exact": 1,
+          "group": "542b22fb003e1c8ad389941a68918992c6c77eadba96df7a659e6d8a899432e0",
+          "id": "158f40c1-b136-4689-b68e-00986ce2bd6c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3355529184687852,
+            "relevance:refine": 0.33652788599600786,
+            "support": 0.9950797752512519,
+            "support:refine": 0.6739475328847809
+          },
+          "exact": 1,
+          "group": "05280162719738d18ba807865ebfac6034be5ee813603a8f7897d7e3c0955e18",
+          "id": "403f5e47-acc2-4c1f-a387-11301e3d5bd6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3543836120269988,
+            "relevance:refine": 0.3759884068906305,
+            "support": 0.7485097127314047,
+            "support:refine": 0.49314727201341213
+          },
+          "exact": 1,
+          "group": "b231086e7de9d3e7b387c7f68da00ad4bdaf200eef00bce16d19b8e338eab6fb",
+          "id": "fd8777a6-3e2b-450a-bf76-4ad619d35149"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5689306279110191,
+            "relevance:refine": 0.873599995167752,
+            "support": 0.8269771712298655,
+            "support:refine": 0.8072795388463689
+          },
+          "exact": 1,
+          "group": "15434988b72bd94bc8e2c4eb084c7f5338b99088953450fb27322c325321d0b8",
+          "id": "f3dd1c62-55bd-4043-906a-a2df6ee5079e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.20239612597702117,
+            "relevance:refine": 0.25992461215338036,
+            "support": 0.9078242275939767,
+            "support:refine": 0.417650685724662
+          },
+          "exact": 1,
+          "group": "f03afcf08689bdf919b89930feeccf3178b77208eb8d2840e7ec06cc8f3db4e7",
+          "id": "4979bf58-b396-4832-ae1e-72f18d683d76"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5377849465194413,
+            "relevance:refine": 0.9749799454411574,
+            "support": 0.8862588456177928,
+            "support:refine": 0.963095726828387
+          },
+          "exact": 1,
+          "group": "249059a3a5c4473e16d186e4570221e5bfcbb079daaa77884bcc9510349cc077",
+          "id": "9209ac71-f4b6-4e7e-963c-b3ca55593843"
+        },
+        {
+          "evidence": {
+            "relevance": 0.748407191379577,
+            "relevance:refine": 0.7024031273017308,
+            "support": 0.8595133735474828,
+            "support:refine": 0.8266319796564124
+          },
+          "exact": 1,
+          "group": "7c49cb9625d01baa7290848751f6e05ba830c7da77aec925f915cbab8974f0e8",
+          "id": "5312aba4-44d6-4a34-a5d9-82b39447d7c9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.17807805409583632,
+            "relevance:refine": 0.19772410238101834,
+            "support": 0.37513682482068106,
+            "support:refine": 0.37394291034320554
+          },
+          "exact": 1,
+          "group": "7000dc6af46bcf26e52a561dd7588f46370aa1aad9064aabeedb7ec49b6ca103",
+          "id": "7a4c911d-8558-4cd2-ab98-c843a4bf1d8a"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6962491956012072,
+            "relevance:refine": 0.5732218212005137,
+            "support": 0.7023694584988944,
+            "support:refine": 0.6261002438962622
+          },
+          "exact": 1,
+          "group": "4cba2d80171c3fcb2014586cffe45d17c801309eda7260e62c2bf9d9145f66e9",
+          "id": "ef6bfedd-a920-46b5-95be-5a4da9c37987"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6962491956012072,
+            "relevance:refine": 0.7704008121645842,
+            "support": 0.7482757621334573,
+            "support:refine": 0.7008037998942495
+          },
+          "exact": 1,
+          "group": "bc8cce40f594b66654aad079a3c55c94300ee1b3b2c9b35a6cdf443f668d094b",
+          "id": "bf7ab2e0-fd89-4704-8b85-13240329d10e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8065486002840172,
+            "relevance:refine": 0.9640737136850164,
+            "support": 0.9777948575764781,
+            "support:refine": 0.9185803620413803
+          },
+          "exact": 1,
+          "group": "8fe7091d4be5b9ae3dd7fada593521f146741d687d637df2a50032708bc1431a",
+          "id": "1be66f33-6ee8-4a19-9529-475df2d38036"
+        },
+        {
+          "evidence": {
+            "relevance": 0.16013771669022017,
+            "relevance:refine": 0.1902086289788651,
+            "support": 0.3108842319605232,
+            "support:refine": 0.17039458261586576
+          },
+          "exact": 1,
+          "group": "158350fe53d38b07f8831531ac65eb251a3f59768d823336b9c4fba130a04f52",
+          "id": "ae498b54-d818-4dde-b290-bf730eb60883"
+        },
+        {
+          "evidence": {
+            "relevance": 0.24272626927012658,
+            "relevance:refine": 0.1557754407934676,
+            "support": 0.3730248765782872,
+            "support:refine": 0.854110031091895
+          },
+          "exact": 0,
+          "group": "76f9ba20fabf9d2a80ae8fcbc2da374376216122301bfa385639701f3b2d1927",
+          "id": "13754c27-f5a1-446d-be78-2780b24e28e9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8286656201290686,
+            "relevance:refine": 0.8098096294992058,
+            "support": 0.9179390627460082,
+            "support:refine": 0.6997787809349293
+          },
+          "exact": 1,
+          "group": "3e4fcfc4f716bc0d6e8e7bcc7ba1829196b590593c23ddadfae8abaabdd9620e",
+          "id": "b768020e-cc5b-435e-9d9b-fe6666ff62fe"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7889862933661683,
+            "relevance:refine": 0.6523051436269649,
+            "support": 0.7701245026491685,
+            "support:refine": 0.4194190492609988
+          },
+          "exact": 1,
+          "group": "5b92a51c432bd44aba6780d9361793230135be27bb5e59b0e375b2e94d0a3db2",
+          "id": "7142b5bf-837d-431f-a7fc-a5d23b437ee9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6151851163033775,
+            "relevance:refine": 0.5465034805087181,
+            "support": 0.6256192327137068,
+            "support:refine": 0.6722825037493966
+          },
+          "exact": 1,
+          "group": "ccb0a35c81f5e0c243a2c9408c3d1c1d9041916585e6347e78edf1a9563074bb",
+          "id": "f1527dc0-1b77-4dae-abac-a7815a7320d7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7243413311485394,
+            "relevance:refine": 0.9803869847524117,
+            "support": 0.677386792569451,
+            "support:refine": 0.916793545917005
+          },
+          "exact": 1,
+          "group": "5b5de2c86e8b353e4a6af467e6ae55abe3d5b57eb146ae5688ebadd52f0c7c80",
+          "id": "702ad636-8f47-4d5a-af8c-f6d4036070c2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.843970445398703,
+            "relevance:refine": 0.9749789435644793,
+            "support": 0.9485415503753408,
+            "support:refine": 0.8275475959257153
+          },
+          "exact": 1,
+          "group": "8deb88eb933717acc9876500da6102e13c12743bc1a1c50a66633a6beb9e3add",
+          "id": "3e8875c2-ba38-436d-a302-4e639a2e0317"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3603780040632592,
+            "relevance:refine": 0.3365032726071823,
+            "support": 0.8587107712258756,
+            "support:refine": 0.396153015851789
+          },
+          "exact": 1,
+          "group": "d9263e964ce4ff83f2e6428068ca6423cf782cbbb51198c848daf0e8502a7c07",
+          "id": "d07b41cc-0c99-4c6a-b7d8-53c0efa40c6b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.49251841682360475,
+            "relevance:refine": 0.3021525055061009,
+            "support": 0.7487005491703983,
+            "support:refine": 0.8964333264891527
+          },
+          "exact": 1,
+          "group": "f3c0518d73f70ef88b6e302b6982652dbbd219828369192bce93ddc11c90b853",
+          "id": "6ad104cd-b4ef-4c9e-a96a-d026c4d0a109"
+        },
+        {
+          "evidence": {
+            "relevance": 0.599397573166704,
+            "relevance:refine": 0.7907993328815818,
+            "support": 0.8735706984752095,
+            "support:refine": 0.5997444461185868
+          },
+          "exact": 1,
+          "group": "78fec29b8ff48c720959408715fccc19084bd0f842fb06956c2d5d8be8fea59f",
+          "id": "11591ee4-8eff-4a70-a6f7-ab603338122b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.22778336046694947,
+            "relevance:refine": 0.3365320442006146,
+            "support": 0.7023413553936663,
+            "support:refine": 0.2274222850906088
+          },
+          "exact": 0,
+          "group": "d130a7e85730ffdb538ecba5bebf661bcc28bc5b866cf884666b71c9d41e62c2",
+          "id": "c31a34c0-9e8e-433d-88f1-062c59d20c70"
+        }
+      ],
+      "seed": 13
+    },
+    {
+      "rows": [
+        {
+          "evidence": {
+            "relevance": 0.2617036210799264,
+            "relevance:refine": 0.20404567290757186,
+            "support": 0.3172831948727375,
+            "support:refine": 0.24882951339187925
+          },
+          "exact": 1,
+          "group": "bbcc8f9085517195f2b303c1216e46ec97bc35437065633cf9f1ab9754a89f66",
+          "id": "60b82102-a797-498c-98be-2b87f0f7cdca"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9990851768903025,
+            "relevance:refine": 0.9864224254524344,
+            "support": 0.9998601922862747,
+            "support:refine": 0.9273558910856263
+          },
+          "exact": 0,
+          "group": "f47b98de2678d2e6dd239ac310a7573638ecc2fef046812e2d7c81de2ad0642e",
+          "id": "c785c56f-92a7-416d-93fb-e1fb7e2dbcc9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.20487203637687817,
+            "relevance:refine": 0.7271908104121956,
+            "support": 0.812117166449185,
+            "support:refine": 0.3400152790048847
+          },
+          "exact": 1,
+          "group": "e2d23ec95615385cccefa24b26b5435a1999420fd57bff8372660982db1c4599",
+          "id": "662b13d2-587a-475b-9197-bc90109e9ada"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2432579317693126,
+            "relevance:refine": 0.6776449709998772,
+            "support": 0.9897564128948236,
+            "support:refine": 0.15796399352382456
+          },
+          "exact": 1,
+          "group": "94c3347d6d40cfa81bdc7c6ae8f5891349e7b6ffdabbacab1e3d2633ae2559b6",
+          "id": "be384560-af4b-4cb6-acfe-d9aca7700d9c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8263198674017384,
+            "relevance:refine": 0.9543836599840253,
+            "support": 0.9970428698388475,
+            "support:refine": 0.8974894298048615
+          },
+          "exact": 1,
+          "group": "1985ab009ca78ff51b8a60e3b8b0ecfee554bd431b73651fef924e3b62c1fd4b",
+          "id": "0b065274-1800-4ced-a20c-e9b699266ea6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2863439240277679,
+            "relevance:refine": 0.302148001456466,
+            "support": 0.3021227810852963,
+            "support:refine": 0.28306882801422856
+          },
+          "exact": 1,
+          "group": "a1ad9356ad6eb1ef2ce5a2a823ea9410d029ecf6fbb9aec29be4d9a91299c9ea",
+          "id": "c150af00-4fc9-48f6-85cf-5f83f2f7c97d"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9947055871623149,
+            "relevance:refine": 0.9778435933760189,
+            "support": 0.9964876992039525,
+            "support:refine": 0.9539527883041219
+          },
+          "exact": 1,
+          "group": "b1fb0ae38152186809a0aed5ce80c48348b2b8a34e479162eb649688748f1d35",
+          "id": "28e19388-8308-4c47-b631-a31f003da6c2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7261438334843213,
+            "relevance:refine": 0.9717591810238255,
+            "support": 0.908930330217464,
+            "support:refine": 0.35563388851382827
+          },
+          "exact": 0,
+          "group": "74029fdd22df17d802fb7e1007a3c4a8608321b53dc6d2acda1e01651bca6009",
+          "id": "8e156221-de64-44df-b35a-7cd333a179dc"
+        },
+        {
+          "evidence": {
+            "relevance": 0.17939312670230523,
+            "relevance:refine": 0.21906724355940005,
+            "support": 0.37458070719803715,
+            "support:refine": 0.25941241509837404
+          },
+          "exact": 0,
+          "group": "6b7c2e1e6f8dc9a26b8a986ae36b3fca5ee6c36d6bb3fbb167ce74a23a3d9c82",
+          "id": "564db07f-95c3-41b9-806c-5f39c5e51edf"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9733714265468307,
+            "relevance:refine": 0.9749694660912751,
+            "support": 0.982283158047684,
+            "support:refine": 0.9741147711238475
+          },
+          "exact": 1,
+          "group": "8585a9aed2312b4ee06f2579e7c6320421487f36f1b21fbcbd7132493c12a92c",
+          "id": "3ef49a77-0c27-42b2-9563-f7ba30ba2e11"
+        },
+        {
+          "evidence": {
+            "relevance": 0.33447349337851906,
+            "relevance:refine": 0.5998586430879751,
+            "support": 0.6521680507665665,
+            "support:refine": 0.8589013709446532
+          },
+          "exact": 1,
+          "group": "00f02d5d895989985d7c0720e6ee983eeb542303703f285f65e81ad3ea3fc07c",
+          "id": "083c5417-74d0-4d2c-b1b3-41a6ccdcf8ac"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9314496299384084,
+            "relevance:refine": 0.9640578014411527,
+            "support": 0.9713972745384507,
+            "support:refine": 0.9262537633124686
+          },
+          "exact": 1,
+          "group": "9ec4e49226de158ddd5975f9ec224cea89777a33f41745a1a32e5067a9a734d9",
+          "id": "aa2930f0-7ea8-4987-b20e-43ae41a3d805"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5458199633306625,
+            "relevance:refine": 0.7261613584485552,
+            "support": 0.9486210966791067,
+            "support:refine": 0.4196096489797765
+          },
+          "exact": 1,
+          "group": "94a6c5ae1303ceef243a7ba4b7e664cfd1039341e2cf7c1bee5cdfe24a799f03",
+          "id": "5f91c123-936b-4e42-ba4c-ee53aec844e2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9177484630272306,
+            "relevance:refine": 0.9640706943556095,
+            "support": 0.9484637561506699,
+            "support:refine": 0.9481865502652165
+          },
+          "exact": 1,
+          "group": "c872371025b16c69375c6b5f1e65da3e050fe2a6832b2504b2515b3b3b03556f",
+          "id": "a20a2229-3c8d-4ccc-af06-e6e02e553d95"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4148183091270182,
+            "relevance:refine": 0.49407830645344286,
+            "support": 0.9538911459848187,
+            "support:refine": 0.5975327646486546
+          },
+          "exact": 0,
+          "group": "ddca0efa0afe3b071f6c5c8205405968427d95e35c91ea0aab9516fd8f68d375",
+          "id": "5888728a-771e-4220-9aea-ab5258642531"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5968845975900638,
+            "relevance:refine": 0.9185101901437306,
+            "support": 0.8593273621262723,
+            "support:refine": 0.805620881533843
+          },
+          "exact": 1,
+          "group": "fee7e36e6b96530a532f29f73edbcb95efef020a821b50a78794839d476cf25b",
+          "id": "8fb1c455-40ff-44ed-bca4-cc3eb241b2fd"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6739475328847809,
+            "relevance:refine": 0.8098753078896666,
+            "support": 0.9588444349407608,
+            "support:refine": 0.6689494132776391
+          },
+          "exact": 1,
+          "group": "701faea5ad684dc397a31d91ace9f0a576dfaa28d3c23c78fd8634379e937d90",
+          "id": "604e2e58-bc7e-43b0-b59f-281be3a321b7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5192866899627079,
+            "relevance:refine": 0.5201519208724428,
+            "support": 0.5465461826321402,
+            "support:refine": 0.419175043893029
+          },
+          "exact": 1,
+          "group": "e7c91f1855d9c41777ea09df5e22ef62e799056fef65c7ec40ddbf6d4452931d",
+          "id": "94611fd3-eb08-410b-97f8-f94aa61a4cd8"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7700820468230298,
+            "relevance:refine": 0.8864969496848237,
+            "support": 0.9541683518702722,
+            "support:refine": 0.8092385021014834
+          },
+          "exact": 1,
+          "group": "f0081cfa47618c9244c7119e87e12386cc139980b673e97dea668f1435475b49",
+          "id": "4ef8bcce-ce47-4231-8c55-0e9201d81135"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6248725153722852,
+            "relevance:refine": 0.6523177339976474,
+            "support": 0.7259906333838324,
+            "support:refine": 0.927114359580835
+          },
+          "exact": 1,
+          "group": "19f9657028e9048380cd3052119de6d070dd7a90665fd65058b99d46eacfae4f",
+          "id": "b8f342f7-e198-4a08-bde4-88a003cbc52c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2358122991202858,
+            "relevance:refine": 0.5309599563677575,
+            "support": 0.9348888959992658,
+            "support:refine": 0.1505503145178188
+          },
+          "exact": 1,
+          "group": "dc4a16062870d969369eb849bfc0559b68d113cfdc8e1db28a130bbfc929a8da",
+          "id": "9f2a5cb8-b8a1-4ca2-908c-9f870887cf85"
+        },
+        {
+          "evidence": {
+            "relevance": 0.14475056310416934,
+            "relevance:refine": 0.1869008333385665,
+            "support": 0.3968103196799162,
+            "support:refine": 0.26901142677288187
+          },
+          "exact": 1,
+          "group": "6ebdd1e43ed254fb6ae36625ed7fafe12c7e80172ff3ef49cc0c6ecbbaf96358",
+          "id": "39c28647-b4c6-4200-b538-5931caf43c64"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6499897803732124,
+            "relevance:refine": 0.8098837671338935,
+            "support": 0.8590501562408187,
+            "support:refine": 0.8097195132840388
+          },
+          "exact": 1,
+          "group": "d5cb77da167cb1561598a51df58a467e958d0c0e60402e2cbdb2399b07b16b27",
+          "id": "2f21ec77-3091-4a96-9eac-465cf661b763"
+        },
+        {
+          "evidence": {
+            "relevance": 0.20487203855910271,
+            "relevance:refine": 0.16885993631675497,
+            "support": 0.43883784409582005,
+            "support:refine": 0.49360114641556463
+          },
+          "exact": 0,
+          "group": "70526b9115e265d4aaf839289df27be42512bc9096f3a36151a78b54e595dded",
+          "id": "2d24ae84-d765-4c59-a43f-57172a4d76c0"
+        },
+        {
+          "evidence": {
+            "relevance": 0.35134707891344386,
+            "relevance:refine": 0.8442893027644288,
+            "support": 0.7487800954741641,
+            "support:refine": 0.7252962482587648
+          },
+          "exact": 1,
+          "group": "2f675f1996b2ca1e0bd27bb7dbebbf7e5972608a128a78b2d61325ed3feea794",
+          "id": "719f4738-2e63-4a58-af9b-f26ed656adc3"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7014326550840568,
+            "relevance:refine": 0.5998497814873092,
+            "support": 0.7906128213777268,
+            "support:refine": 0.7249057605234571
+          },
+          "exact": 1,
+          "group": "8c3143e175a6558850b8143fd185e6fc4b49f31e543aa274c54d98233a0f533a",
+          "id": "067847d6-2b7b-413c-b7f0-dbf35dd96666"
+        },
+        {
+          "evidence": {
+            "relevance": 0.152787805966068,
+            "relevance:refine": 0.16179476748148108,
+            "support": 0.17048601793030188,
+            "support:refine": 0.19715596196561658
+          },
+          "exact": 1,
+          "group": "921a8357b3c5caa770ef59e9b2954173b50da0f508312b677d83ebf9baa05953",
+          "id": "db58e2a1-fc29-4543-a7a9-ee53bbbc75e2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3717098039718183,
+            "relevance:refine": 0.3186335234177815,
+            "support": 0.24766639441905025,
+            "support:refine": 0.28070659014276583
+          },
+          "exact": 1,
+          "group": "8633f71e9bb8757ef41c9d47815ef69734af4fb77009b5ab061674f8af7a2eaf",
+          "id": "bb71a03c-d8e9-432f-b4fb-52724c754bd6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7254868479775425,
+            "relevance:refine": 0.8736074608349198,
+            "support": 0.8097801379706671,
+            "support:refine": 0.723184300016371
+          },
+          "exact": 0,
+          "group": "349e4723dfcf4f28776eca99e27d7497b81eaa12e72f9b44456d3519ee11a988",
+          "id": "849e3cd1-3512-4a04-a8ba-30ffae655ecb"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6994351962288723,
+            "relevance:refine": 0.7261236537657256,
+            "support": 0.7021306366515438,
+            "support:refine": 0.8569424076895388
+          },
+          "exact": 0,
+          "group": "88a69a76271d9de6f11b1962bb88499765e18700436816d7d3c624dee87e0800",
+          "id": "709d91e9-5e81-4e98-a299-525790dcebd5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6253141436077198,
+            "relevance:refine": 0.726161529111127,
+            "support": 0.7904872149886063,
+            "support:refine": 0.7250522428907951
+          },
+          "exact": 0,
+          "group": "9ac53647b04794176ab2ed4ec487c99d0105ab28a91bc840641445cdaf8c1e0f",
+          "id": "a233dfbd-d4d2-40e9-ab3a-73e4d3f76df4"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6759283267731516,
+            "relevance:refine": 0.8982334230736936,
+            "support": 0.9270013173665123,
+            "support:refine": 0.5447638600149538
+          },
+          "exact": 1,
+          "group": "830b82fa02b4376c8b4de96275f1f94474efef5231b2383b1754374b80b643a4",
+          "id": "fa3c5a16-297a-4556-b4cb-f24f02c02560"
+        },
+        {
+          "evidence": {
+            "relevance": 0.28257751816396204,
+            "relevance:refine": 0.33651711621660096,
+            "support": 0.9959996787119348,
+            "support:refine": 0.2178270474634859
+          },
+          "exact": 1,
+          "group": "de1232f75a3beaaf136eb3526edf6aaeafc58d9b62c90d4e92f600b5af00c1ce",
+          "id": "3328887d-5a8e-4729-9e1c-c40c0096bb6c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.15925909420678325,
+            "relevance:refine": 0.18691305072719838,
+            "support": 0.4439421099152042,
+            "support:refine": 0.2707532232940026
+          },
+          "exact": 0,
+          "group": "bf06305b1a700b0efeb36f5763ef4e4796edee26d3b3648234a68b0045f267db",
+          "id": "beac5866-5ade-4607-a233-41d47960396b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.49376531008669544,
+            "relevance:refine": 0.677746128303139,
+            "support": 0.7261321130099526,
+            "support:refine": 0.5461198044594257
+          },
+          "exact": 1,
+          "group": "bea8f397f0fb262474d3acf2619bc01a37f100b6e281834849d17113adeff8a3",
+          "id": "5baadd60-9317-4c60-876e-65ed50d3752b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8952762953569844,
+            "relevance:refine": 0.9826355921920746,
+            "support": 0.9977855925750213,
+            "support:refine": 0.8430339531511827
+          },
+          "exact": 0,
+          "group": "83bc988ca60f910d2428d1e3c79488fe270ab358c750ff5fec93061cde614ca9",
+          "id": "36b46a3e-9f2a-4dc8-b48a-4274b1778845"
+        },
+        {
+          "evidence": {
+            "relevance": 0.25730466654709405,
+            "relevance:refine": 0.15371230385512313,
+            "support": 0.6507102169799988,
+            "support:refine": 0.1358675452875071
+          },
+          "exact": 0,
+          "group": "984ac146d6fa67a66e84b64eeba1cb674db54d3a33558122b6b13d2643855fd4",
+          "id": "f056a7c0-d67b-47c0-90c1-5e82a492d396"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9711790721114265,
+            "relevance:refine": 0.9717542039923901,
+            "support": 0.9973270831505419,
+            "support:refine": 0.8715741816761268
+          },
+          "exact": 1,
+          "group": "4d186135f91048d4f1a97e08ac87dc703a75c99f278395e71e3553413c6040ca",
+          "id": "0c5d2576-e0bf-4f9b-aa60-bba6de609c40"
+        },
+        {
+          "evidence": {
+            "relevance": 0.07309419253874569,
+            "relevance:refine": 0.11352862861348023,
+            "support": 0.32071292858930384,
+            "support:refine": 0.21863780340194167
+          },
+          "exact": 1,
+          "group": "a2095d75e4c39deaeef3930c187e3fd5c90b9ec4e635ed4d90a17fb737be7753",
+          "id": "5690e5fe-8803-4381-9a81-cd6e8c9a2500"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9543134880863756,
+            "relevance:refine": 0.9965252488796135,
+            "support": 0.99604499678844,
+            "support:refine": 0.9826220628581516
+          },
+          "exact": 1,
+          "group": "acc836525324d17b33c0ee021b0673312ca4da492ebd061d5bb49b714bf21358",
+          "id": "0ffc7530-ae96-4a3d-9fdc-9573b3128a41"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5920414652975995,
+            "relevance:refine": 0.8981824545217784,
+            "support": 0.8268759850243823,
+            "support:refine": 0.6242347185174536
+          },
+          "exact": 1,
+          "group": "baef4b116ed0c508b651f7fbdee63b632241fef8c219560eb52bc9d561310bef",
+          "id": "a5789650-4927-494c-99d6-ec74edbb8fd1"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3757534157210777,
+            "relevance:refine": 0.7024111193880789,
+            "support": 0.9182520117133045,
+            "support:refine": 0.6522274929858489
+          },
+          "exact": 1,
+          "group": "eb7674df24a73f06755249e78c5b03eab239e1e3cd82c8a02cdf55d624201fa3",
+          "id": "cb5ffcd2-5038-478a-a224-0ddae60c8a8e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7751823791822599,
+            "relevance:refine": 0.9087140458435305,
+            "support": 0.8952762953569844,
+            "support:refine": 0.7162699196739173
+          },
+          "exact": 1,
+          "group": "b071c04fdeb9b8e98bff3c663c79d71a7109fd29fc9006376c3892abfc723e2d",
+          "id": "60e4c23e-f9f0-4829-b6aa-6ea461fa86a9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5195562880508344,
+            "relevance:refine": 0.7024076226112794,
+            "support": 0.7703811004585632,
+            "support:refine": 0.5995800380127354
+          },
+          "exact": 1,
+          "group": "afa4fe97d12ce6c2af8cd70acbcc3253dec01d9eb414d562d06da7ed649dcf4a",
+          "id": "cafa601e-8b20-4768-87c7-2312949ecfad"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9925608682704732,
+            "relevance:refine": 0.964074191132409,
+            "support": 0.99755359947211,
+            "support:refine": 0.9915798871554984
+          },
+          "exact": 1,
+          "group": "f014cc554f25e2325e40d424664f0253c325baca23cf34270f75ef9894527ecb",
+          "id": "cca9182a-1978-4908-a55b-40b539dee67b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3007347644485026,
+            "relevance:refine": 0.33652950511151203,
+            "support": 0.9746982633041252,
+            "support:refine": 0.37458070719803715
+          },
+          "exact": 1,
+          "group": "d9249e8699a2b647101f8954658053899f0c4517dacf554a62aae1842472f203",
+          "id": "3c34e34a-63ba-4cc9-8be1-e2076c880832"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7241023337812893,
+            "relevance:refine": 0.8442760229564399,
+            "support": 0.8734139090351862,
+            "support:refine": 0.7889862933661683
+          },
+          "exact": 0,
+          "group": "f0c11af02ff8218b047facf2a51a26c118ec0edf39a43b8b99c11a8717c92ce7",
+          "id": "851825a4-60e4-46c9-80c6-e857e7a160e5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.29433580153628836,
+            "relevance:refine": 0.2727694517991064,
+            "support": 0.9794074578413646,
+            "support:refine": 0.5188962022274002
+          },
+          "exact": 1,
+          "group": "2e8937456c136ee782309b9beccd8cf6fdb42c28d8b7267c91f150cc38027042",
+          "id": "5107aa1f-c384-4305-bfa9-b5673574db20"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8826294695404592,
+            "relevance:refine": 0.9486694792779016,
+            "support": 0.8860432820516424,
+            "support:refine": 0.9399133346445353
+          },
+          "exact": 0,
+          "group": "7f203a7b6c5e3b1c235980b44f811395bab39b05409f1ce1789fec8effedd3a8",
+          "id": "025dce01-1c4c-4641-9d1e-0c55272d04e9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8831429526187076,
+            "relevance:refine": 0.8864969496848237,
+            "support": 0.9891067326351829,
+            "support:refine": 0.789697205108424
+          },
+          "exact": 1,
+          "group": "cf1db62dc74dc5323ecd60411d71b85d25a6da93ba6fcf66c77a255da84e5e74",
+          "id": "e46622d3-1fbe-416c-a862-6980b8f87ed2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9170051184502138,
+            "relevance:refine": 0.7908009992279156,
+            "support": 0.9948368965480474,
+            "support:refine": 0.8594252604354266
+          },
+          "exact": 1,
+          "group": "f2a72a96ea650b4d696c1e24c2e4725697d8b16a44e364eeaa6911a48b842746",
+          "id": "d9ce31e5-f671-4d3c-8f9c-02ebe634dd90"
+        },
+        {
+          "evidence": {
+            "relevance": 0.897578843318156,
+            "relevance:refine": 0.8595667540563402,
+            "support": 0.9272300042683996,
+            "support:refine": 0.9183319552075083
+          },
+          "exact": 1,
+          "group": "30fdd598fd46c3b4b4046908f59a54216a21dbfaf3d9c71194d85d0c07ee25f3",
+          "id": "cc759ac1-211a-4acc-806f-81b3902f63df"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8426810963094737,
+            "relevance:refine": 0.9826433604552283,
+            "support": 0.898220142613528,
+            "support:refine": 0.9341413355690348
+          },
+          "exact": 1,
+          "group": "e2a31349c47ab2dadfe1e6037d2279fe599852fd4f62d40ae600f030b527379c",
+          "id": "c9723146-b2ce-4cad-830b-1f46dfa58c03"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8702687940549138,
+            "relevance:refine": 0.9352127464439653,
+            "support": 0.8973882435993782,
+            "support:refine": 0.7882325487495706
+          },
+          "exact": 1,
+          "group": "043f3f0ea440eadc38d8f4e9e4766b3c9ce78cce70b5bd77618dd4dc6c38ce00",
+          "id": "becd402e-3133-48c4-82a0-b8409a8ee740"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8579674266488588,
+            "relevance:refine": 0.9905988711743299,
+            "support": 0.9747605840054314,
+            "support:refine": 0.842230526409015
+          },
+          "exact": 1,
+          "group": "a086ea5cb50604b0a3cec5d9b4a07c1e2faa8b260431d337b967b22703c8680d",
+          "id": "94448176-beeb-41ed-b93b-e530bad66563"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8029681999425963,
+            "relevance:refine": 0.8982379519599846,
+            "support": 0.8731074811685454,
+            "support:refine": 0.7887472959989182
+          },
+          "exact": 1,
+          "group": "559475c28a4dfd2133b2b2997d6e34d01ce69d7bef25a991f60fad2611658564",
+          "id": "0ae3f382-aeaa-44b5-85da-fe10d3580360"
+        },
+        {
+          "evidence": {
+            "relevance": 0.49314727201341213,
+            "relevance:refine": 0.7488380630594804,
+            "support": 0.6776311441695062,
+            "support:refine": 0.4681016771623864
+          },
+          "exact": 0,
+          "group": "6066f0122c6f84ee0aa4b1814bc45db1dd98e40dd00e237382c3b11529fba999",
+          "id": "0e742066-5357-41ec-b0be-f49483223443"
+        },
+        {
+          "evidence": {
+            "relevance": 0.312552971804012,
+            "relevance:refine": 0.5006801840019381,
+            "support": 0.834398112301643,
+            "support:refine": 0.44292417311840104
+          },
+          "exact": 1,
+          "group": "9e69c024c95ae535561689820be508acb1e06ee50c9d099d4c186fed7a3c5b85",
+          "id": "4f31acf1-cbef-443f-a674-e07c90a91363"
+        },
+        {
+          "evidence": {
+            "relevance": 0.41902856152569107,
+            "relevance:refine": 0.5998525286629223,
+            "support": 0.8095939068949183,
+            "support:refine": 0.54560428773797
+          },
+          "exact": 1,
+          "group": "e351f55b4e0fd2fa46ab75f96339af0b68e70021d7d2f3b81060926336493c1e",
+          "id": "0bd3f8fc-b694-4f06-ab1e-9628d5625376"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9351700443205434,
+            "relevance:refine": 0.8442842296380122,
+            "support": 0.8594724983423756,
+            "support:refine": 0.8276925300772037
+          },
+          "exact": 1,
+          "group": "0b1d6a3e22f732d6ec363e61e1ca5d46f898c6197ace15ecde6fe58a2601e7cd",
+          "id": "0b99389d-8ecd-4084-b7c8-e886820ea08b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8693410753047396,
+            "relevance:refine": 0.8277407411743811,
+            "support": 0.8097422875077733,
+            "support:refine": 0.7704178628182735
+          },
+          "exact": 1,
+          "group": "9426006adc02c6e7507d48262462e5d4c58986f85070b8cb1badadec9ff486f2",
+          "id": "7b65d8e8-3cc7-4b82-ae12-0b4123c53afd"
+        },
+        {
+          "evidence": {
+            "relevance": 0.623964851811126,
+            "relevance:refine": 0.6262560385018899,
+            "support": 0.8594586715120047,
+            "support:refine": 0.6518545888912618
+          },
+          "exact": 0,
+          "group": "78e98715a2a3e91e9dfaf53d46024eb1024b7d5f7a5058299cb43ae37f097393",
+          "id": "e3b6f52f-c746-4e2c-a671-de6fe20bb559"
+        },
+        {
+          "evidence": {
+            "relevance": 0.748107350250814,
+            "relevance:refine": 0.9185843277784184,
+            "support": 0.9484637561506699,
+            "support:refine": 0.8726536067663929
+          },
+          "exact": 1,
+          "group": "c95ce4d0efa9dc708427362500ceea207ed75a80ceb07b342f39c3c4fd00b9c2",
+          "id": "235c12b0-1986-49ac-a8b0-466ada8de7d7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6975674708949564,
+            "relevance:refine": 0.6262833279623568,
+            "support": 0.5722431593726724,
+            "support:refine": 0.7480061640453307
+          },
+          "exact": 1,
+          "group": "16a4160e83332d7438475f12dac331f81a8001068d7e1104398323f3b53f9d4a",
+          "id": "233c0389-4ec2-428e-b049-829fd5df3032"
+        },
+        {
+          "evidence": {
+            "relevance": 0.10004188482706056,
+            "relevance:refine": 0.1352611511205265,
+            "support": 0.4816649501671263,
+            "support:refine": 0.15500187186121944
+          },
+          "exact": 1,
+          "group": "c1c9e69d0c4886c6332dd0c0592ae567579ce119b8095ba996c9bb58c4388cdf",
+          "id": "72587685-f47b-40d0-87d6-f93b646e2d6b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6513390721698061,
+            "relevance:refine": 0.35563844651757964,
+            "support": 0.8275475959257153,
+            "support:refine": 0.3186493209972272
+          },
+          "exact": 0,
+          "group": "bf54cd540d217950fad20560f406e285ac063ca485b21dbd0bbbcb40ffb8b954",
+          "id": "d4c715cd-4a81-464f-9300-eb331a6a2212"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5995425503446702,
+            "relevance:refine": 0.859575633103814,
+            "support": 0.9778006265512851,
+            "support:refine": 0.5998239513394185
+          },
+          "exact": 0,
+          "group": "fb28f49258c216771b34065a5aa6b82045ac67d33bf14265ff70dd3dcc7d2ca1",
+          "id": "1056d720-8461-419d-bc63-61fbf147f7c6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9347863682712508,
+            "relevance:refine": 0.9089263553671346,
+            "support": 0.8594252604354266,
+            "support:refine": 0.9347863682712508
+          },
+          "exact": 0,
+          "group": "b63e158e01189afa4b20e32dfcde875c1f85fd71a0a5629a486862e2e1a2bf9f",
+          "id": "8d9ad3b5-fb56-4631-9026-9f2e5d2a8c6a"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7612519917552917,
+            "relevance:refine": 0.3163755313115783,
+            "support": 0.8421195434491257,
+            "support:refine": 0.6630272184611342
+          },
+          "exact": 0,
+          "group": "981f233d1cdd6449fc2e47e937659c015f982a4ee19beffb429cf8d03e766a02",
+          "id": "8585784e-3ded-4148-8dfc-59ee158e8596"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5873997345989624,
+            "relevance:refine": 0.8277364631643955,
+            "support": 0.9085717816480205,
+            "support:refine": 0.7018865294862093
+          },
+          "exact": 1,
+          "group": "991da67ad40ea9891dcc57967f8cb415bedcf2e82966ffbd7e2578ccddaa7227",
+          "id": "6ddb5ffc-4468-4649-9480-51a6055038c9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.843970445398703,
+            "relevance:refine": 0.9717469615072284,
+            "support": 0.9775949034240534,
+            "support:refine": 0.8436150406052682
+          },
+          "exact": 1,
+          "group": "928ed32829c40e99f272ff8c35501c9895fb2938912ef788f1efebdca318d44e",
+          "id": "8832e7ee-93f5-4d8a-84f2-478bb19b606b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.18951460294962397,
+            "relevance:refine": 0.21107785686888825,
+            "support": 0.18508384364898112,
+            "support:refine": 0.23545316279927825
+          },
+          "exact": 1,
+          "group": "55b18b60a0dbed125d308cd9b5dd653ac7696db2a49f63163b6b28a8a3dd1862",
+          "id": "e1cf42a1-8eb7-4cb0-9982-d1d30f82fcaf"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8981499707158783,
+            "relevance:refine": 0.9273609787572541,
+            "support": 0.8982306970959197,
+            "support:refine": 0.873578104655448
+          },
+          "exact": 1,
+          "group": "37f2a7276fe90b953bf9b50bedb01283cb1f3c2f28094cc8fe7af92586d0ca38",
+          "id": "874d35dc-2415-43c6-9031-4cb6d7be4d94"
+        },
+        {
+          "evidence": {
+            "relevance": 0.59860605809715,
+            "relevance:refine": 0.8736227911210299,
+            "support": 0.9958164082145213,
+            "support:refine": 0.9417492057642907
+          },
+          "exact": 1,
+          "group": "732100ef7d1f54fd82fdcd096950b132892dada3530e9c86391d05f051a36512",
+          "id": "c98d9916-c123-44c1-8a45-a2b0de89d62c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5978026313549821,
+            "relevance:refine": 0.9186074706063019,
+            "support": 0.9422413347926643,
+            "support:refine": 0.6776679472669159
+          },
+          "exact": 1,
+          "group": "e38234614686f21a6eb50c13aa74e25a461fd2f477f41677a84384678720e7d3",
+          "id": "d68349fb-8231-4b7e-aab6-4bfdb0a4a32f"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7044808946256297,
+            "relevance:refine": 0.8981361438855073,
+            "support": 0.8090479023827057,
+            "support:refine": 0.7661514772880932
+          },
+          "exact": 1,
+          "group": "e83b2bcc9b8373aca193a1ae01d7581c61319589a73770e4c0abd26988d0a4aa",
+          "id": "78d67aa0-cd86-439d-a47d-0a6a6a492400"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4677175896870505,
+            "relevance:refine": 0.7024092417267835,
+            "support": 0.3361709565420685,
+            "support:refine": 0.25564600923456815
+          },
+          "exact": 1,
+          "group": "22d431b76783ff6804dab6e76d945c7a3c19b17a2dd21801ef3880e64447371f",
+          "id": "82fe3ba5-9a06-4f0d-a57d-95b398553f51"
+        },
+        {
+          "evidence": {
+            "relevance": 0.0959782545180912,
+            "relevance:refine": 0.21118153865270856,
+            "support": 0.6480265407081528,
+            "support:refine": 0.3254238911644429
+          },
+          "exact": 1,
+          "group": "edb784697611426f7eff0ab75d84d397aa9b9c3d1210a6d06397223eafa7d25f",
+          "id": "97655b1a-45f8-4400-be58-d1e4bb2b6b85"
+        },
+        {
+          "evidence": {
+            "relevance": 0.1688321437811744,
+            "relevance:refine": 0.15567338495019717,
+            "support": 0.27204832397696127,
+            "support:refine": 0.33106666772201404
+          },
+          "exact": 1,
+          "group": "922919fbd6ed19e6ec7f16efff7444f0dc3394cd34eb2a697070123715722b21",
+          "id": "9c9d4610-7b92-4737-aced-2c94b260e3e6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3190762004359672,
+            "relevance:refine": 0.42018077637749884,
+            "support": 0.9651618664848302,
+            "support:refine": 0.5995786887815873
+          },
+          "exact": 1,
+          "group": "c6c2abd212f56476fe0e63801b1bbb17ce001459bf8f1b519b6efcee97dcf50f",
+          "id": "4aee9d42-48c0-4d0e-865e-7d1cdcbf510b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4648963680756637,
+            "relevance:refine": 0.4939561465256891,
+            "support": 0.4681016771623864,
+            "support:refine": 0.5146859498287273
+          },
+          "exact": 1,
+          "group": "aaaa13f5a0cde5c0ea1703db0be1aa2f6665e780bc5a2edb900ef21e971b2785",
+          "id": "d4a5e5bd-c11c-43d2-894f-9a758417f1e5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.926383279293229,
+            "relevance:refine": 0.984514365213192,
+            "support": 0.9795219472285739,
+            "support:refine": 0.8072795388463689
+          },
+          "exact": 1,
+          "group": "aca2a1e5918180c4e194649e18fa4d3d7ae6dbeb3abb2aa5a3466d3cc1c3eb4f",
+          "id": "dbb6940a-289b-47a9-958c-bf2fd3ddc318"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8000215737978582,
+            "relevance:refine": 0.9969216893830847,
+            "support": 0.9802541828165352,
+            "support:refine": 0.9531612732345678
+          },
+          "exact": 1,
+          "group": "93cc33f7c36acf478cf6626e99d7c55e426ddbe7be9397c84de329a9bb24f190",
+          "id": "cf58c930-8f7a-457e-b078-baaf29d2a5ef"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5988820564452483,
+            "relevance:refine": 0.7907927925463433,
+            "support": 0.9183319552075083,
+            "support:refine": 0.8268759850243823
+          },
+          "exact": 0,
+          "group": "046c26dee957194cbdcf2ebef81bf9ee5c718c0bf4e4a199c616d9bb21bbc52c",
+          "id": "0330296a-fbf5-4f4c-a011-5650a0366d64"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9525741275135176,
+            "relevance:refine": 0.8735527995371412,
+            "support": 0.9810362647845933,
+            "support:refine": 0.8404887298878942
+          },
+          "exact": 1,
+          "group": "1311c21c51dedb04f649d1e9c030e5e6f357f5d30598be97805f0a65e0c20eb5",
+          "id": "520f10a5-cbf5-4331-94ef-0566f8971d0b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.790280595491337,
+            "relevance:refine": 0.9089298563969009,
+            "support": 0.971641626138506,
+            "support:refine": 0.6771528419715036
+          },
+          "exact": 1,
+          "group": "0192da453269645a0a793ee0e6c82c03fce47f51528f26d3c4eb569f4ce9b25a",
+          "id": "bf8dc6ca-7449-4dfa-b6ec-ee483e1f5584"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4648963680756637,
+            "relevance:refine": 0.7908047079458139,
+            "support": 0.9348888896230785,
+            "support:refine": 0.44066887638768226
+          },
+          "exact": 1,
+          "group": "bfe9b7f86e0972cfe8796c19ea2d03759ee44cf1b1040bb203632878b8084dae",
+          "id": "77402b5e-481f-4c7b-8730-2715045ec95b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7462378005089939,
+            "relevance:refine": 0.6764927561480694,
+            "support": 0.6522809670639763,
+            "support:refine": 0.5992661439205842
+          },
+          "exact": 0,
+          "group": "edcb69c15d893c40192b0b7e13bd77db9ce371be9c04a2ef72bdb30a47f51bff",
+          "id": "a505714f-aa61-4fa7-aaed-633d6fcafb76"
+        },
+        {
+          "evidence": {
+            "relevance": 0.858980369314002,
+            "relevance:refine": 0.9826355921920746,
+            "support": 0.9351470680535046,
+            "support:refine": 0.8267614956371729
+          },
+          "exact": 1,
+          "group": "d1c9abf8398c80558637016e821a1a9d3fcd30db14b533d11ec476cb6e43f896",
+          "id": "18562866-e71d-4fb0-89ad-a9a3260d7c5e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6997787809349293,
+            "relevance:refine": 0.4940559723230216,
+            "support": 0.990211887354269,
+            "support:refine": 0.7023413553936663
+          },
+          "exact": 1,
+          "group": "2ccd52bb7cccc1be82c7afb1afe2fa7fff73edb900731bc11a6bb23caded2b8d",
+          "id": "e142bc0a-0824-4d47-a2bc-022df7e681d4"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5061887395662665,
+            "relevance:refine": 0.886506755305114,
+            "support": 0.7704356175222754,
+            "support:refine": 0.3555063353502679
+          },
+          "exact": 1,
+          "group": "2eedd2780f5a76483cab61546a24f1fd933f9dd887d77bcbd9b9db90d08ca0c8",
+          "id": "4e367ec8-1bea-4b79-b50c-ca74e86ae936"
+        },
+        {
+          "evidence": {
+            "relevance": 0.36905712238057153,
+            "relevance:refine": 0.46862628999666,
+            "support": 0.677386792569451,
+            "support:refine": 0.4675880737062901
+          },
+          "exact": 1,
+          "group": "7e353131e901b81d5a47638587b4d5f5ebc16a41d2015ac74d1019f636b671ab",
+          "id": "8deb6fc8-28f4-4750-b89b-e2230c4cca93"
+        },
+        {
+          "evidence": {
+            "relevance": 0.21894977078675498,
+            "relevance:refine": 0.3760017800033028,
+            "support": 0.984514365213192,
+            "support:refine": 0.37540642290880755
+          },
+          "exact": 1,
+          "group": "6a8d89b2efcfa02baace90ee1f8c65ae17d8db9a43d878f6398eb0487da0c051",
+          "id": "d32f3cc5-62cf-48a6-b0b0-dfcb9ad2c821"
+        },
+        {
+          "evidence": {
+            "relevance": 0.25906975411285194,
+            "relevance:refine": 0.18670728153883287,
+            "support": 0.9482481925845196,
+            "support:refine": 0.3648933081291294
+          },
+          "exact": 1,
+          "group": "584d11bdc6cdcc358a9b0a246394f08d6f44673256fba81d685e7f897e0cc0a9",
+          "id": "b42d2e36-d57e-4364-9b21-9b19ec70cbc5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.16243899478950385,
+            "relevance:refine": 0.25993512733894836,
+            "support": 0.4682331064085062,
+            "support:refine": 0.23590373269973702
+          },
+          "exact": 1,
+          "group": "73afab469b8c9f423f5977d097ee891976444e62b2cd57ceae97627ee1d49861",
+          "id": "af6c1a02-bda1-4153-844a-e279392c71ac"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5960608348338614,
+            "relevance:refine": 0.7023497467928734,
+            "support": 0.7484616337218114,
+            "support:refine": 0.5968845975900638
+          },
+          "exact": 0,
+          "group": "0c1533fca8ed653479993c83709516fbaf2cf03ba829076ac9732154c90e6ee4",
+          "id": "1ff61714-cb99-4381-92e3-20684b981148"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7487800954741641,
+            "relevance:refine": 0.8736336684027824,
+            "support": 0.9998929796916085,
+            "support:refine": 0.726090459181165
+          },
+          "exact": 0,
+          "group": "93cfb362137468c9ef7819902d3173638f1326c6aac5b05782424db4fab576c0",
+          "id": "c817ecb0-1480-4c7f-b3fc-58b10f1efcd2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9590548625562294,
+            "relevance:refine": 0.9778364349288448,
+            "support": 0.9717037343542226,
+            "support:refine": 0.9085717816480205
+          },
+          "exact": 1,
+          "group": "18ac741cf788b553babbd06970411cc7bf31bf0444276e5ad16919ebfafd3422",
+          "id": "5d3bb8e9-0dcb-44cb-99c2-a03c2ed49f6f"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9011131524270884,
+            "relevance:refine": 0.9681235230878303,
+            "support": 0.9338292233143606,
+            "support:refine": 0.6507102169799988
+          },
+          "exact": 0,
+          "group": "697f8cc598624c8eb965452babc81d99b2560c97f0da549997e7b840403b2114",
+          "id": "19b8780c-8f03-46b7-af8b-4f4dd8ddfc79"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5180927754852324,
+            "relevance:refine": 0.8442603056376782,
+            "support": 0.677597733092928,
+            "support:refine": 0.747762158677361
+          },
+          "exact": 0,
+          "group": "f8015a0897e13067618997bc2430b28b995274df50707fe6089afbe115c6149f",
+          "id": "7b1c7a2f-fbff-40c2-9902-a08be5b6f450"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4668771619640344,
+            "relevance:refine": 0.6262884217464508,
+            "support": 0.8976578416875047,
+            "support:refine": 0.46323133894027935
+          },
+          "exact": 0,
+          "group": "979a5fb5b1f50fffc464a1ce5e0bda3f45ae9c3c8703a71fbe30c8d891910b98",
+          "id": "1981dc9b-0790-4f77-b115-283e228256b1"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5722431593726724,
+            "relevance:refine": 0.7024082310006683,
+            "support": 0.9540072306463563,
+            "support:refine": 0.7486519769269147
+          },
+          "exact": 1,
+          "group": "3d922f86484f03b1a1d0bfd42dc4908418a08d4f795ed3060312a8e9d33f6c88",
+          "id": "bacc493b-b278-401e-b13a-4c9498ee6c2b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5436068288827854,
+            "relevance:refine": 0.989388277978743,
+            "support": 0.8735706984752095,
+            "support:refine": 0.7699795254712023
+          },
+          "exact": 1,
+          "group": "cbebedc96dd9fc6bc1c85dc15618c9d190064948962c30c0422209667cd434d4",
+          "id": "71335d94-3993-4a43-96b8-43c1a0790ed7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9900260157659148,
+            "relevance:refine": 0.9995823237012643,
+            "support": 0.9996631959507736,
+            "support:refine": 0.9952247524292182
+          },
+          "exact": 1,
+          "group": "cb454e22ceeb5f262489b34016a2d695600861bd5f90e15dfc920005f0851e86",
+          "id": "139e2d59-5964-446b-bbe7-c4bd282a37ab"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4930177560326517,
+            "relevance:refine": 0.7704008121645842,
+            "support": 0.967945425628557,
+            "support:refine": 0.6751148803470403
+          },
+          "exact": 0,
+          "group": "ade37ec4688f70067ec4cd8552c319e3366a02a7807de951cbb73644e40e3247",
+          "id": "304e65de-ac05-40f7-9a3a-11781d420ecb"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6981201236224034,
+            "relevance:refine": 0.9960614407490791,
+            "support": 0.6774667360636548,
+            "support:refine": 0.3756828293328936
+          },
+          "exact": 1,
+          "group": "8859b105f240682cdf2e8da95f0c75eac078b63922dbcd33e16c8edf5b26d43c",
+          "id": "b2993bc0-0776-4558-a955-509fbb64ee86"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4391884849277491,
+            "relevance:refine": 0.9893764761097567,
+            "support": 0.9916418624899371,
+            "support:refine": 0.9767343071556869
+          },
+          "exact": 1,
+          "group": "b47773f0bbe25fe41bdf6112da1371c4088707e250ce76f00c855de165a8158f",
+          "id": "21301338-13ea-4e0d-9087-fff752eb09ae"
+        },
+        {
+          "evidence": {
+            "relevance": 0.21043114278824238,
+            "relevance:refine": 0.20410001116099924,
+            "support": 0.9803161581509741,
+            "support:refine": 0.39596578889741624
+          },
+          "exact": 1,
+          "group": "6bd4f1cc4057e9927a09ddfbf5f2089ecd848604e9def2d76671158f2c6a5649",
+          "id": "129a6b9b-1a52-454d-9375-d915649fe127"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5460581621401225,
+            "relevance:refine": 0.8982398256693277,
+            "support": 0.1919482494726294,
+            "support:refine": 0.6261765332810583
+          },
+          "exact": 1,
+          "group": "e3b8a59d8399233a45d136aac549fe5a7dd6a159051f8f7c7b81a6ce93193a6a",
+          "id": "1cb93982-1dfe-4127-be3e-f99f37d8f004"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8416560773501536,
+            "relevance:refine": 0.9273371333617559,
+            "support": 0.9183319552075083,
+            "support:refine": 0.7853404703424133
+          },
+          "exact": 0,
+          "group": "e0dea1e9c95a176142d3021e44ec67a68dc3021c4d925b14c98ecbeb1b927183",
+          "id": "f5eedbe9-3602-4da6-bc74-477f76483a61"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8275904742339333,
+            "relevance:refine": 0.9681363301307395,
+            "support": 0.8595273162786969,
+            "support:refine": 0.8442091442700292
+          },
+          "exact": 1,
+          "group": "03c0d6e17d1ab78a49b4eef8fe38ab8e2710d0e9072ac68d45f171e46f0e2cbb",
+          "id": "669ddd9d-679a-4f24-8fbc-f1b7433a87ec"
+        },
+        {
+          "evidence": {
+            "relevance": 0.1614719212831543,
+            "relevance:refine": 0.2727745432784389,
+            "support": 0.18169567466347675,
+            "support:refine": 0.28589004962561543
+          },
+          "exact": 1,
+          "group": "5cce97dd7b19ca00f53de48dfc435aa5bdb3d48f21ed574b63dfffbceec6e622",
+          "id": "efb09ff9-c974-4a63-8858-13b6e7d8acaf"
+        },
+        {
+          "evidence": {
+            "relevance": 0.519042684594738,
+            "relevance:refine": 0.4686880619047245,
+            "support": 0.9080682329619466,
+            "support:refine": 0.5716143041828652
+          },
+          "exact": 1,
+          "group": "22628f9938c018fb38238216945a8dcfe88335628f0a3c465cca556bed27d392",
+          "id": "3193c07f-38c5-4237-af92-42ceaf30953c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8401042652651058,
+            "relevance:refine": 0.7480061640453307,
+            "support": 0.9561545331232946,
+            "support:refine": 0.8378953939626811
+          },
+          "exact": 0,
+          "group": "1e721c1fd4791eb0c350606f2841e639e21b9e49af5644168126c47f88ebe042",
+          "id": "51c3c8d3-c846-4af9-a163-cabd4c49688c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7087050408387374,
+            "relevance:refine": 0.7703632015204948,
+            "support": 0.7895507227410861,
+            "support:refine": 0.493436745749366
+          },
+          "exact": 0,
+          "group": "6c278b65037dbbaa1873c72f01ba2755c364d19d4ec03c4af9143d7e38ddff95",
+          "id": "329f3969-fdd8-41f2-bedc-870c43880f3b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.41975843427594195,
+            "relevance:refine": 0.9423447819934742,
+            "support": 0.9967992300036184,
+            "support:refine": 0.4683780835864724
+          },
+          "exact": 1,
+          "group": "705c76b5b0bb36e62eb4fb8aa92fb5fa01608e5e984306ee9a4ca55c3d52b2b4",
+          "id": "31d85410-4611-47ec-8b52-c85cf357b810"
+        },
+        {
+          "evidence": {
+            "relevance": 0.174515988589796,
+            "relevance:refine": 0.2728126862493666,
+            "support": 0.599728781420419,
+            "support:refine": 0.37572031700095876
+          },
+          "exact": 0,
+          "group": "c9d4aeaf6760dd7d4da8c37db527be51af20738381fb351f3cc51bbf09c354bb",
+          "id": "58ac8a91-a737-428f-b587-270930208c55"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9543617694717214,
+            "relevance:refine": 0.9955416323367675,
+            "support": 0.974957224620389,
+            "support:refine": 0.9845560610540641
+          },
+          "exact": 1,
+          "group": "69000b75ae137a854b213e52c9028b84bee16b93a3c2ceddee11d244273afaa9",
+          "id": "9c1d93c7-ea42-4245-9860-65c6063fd759"
+        },
+        {
+          "evidence": {
+            "relevance": 0.95259684385965,
+            "relevance:refine": 0.9749758576532496,
+            "support": 0.9678198192394365,
+            "support:refine": 0.9587550214274663
+          },
+          "exact": 0,
+          "group": "e866e16f7edc2127597119aa312c2c96ae955f1add9dee44af65fa88b9d1a37e",
+          "id": "78614451-76fd-4cc6-a8dd-18a0b624595d"
+        },
+        {
+          "evidence": {
+            "relevance": 0.789697205108424,
+            "relevance:refine": 0.9186119604966507,
+            "support": 0.9916215829963704,
+            "support:refine": 0.747615676310023
+          },
+          "exact": 1,
+          "group": "644c69aaf9e074b37cbc9fc93d0706d6bf55f107d321134e77f74a343668caa2",
+          "id": "1d83e356-5cec-43b0-a4ad-374349c5a607"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9326169774006677,
+            "relevance:refine": 0.9487121204328951,
+            "support": 0.9864163955076678,
+            "support:refine": 0.9351332412231337
+          },
+          "exact": 1,
+          "group": "4f768d6f3460dd0164c701b1a3536031136d05597658d0be08fb406e696fcd2f",
+          "id": "c04bad13-73b7-45cc-8285-a9f8e5da02c9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8713043149697992,
+            "relevance:refine": 0.9543791664768364,
+            "support": 0.959299648103567,
+            "support:refine": 0.8552837503770129
+          },
+          "exact": 1,
+          "group": "ca6e480b4810f463c311d59f36428b05ad51a3d7d322be06a93301305e6a3eb3",
+          "id": "e2dcadac-7478-48ac-aa19-16963a4c8ae5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.38646561678288127,
+            "relevance:refine": 0.33653216400599345,
+            "support": 0.5464510127131407,
+            "support:refine": 0.46744159133895213
+          },
+          "exact": 1,
+          "group": "542b22fb003e1c8ad389941a68918992c6c77eadba96df7a659e6d8a899432e0",
+          "id": "158f40c1-b136-4689-b68e-00986ce2bd6c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3355529184687852,
+            "relevance:refine": 0.33652788599600786,
+            "support": 0.9950797752512519,
+            "support:refine": 0.6739475328847809
+          },
+          "exact": 1,
+          "group": "05280162719738d18ba807865ebfac6034be5ee813603a8f7897d7e3c0955e18",
+          "id": "403f5e47-acc2-4c1f-a387-11301e3d5bd6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3543836120269988,
+            "relevance:refine": 0.3759884068906305,
+            "support": 0.7485097127314047,
+            "support:refine": 0.49314727201341213
+          },
+          "exact": 1,
+          "group": "b231086e7de9d3e7b387c7f68da00ad4bdaf200eef00bce16d19b8e338eab6fb",
+          "id": "fd8777a6-3e2b-450a-bf76-4ad619d35149"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5689306279110191,
+            "relevance:refine": 0.873599995167752,
+            "support": 0.8269771712298655,
+            "support:refine": 0.8072795388463689
+          },
+          "exact": 1,
+          "group": "15434988b72bd94bc8e2c4eb084c7f5338b99088953450fb27322c325321d0b8",
+          "id": "f3dd1c62-55bd-4043-906a-a2df6ee5079e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.20239612597702117,
+            "relevance:refine": 0.25992461215338036,
+            "support": 0.9078242275939767,
+            "support:refine": 0.417650685724662
+          },
+          "exact": 1,
+          "group": "f03afcf08689bdf919b89930feeccf3178b77208eb8d2840e7ec06cc8f3db4e7",
+          "id": "4979bf58-b396-4832-ae1e-72f18d683d76"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5377849465194413,
+            "relevance:refine": 0.9749799454411574,
+            "support": 0.8862588456177928,
+            "support:refine": 0.963095726828387
+          },
+          "exact": 1,
+          "group": "249059a3a5c4473e16d186e4570221e5bfcbb079daaa77884bcc9510349cc077",
+          "id": "9209ac71-f4b6-4e7e-963c-b3ca55593843"
+        },
+        {
+          "evidence": {
+            "relevance": 0.748407191379577,
+            "relevance:refine": 0.7024031273017308,
+            "support": 0.8595133735474828,
+            "support:refine": 0.8266319796564124
+          },
+          "exact": 1,
+          "group": "7c49cb9625d01baa7290848751f6e05ba830c7da77aec925f915cbab8974f0e8",
+          "id": "5312aba4-44d6-4a34-a5d9-82b39447d7c9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.17807805409583632,
+            "relevance:refine": 0.19772410238101834,
+            "support": 0.37513682482068106,
+            "support:refine": 0.37394291034320554
+          },
+          "exact": 1,
+          "group": "7000dc6af46bcf26e52a561dd7588f46370aa1aad9064aabeedb7ec49b6ca103",
+          "id": "7a4c911d-8558-4cd2-ab98-c843a4bf1d8a"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6962491956012072,
+            "relevance:refine": 0.5732218212005137,
+            "support": 0.7023694584988944,
+            "support:refine": 0.6261002438962622
+          },
+          "exact": 1,
+          "group": "4cba2d80171c3fcb2014586cffe45d17c801309eda7260e62c2bf9d9145f66e9",
+          "id": "ef6bfedd-a920-46b5-95be-5a4da9c37987"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6962491956012072,
+            "relevance:refine": 0.7704008121645842,
+            "support": 0.7482757621334573,
+            "support:refine": 0.7008037998942495
+          },
+          "exact": 1,
+          "group": "bc8cce40f594b66654aad079a3c55c94300ee1b3b2c9b35a6cdf443f668d094b",
+          "id": "bf7ab2e0-fd89-4704-8b85-13240329d10e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8065486002840172,
+            "relevance:refine": 0.9640737136850164,
+            "support": 0.9777948575764781,
+            "support:refine": 0.9185803620413803
+          },
+          "exact": 1,
+          "group": "8fe7091d4be5b9ae3dd7fada593521f146741d687d637df2a50032708bc1431a",
+          "id": "1be66f33-6ee8-4a19-9529-475df2d38036"
+        },
+        {
+          "evidence": {
+            "relevance": 0.16013771669022017,
+            "relevance:refine": 0.1902086289788651,
+            "support": 0.3108842319605232,
+            "support:refine": 0.17039458261586576
+          },
+          "exact": 1,
+          "group": "158350fe53d38b07f8831531ac65eb251a3f59768d823336b9c4fba130a04f52",
+          "id": "ae498b54-d818-4dde-b290-bf730eb60883"
+        },
+        {
+          "evidence": {
+            "relevance": 0.24272626927012658,
+            "relevance:refine": 0.1557754407934676,
+            "support": 0.3730248765782872,
+            "support:refine": 0.854110031091895
+          },
+          "exact": 0,
+          "group": "76f9ba20fabf9d2a80ae8fcbc2da374376216122301bfa385639701f3b2d1927",
+          "id": "13754c27-f5a1-446d-be78-2780b24e28e9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8286656201290686,
+            "relevance:refine": 0.8098096294992058,
+            "support": 0.9179390627460082,
+            "support:refine": 0.6997787809349293
+          },
+          "exact": 1,
+          "group": "3e4fcfc4f716bc0d6e8e7bcc7ba1829196b590593c23ddadfae8abaabdd9620e",
+          "id": "b768020e-cc5b-435e-9d9b-fe6666ff62fe"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7889862933661683,
+            "relevance:refine": 0.6523051436269649,
+            "support": 0.7701245026491685,
+            "support:refine": 0.4194190492609988
+          },
+          "exact": 1,
+          "group": "5b92a51c432bd44aba6780d9361793230135be27bb5e59b0e375b2e94d0a3db2",
+          "id": "7142b5bf-837d-431f-a7fc-a5d23b437ee9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6151851163033775,
+            "relevance:refine": 0.5465034805087181,
+            "support": 0.6256192327137068,
+            "support:refine": 0.6722825037493966
+          },
+          "exact": 1,
+          "group": "ccb0a35c81f5e0c243a2c9408c3d1c1d9041916585e6347e78edf1a9563074bb",
+          "id": "f1527dc0-1b77-4dae-abac-a7815a7320d7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7243413311485394,
+            "relevance:refine": 0.9803869847524117,
+            "support": 0.677386792569451,
+            "support:refine": 0.916793545917005
+          },
+          "exact": 1,
+          "group": "5b5de2c86e8b353e4a6af467e6ae55abe3d5b57eb146ae5688ebadd52f0c7c80",
+          "id": "702ad636-8f47-4d5a-af8c-f6d4036070c2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.843970445398703,
+            "relevance:refine": 0.9749789435644793,
+            "support": 0.9485415503753408,
+            "support:refine": 0.8275475959257153
+          },
+          "exact": 1,
+          "group": "8deb88eb933717acc9876500da6102e13c12743bc1a1c50a66633a6beb9e3add",
+          "id": "3e8875c2-ba38-436d-a302-4e639a2e0317"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3603780040632592,
+            "relevance:refine": 0.3365032726071823,
+            "support": 0.8587107712258756,
+            "support:refine": 0.396153015851789
+          },
+          "exact": 1,
+          "group": "d9263e964ce4ff83f2e6428068ca6423cf782cbbb51198c848daf0e8502a7c07",
+          "id": "d07b41cc-0c99-4c6a-b7d8-53c0efa40c6b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.49251841682360475,
+            "relevance:refine": 0.3021525055061009,
+            "support": 0.7487005491703983,
+            "support:refine": 0.8964333264891527
+          },
+          "exact": 1,
+          "group": "f3c0518d73f70ef88b6e302b6982652dbbd219828369192bce93ddc11c90b853",
+          "id": "6ad104cd-b4ef-4c9e-a96a-d026c4d0a109"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5993359308474008,
+            "relevance:refine": 0.7488682613008482,
+            "support": 0.8276606884079211,
+            "support:refine": 0.6261765332810583
+          },
+          "exact": 1,
+          "group": "78fec29b8ff48c720959408715fccc19084bd0f842fb06956c2d5d8be8fea59f",
+          "id": "11591ee4-8eff-4a70-a6f7-ab603338122b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.22778336046694947,
+            "relevance:refine": 0.5201518001524983,
+            "support": 0.7261062567606106,
+            "support:refine": 0.22766120053919564
+          },
+          "exact": 0,
+          "group": "d130a7e85730ffdb538ecba5bebf661bcc28bc5b866cf884666b71c9d41e62c2",
+          "id": "c31a34c0-9e8e-433d-88f1-062c59d20c70"
+        }
+      ],
+      "seed": 29
+    },
+    {
+      "rows": [
+        {
+          "evidence": {
+            "relevance": 0.2617036210799264,
+            "relevance:refine": 0.20404567290757186,
+            "support": 0.3172831948727375,
+            "support:refine": 0.24882951339187925
+          },
+          "exact": 1,
+          "group": "bbcc8f9085517195f2b303c1216e46ec97bc35437065633cf9f1ab9754a89f66",
+          "id": "60b82102-a797-498c-98be-2b87f0f7cdca"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9960317163282744,
+            "relevance:refine": 0.8982529997493771,
+            "support": 0.9998946207244575,
+            "support:refine": 0.7704356175222754
+          },
+          "exact": 0,
+          "group": "f47b98de2678d2e6dd239ac310a7573638ecc2fef046812e2d7c81de2ad0642e",
+          "id": "c785c56f-92a7-416d-93fb-e1fb7e2dbcc9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.20487203637687817,
+            "relevance:refine": 0.7271908104121956,
+            "support": 0.812117166449185,
+            "support:refine": 0.3400152790048847
+          },
+          "exact": 1,
+          "group": "e2d23ec95615385cccefa24b26b5435a1999420fd57bff8372660982db1c4599",
+          "id": "662b13d2-587a-475b-9197-bc90109e9ada"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2432579317693126,
+            "relevance:refine": 0.6776449709998772,
+            "support": 0.9897564128948236,
+            "support:refine": 0.15796399352382456
+          },
+          "exact": 1,
+          "group": "94c3347d6d40cfa81bdc7c6ae8f5891349e7b6ffdabbacab1e3d2633ae2559b6",
+          "id": "be384560-af4b-4cb6-acfe-d9aca7700d9c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8263198674017384,
+            "relevance:refine": 0.9543836599840253,
+            "support": 0.9970428698388475,
+            "support:refine": 0.8974894298048615
+          },
+          "exact": 1,
+          "group": "1985ab009ca78ff51b8a60e3b8b0ecfee554bd431b73651fef924e3b62c1fd4b",
+          "id": "0b065274-1800-4ced-a20c-e9b699266ea6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2863439240277679,
+            "relevance:refine": 0.302148001456466,
+            "support": 0.3021227810852963,
+            "support:refine": 0.28306882801422856
+          },
+          "exact": 1,
+          "group": "a1ad9356ad6eb1ef2ce5a2a823ea9410d029ecf6fbb9aec29be4d9a91299c9ea",
+          "id": "c150af00-4fc9-48f6-85cf-5f83f2f7c97d"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9947055871623149,
+            "relevance:refine": 0.9778435933760189,
+            "support": 0.9964876992039525,
+            "support:refine": 0.9539527883041219
+          },
+          "exact": 1,
+          "group": "b1fb0ae38152186809a0aed5ce80c48348b2b8a34e479162eb649688748f1d35",
+          "id": "28e19388-8308-4c47-b631-a31f003da6c2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.42024645476795963,
+            "relevance:refine": 0.8865076831563945,
+            "support": 0.7907959054438215,
+            "support:refine": 0.37598653318128744
+          },
+          "exact": 0,
+          "group": "74029fdd22df17d802fb7e1007a3c4a8608321b53dc6d2acda1e01651bca6009",
+          "id": "8e156221-de64-44df-b35a-7cd333a179dc"
+        },
+        {
+          "evidence": {
+            "relevance": 0.17939312670230523,
+            "relevance:refine": 0.21906724355940005,
+            "support": 0.37458070719803715,
+            "support:refine": 0.25941241509837404
+          },
+          "exact": 0,
+          "group": "6b7c2e1e6f8dc9a26b8a986ae36b3fca5ee6c36d6bb3fbb167ce74a23a3d9c82",
+          "id": "564db07f-95c3-41b9-806c-5f39c5e51edf"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9733714265468307,
+            "relevance:refine": 0.9749694660912751,
+            "support": 0.982283158047684,
+            "support:refine": 0.9741147711238475
+          },
+          "exact": 1,
+          "group": "8585a9aed2312b4ee06f2579e7c6320421487f36f1b21fbcbd7132493c12a92c",
+          "id": "3ef49a77-0c27-42b2-9563-f7ba30ba2e11"
+        },
+        {
+          "evidence": {
+            "relevance": 0.33447349337851906,
+            "relevance:refine": 0.5998586430879751,
+            "support": 0.6521680507665665,
+            "support:refine": 0.8589013709446532
+          },
+          "exact": 1,
+          "group": "00f02d5d895989985d7c0720e6ee983eeb542303703f285f65e81ad3ea3fc07c",
+          "id": "083c5417-74d0-4d2c-b1b3-41a6ccdcf8ac"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9314496299384084,
+            "relevance:refine": 0.9640578014411527,
+            "support": 0.9713972745384507,
+            "support:refine": 0.9262537633124686
+          },
+          "exact": 1,
+          "group": "9ec4e49226de158ddd5975f9ec224cea89777a33f41745a1a32e5067a9a734d9",
+          "id": "aa2930f0-7ea8-4987-b20e-43ae41a3d805"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5458199633306625,
+            "relevance:refine": 0.7261613584485552,
+            "support": 0.9486210966791067,
+            "support:refine": 0.4196096489797765
+          },
+          "exact": 1,
+          "group": "94a6c5ae1303ceef243a7ba4b7e664cfd1039341e2cf7c1bee5cdfe24a799f03",
+          "id": "5f91c123-936b-4e42-ba4c-ee53aec844e2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9177484630272306,
+            "relevance:refine": 0.9640706943556095,
+            "support": 0.9484637561506699,
+            "support:refine": 0.9481865502652165
+          },
+          "exact": 1,
+          "group": "c872371025b16c69375c6b5f1e65da3e050fe2a6832b2504b2515b3b3b03556f",
+          "id": "a20a2229-3c8d-4ccc-af06-e6e02e553d95"
+        },
+        {
+          "evidence": {
+            "relevance": 0.38975405293957477,
+            "relevance:refine": 0.3974938368579718,
+            "support": 0.9343853409370045,
+            "support:refine": 0.5422917562763166
+          },
+          "exact": 1,
+          "group": "ddca0efa0afe3b071f6c5c8205405968427d95e35c91ea0aab9516fd8f68d375",
+          "id": "5888728a-771e-4220-9aea-ab5258642531"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5968845975900638,
+            "relevance:refine": 0.9185101901437306,
+            "support": 0.8593273621262723,
+            "support:refine": 0.805620881533843
+          },
+          "exact": 1,
+          "group": "fee7e36e6b96530a532f29f73edbcb95efef020a821b50a78794839d476cf25b",
+          "id": "8fb1c455-40ff-44ed-bca4-cc3eb241b2fd"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6739475328847809,
+            "relevance:refine": 0.8098753078896666,
+            "support": 0.9588444349407608,
+            "support:refine": 0.6689494132776391
+          },
+          "exact": 1,
+          "group": "701faea5ad684dc397a31d91ace9f0a576dfaa28d3c23c78fd8634379e937d90",
+          "id": "604e2e58-bc7e-43b0-b59f-281be3a321b7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5192866899627079,
+            "relevance:refine": 0.5201519208724428,
+            "support": 0.5465461826321402,
+            "support:refine": 0.419175043893029
+          },
+          "exact": 1,
+          "group": "e7c91f1855d9c41777ea09df5e22ef62e799056fef65c7ec40ddbf6d4452931d",
+          "id": "94611fd3-eb08-410b-97f8-f94aa61a4cd8"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7700820468230298,
+            "relevance:refine": 0.8864969496848237,
+            "support": 0.9541683518702722,
+            "support:refine": 0.8092385021014834
+          },
+          "exact": 1,
+          "group": "f0081cfa47618c9244c7119e87e12386cc139980b673e97dea668f1435475b49",
+          "id": "4ef8bcce-ce47-4231-8c55-0e9201d81135"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6248725153722852,
+            "relevance:refine": 0.6523177339976474,
+            "support": 0.7259906333838324,
+            "support:refine": 0.927114359580835
+          },
+          "exact": 1,
+          "group": "19f9657028e9048380cd3052119de6d070dd7a90665fd65058b99d46eacfae4f",
+          "id": "b8f342f7-e198-4a08-bde4-88a003cbc52c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2358122991202858,
+            "relevance:refine": 0.5309599563677575,
+            "support": 0.9348888959992658,
+            "support:refine": 0.1505503145178188
+          },
+          "exact": 1,
+          "group": "dc4a16062870d969369eb849bfc0559b68d113cfdc8e1db28a130bbfc929a8da",
+          "id": "9f2a5cb8-b8a1-4ca2-908c-9f870887cf85"
+        },
+        {
+          "evidence": {
+            "relevance": 0.14475056310416934,
+            "relevance:refine": 0.1869008333385665,
+            "support": 0.3968103196799162,
+            "support:refine": 0.26901142677288187
+          },
+          "exact": 1,
+          "group": "6ebdd1e43ed254fb6ae36625ed7fafe12c7e80172ff3ef49cc0c6ecbbaf96358",
+          "id": "39c28647-b4c6-4200-b538-5931caf43c64"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6499897803732124,
+            "relevance:refine": 0.8098837671338935,
+            "support": 0.8590501562408187,
+            "support:refine": 0.8097195132840388
+          },
+          "exact": 1,
+          "group": "d5cb77da167cb1561598a51df58a467e958d0c0e60402e2cbdb2399b07b16b27",
+          "id": "2f21ec77-3091-4a96-9eac-465cf661b763"
+        },
+        {
+          "evidence": {
+            "relevance": 0.20487203855910271,
+            "relevance:refine": 0.16885993631675497,
+            "support": 0.43883784409582005,
+            "support:refine": 0.49360114641556463
+          },
+          "exact": 0,
+          "group": "70526b9115e265d4aaf839289df27be42512bc9096f3a36151a78b54e595dded",
+          "id": "2d24ae84-d765-4c59-a43f-57172a4d76c0"
+        },
+        {
+          "evidence": {
+            "relevance": 0.35134707891344386,
+            "relevance:refine": 0.8442893027644288,
+            "support": 0.7487800954741641,
+            "support:refine": 0.7252962482587648
+          },
+          "exact": 1,
+          "group": "2f675f1996b2ca1e0bd27bb7dbebbf7e5972608a128a78b2d61325ed3feea794",
+          "id": "719f4738-2e63-4a58-af9b-f26ed656adc3"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7014326550840568,
+            "relevance:refine": 0.5998497814873092,
+            "support": 0.7906128213777268,
+            "support:refine": 0.7249057605234571
+          },
+          "exact": 1,
+          "group": "8c3143e175a6558850b8143fd185e6fc4b49f31e543aa274c54d98233a0f533a",
+          "id": "067847d6-2b7b-413c-b7f0-dbf35dd96666"
+        },
+        {
+          "evidence": {
+            "relevance": 0.152787805966068,
+            "relevance:refine": 0.16179476748148108,
+            "support": 0.17048601793030188,
+            "support:refine": 0.19715596196561658
+          },
+          "exact": 1,
+          "group": "921a8357b3c5caa770ef59e9b2954173b50da0f508312b677d83ebf9baa05953",
+          "id": "db58e2a1-fc29-4543-a7a9-ee53bbbc75e2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3717098039718183,
+            "relevance:refine": 0.3186335234177815,
+            "support": 0.24766639441905025,
+            "support:refine": 0.28070659014276583
+          },
+          "exact": 1,
+          "group": "8633f71e9bb8757ef41c9d47815ef69734af4fb77009b5ab061674f8af7a2eaf",
+          "id": "bb71a03c-d8e9-432f-b4fb-52724c754bd6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6763271262607332,
+            "relevance:refine": 0.8595654661933032,
+            "support": 0.7906128213777268,
+            "support:refine": 0.6994351962288723
+          },
+          "exact": 0,
+          "group": "349e4723dfcf4f28776eca99e27d7497b81eaa12e72f9b44456d3519ee11a988",
+          "id": "849e3cd1-3512-4a04-a8ba-30ffae655ecb"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6994351962288723,
+            "relevance:refine": 0.7261236537657256,
+            "support": 0.7021306366515438,
+            "support:refine": 0.8569424076895388
+          },
+          "exact": 0,
+          "group": "88a69a76271d9de6f11b1962bb88499765e18700436816d7d3c624dee87e0800",
+          "id": "709d91e9-5e81-4e98-a299-525790dcebd5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6253141436077198,
+            "relevance:refine": 0.726161529111127,
+            "support": 0.7904872149886063,
+            "support:refine": 0.7250522428907951
+          },
+          "exact": 0,
+          "group": "9ac53647b04794176ab2ed4ec487c99d0105ab28a91bc840641445cdaf8c1e0f",
+          "id": "a233dfbd-d4d2-40e9-ab3a-73e4d3f76df4"
+        },
+        {
+          "evidence": {
+            "relevance": 0.648954259458327,
+            "relevance:refine": 0.8442409859393118,
+            "support": 0.9267673667685649,
+            "support:refine": 0.5968845975900638
+          },
+          "exact": 0,
+          "group": "830b82fa02b4376c8b4de96275f1f94474efef5231b2383b1754374b80b643a4",
+          "id": "fa3c5a16-297a-4556-b4cb-f24f02c02560"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3166453980179059,
+            "relevance:refine": 0.37599730296069434,
+            "support": 0.9961638193467119,
+            "support:refine": 0.23625658954144596
+          },
+          "exact": 1,
+          "group": "de1232f75a3beaaf136eb3526edf6aaeafc58d9b62c90d4e92f600b5af00c1ce",
+          "id": "3328887d-5a8e-4729-9e1c-c40c0096bb6c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.15734100420210462,
+            "relevance:refine": 0.17829302670567915,
+            "support": 0.4201929806898322,
+            "support:refine": 0.27170313240350824
+          },
+          "exact": 0,
+          "group": "bf06305b1a700b0efeb36f5763ef4e4796edee26d3b3648234a68b0045f267db",
+          "id": "beac5866-5ade-4607-a233-41d47960396b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.49376531008669544,
+            "relevance:refine": 0.677746128303139,
+            "support": 0.7261321130099526,
+            "support:refine": 0.5461198044594257
+          },
+          "exact": 1,
+          "group": "bea8f397f0fb262474d3acf2619bc01a37f100b6e281834849d17113adeff8a3",
+          "id": "5baadd60-9317-4c60-876e-65ed50d3752b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9071133158517211,
+            "relevance:refine": 0.9640617982855457,
+            "support": 0.9988198703857164,
+            "support:refine": 0.8261326404473656
+          },
+          "exact": 0,
+          "group": "83bc988ca60f910d2428d1e3c79488fe270ab358c750ff5fec93061cde614ca9",
+          "id": "36b46a3e-9f2a-4dc8-b48a-4274b1778845"
+        },
+        {
+          "evidence": {
+            "relevance": 0.25730466654709405,
+            "relevance:refine": 0.15371230385512313,
+            "support": 0.6507102169799988,
+            "support:refine": 0.1358675452875071
+          },
+          "exact": 0,
+          "group": "984ac146d6fa67a66e84b64eeba1cb674db54d3a33558122b6b13d2643855fd4",
+          "id": "f056a7c0-d67b-47c0-90c1-5e82a492d396"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9711790721114265,
+            "relevance:refine": 0.9717542039923901,
+            "support": 0.9973270831505419,
+            "support:refine": 0.8715741816761268
+          },
+          "exact": 1,
+          "group": "4d186135f91048d4f1a97e08ac87dc703a75c99f278395e71e3553413c6040ca",
+          "id": "0c5d2576-e0bf-4f9b-aa60-bba6de609c40"
+        },
+        {
+          "evidence": {
+            "relevance": 0.07309419253874569,
+            "relevance:refine": 0.11352862861348023,
+            "support": 0.32071292858930384,
+            "support:refine": 0.21863780340194167
+          },
+          "exact": 1,
+          "group": "a2095d75e4c39deaeef3930c187e3fd5c90b9ec4e635ed4d90a17fb737be7753",
+          "id": "5690e5fe-8803-4381-9a81-cd6e8c9a2500"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9543134880863756,
+            "relevance:refine": 0.9965252488796135,
+            "support": 0.99604499678844,
+            "support:refine": 0.9826220628581516
+          },
+          "exact": 1,
+          "group": "acc836525324d17b33c0ee021b0673312ca4da492ebd061d5bb49b714bf21358",
+          "id": "0ffc7530-ae96-4a3d-9fdc-9573b3128a41"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5920414652975995,
+            "relevance:refine": 0.8981824545217784,
+            "support": 0.8268759850243823,
+            "support:refine": 0.6242347185174536
+          },
+          "exact": 1,
+          "group": "baef4b116ed0c508b651f7fbdee63b632241fef8c219560eb52bc9d561310bef",
+          "id": "a5789650-4927-494c-99d6-ec74edbb8fd1"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3757534157210777,
+            "relevance:refine": 0.7024111193880789,
+            "support": 0.9182520117133045,
+            "support:refine": 0.6522274929858489
+          },
+          "exact": 1,
+          "group": "eb7674df24a73f06755249e78c5b03eab239e1e3cd82c8a02cdf55d624201fa3",
+          "id": "cb5ffcd2-5038-478a-a224-0ddae60c8a8e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7751823791822599,
+            "relevance:refine": 0.9087140458435305,
+            "support": 0.8952762953569844,
+            "support:refine": 0.7162699196739173
+          },
+          "exact": 1,
+          "group": "b071c04fdeb9b8e98bff3c663c79d71a7109fd29fc9006376c3892abfc723e2d",
+          "id": "60e4c23e-f9f0-4829-b6aa-6ea461fa86a9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5195562880508344,
+            "relevance:refine": 0.7024076226112794,
+            "support": 0.7703811004585632,
+            "support:refine": 0.5995800380127354
+          },
+          "exact": 1,
+          "group": "afa4fe97d12ce6c2af8cd70acbcc3253dec01d9eb414d562d06da7ed649dcf4a",
+          "id": "cafa601e-8b20-4768-87c7-2312949ecfad"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9925608682704732,
+            "relevance:refine": 0.964074191132409,
+            "support": 0.99755359947211,
+            "support:refine": 0.9915798871554984
+          },
+          "exact": 1,
+          "group": "f014cc554f25e2325e40d424664f0253c325baca23cf34270f75ef9894527ecb",
+          "id": "cca9182a-1978-4908-a55b-40b539dee67b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3007347644485026,
+            "relevance:refine": 0.33652950511151203,
+            "support": 0.9746982633041252,
+            "support:refine": 0.37458070719803715
+          },
+          "exact": 1,
+          "group": "d9249e8699a2b647101f8954658053899f0c4517dacf554a62aae1842472f203",
+          "id": "3c34e34a-63ba-4cc9-8be1-e2076c880832"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7241023337812893,
+            "relevance:refine": 0.8442760229564399,
+            "support": 0.8734139090351862,
+            "support:refine": 0.7889862933661683
+          },
+          "exact": 0,
+          "group": "f0c11af02ff8218b047facf2a51a26c118ec0edf39a43b8b99c11a8717c92ce7",
+          "id": "851825a4-60e4-46c9-80c6-e857e7a160e5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.29433580153628836,
+            "relevance:refine": 0.2727694517991064,
+            "support": 0.9794074578413646,
+            "support:refine": 0.5188962022274002
+          },
+          "exact": 1,
+          "group": "2e8937456c136ee782309b9beccd8cf6fdb42c28d8b7267c91f150cc38027042",
+          "id": "5107aa1f-c384-4305-bfa9-b5673574db20"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8826294695404592,
+            "relevance:refine": 0.9486694792779016,
+            "support": 0.8860432820516424,
+            "support:refine": 0.9399133346445353
+          },
+          "exact": 0,
+          "group": "7f203a7b6c5e3b1c235980b44f811395bab39b05409f1ce1789fec8effedd3a8",
+          "id": "025dce01-1c4c-4641-9d1e-0c55272d04e9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8831429526187076,
+            "relevance:refine": 0.8864969496848237,
+            "support": 0.9891067326351829,
+            "support:refine": 0.789697205108424
+          },
+          "exact": 1,
+          "group": "cf1db62dc74dc5323ecd60411d71b85d25a6da93ba6fcf66c77a255da84e5e74",
+          "id": "e46622d3-1fbe-416c-a862-6980b8f87ed2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9170051184502138,
+            "relevance:refine": 0.7908009992279156,
+            "support": 0.9948368965480474,
+            "support:refine": 0.8594252604354266
+          },
+          "exact": 1,
+          "group": "f2a72a96ea650b4d696c1e24c2e4725697d8b16a44e364eeaa6911a48b842746",
+          "id": "d9ce31e5-f671-4d3c-8f9c-02ebe634dd90"
+        },
+        {
+          "evidence": {
+            "relevance": 0.897578843318156,
+            "relevance:refine": 0.8595667540563402,
+            "support": 0.9272300042683996,
+            "support:refine": 0.9183319552075083
+          },
+          "exact": 1,
+          "group": "30fdd598fd46c3b4b4046908f59a54216a21dbfaf3d9c71194d85d0c07ee25f3",
+          "id": "cc759ac1-211a-4acc-806f-81b3902f63df"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8426810963094737,
+            "relevance:refine": 0.9826433604552283,
+            "support": 0.898220142613528,
+            "support:refine": 0.9341413355690348
+          },
+          "exact": 1,
+          "group": "e2a31349c47ab2dadfe1e6037d2279fe599852fd4f62d40ae600f030b527379c",
+          "id": "c9723146-b2ce-4cad-830b-1f46dfa58c03"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8702687940549138,
+            "relevance:refine": 0.9352127464439653,
+            "support": 0.8973882435993782,
+            "support:refine": 0.7882325487495706
+          },
+          "exact": 1,
+          "group": "043f3f0ea440eadc38d8f4e9e4766b3c9ce78cce70b5bd77618dd4dc6c38ce00",
+          "id": "becd402e-3133-48c4-82a0-b8409a8ee740"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8579674266488588,
+            "relevance:refine": 0.9905988711743299,
+            "support": 0.9747605840054314,
+            "support:refine": 0.842230526409015
+          },
+          "exact": 1,
+          "group": "a086ea5cb50604b0a3cec5d9b4a07c1e2faa8b260431d337b967b22703c8680d",
+          "id": "94448176-beeb-41ed-b93b-e530bad66563"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8029681999425963,
+            "relevance:refine": 0.8982379519599846,
+            "support": 0.8731074811685454,
+            "support:refine": 0.7887472959989182
+          },
+          "exact": 1,
+          "group": "559475c28a4dfd2133b2b2997d6e34d01ce69d7bef25a991f60fad2611658564",
+          "id": "0ae3f382-aeaa-44b5-85da-fe10d3580360"
+        },
+        {
+          "evidence": {
+            "relevance": 0.49287127366531375,
+            "relevance:refine": 0.6777191086345649,
+            "support": 0.5731315801887152,
+            "support:refine": 0.5183317728524823
+          },
+          "exact": 0,
+          "group": "6066f0122c6f84ee0aa4b1814bc45db1dd98e40dd00e237382c3b11529fba999",
+          "id": "0e742066-5357-41ec-b0be-f49483223443"
+        },
+        {
+          "evidence": {
+            "relevance": 0.312552971804012,
+            "relevance:refine": 0.5006801840019381,
+            "support": 0.834398112301643,
+            "support:refine": 0.44292417311840104
+          },
+          "exact": 1,
+          "group": "9e69c024c95ae535561689820be508acb1e06ee50c9d099d4c186fed7a3c5b85",
+          "id": "4f31acf1-cbef-443f-a674-e07c90a91363"
+        },
+        {
+          "evidence": {
+            "relevance": 0.41902856152569107,
+            "relevance:refine": 0.5998525286629223,
+            "support": 0.8095939068949183,
+            "support:refine": 0.54560428773797
+          },
+          "exact": 1,
+          "group": "e351f55b4e0fd2fa46ab75f96339af0b68e70021d7d2f3b81060926336493c1e",
+          "id": "0bd3f8fc-b694-4f06-ab1e-9628d5625376"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9351700443205434,
+            "relevance:refine": 0.8442842296380122,
+            "support": 0.8594724983423756,
+            "support:refine": 0.8276925300772037
+          },
+          "exact": 1,
+          "group": "0b1d6a3e22f732d6ec363e61e1ca5d46f898c6197ace15ecde6fe58a2601e7cd",
+          "id": "0b99389d-8ecd-4084-b7c8-e886820ea08b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8693410753047396,
+            "relevance:refine": 0.8277407411743811,
+            "support": 0.8097422875077733,
+            "support:refine": 0.7704178628182735
+          },
+          "exact": 1,
+          "group": "9426006adc02c6e7507d48262462e5d4c58986f85070b8cb1badadec9ff486f2",
+          "id": "7b65d8e8-3cc7-4b82-ae12-0b4123c53afd"
+        },
+        {
+          "evidence": {
+            "relevance": 0.675419462699574,
+            "relevance:refine": 0.6777055579110054,
+            "support": 0.8735298232701023,
+            "support:refine": 0.7258422527709774
+          },
+          "exact": 1,
+          "group": "78e98715a2a3e91e9dfaf53d46024eb1024b7d5f7a5058299cb43ae37f097393",
+          "id": "e3b6f52f-c746-4e2c-a671-de6fe20bb559"
+        },
+        {
+          "evidence": {
+            "relevance": 0.748107350250814,
+            "relevance:refine": 0.9185843277784184,
+            "support": 0.9484637561506699,
+            "support:refine": 0.8726536067663929
+          },
+          "exact": 1,
+          "group": "c95ce4d0efa9dc708427362500ceea207ed75a80ceb07b342f39c3c4fd00b9c2",
+          "id": "235c12b0-1986-49ac-a8b0-466ada8de7d7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6975674708949564,
+            "relevance:refine": 0.6262833279623568,
+            "support": 0.5722431593726724,
+            "support:refine": 0.7480061640453307
+          },
+          "exact": 1,
+          "group": "16a4160e83332d7438475f12dac331f81a8001068d7e1104398323f3b53f9d4a",
+          "id": "233c0389-4ec2-428e-b049-829fd5df3032"
+        },
+        {
+          "evidence": {
+            "relevance": 0.10004188482706056,
+            "relevance:refine": 0.1352611511205265,
+            "support": 0.4816649501671263,
+            "support:refine": 0.15500187186121944
+          },
+          "exact": 1,
+          "group": "c1c9e69d0c4886c6332dd0c0592ae567579ce119b8095ba996c9bb58c4388cdf",
+          "id": "72587685-f47b-40d0-87d6-f93b646e2d6b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6513390721698061,
+            "relevance:refine": 0.35563844651757964,
+            "support": 0.8275475959257153,
+            "support:refine": 0.3186493209972272
+          },
+          "exact": 0,
+          "group": "bf54cd540d217950fad20560f406e285ac063ca485b21dbd0bbbcb40ffb8b954",
+          "id": "d4c715cd-4a81-464f-9300-eb331a6a2212"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5995425503446702,
+            "relevance:refine": 0.859575633103814,
+            "support": 0.9778006265512851,
+            "support:refine": 0.5998239513394185
+          },
+          "exact": 0,
+          "group": "fb28f49258c216771b34065a5aa6b82045ac67d33bf14265ff70dd3dcc7d2ca1",
+          "id": "1056d720-8461-419d-bc63-61fbf147f7c6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9347863682712508,
+            "relevance:refine": 0.9089263553671346,
+            "support": 0.8594252604354266,
+            "support:refine": 0.9347863682712508
+          },
+          "exact": 0,
+          "group": "b63e158e01189afa4b20e32dfcde875c1f85fd71a0a5629a486862e2e1a2bf9f",
+          "id": "8d9ad3b5-fb56-4631-9026-9f2e5d2a8c6a"
+        },
+        {
+          "evidence": {
+            "relevance": 0.25941242474855747,
+            "relevance:refine": 0.65025964707954,
+            "support": 0.8394447473278687,
+            "support:refine": 0.3478190081451801
+          },
+          "exact": 0,
+          "group": "981f233d1cdd6449fc2e47e937659c015f982a4ee19beffb429cf8d03e766a02",
+          "id": "8585784e-3ded-4148-8dfc-59ee158e8596"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5873997345989624,
+            "relevance:refine": 0.8277364631643955,
+            "support": 0.9085717816480205,
+            "support:refine": 0.7018865294862093
+          },
+          "exact": 1,
+          "group": "991da67ad40ea9891dcc57967f8cb415bedcf2e82966ffbd7e2578ccddaa7227",
+          "id": "6ddb5ffc-4468-4649-9480-51a6055038c9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.843970445398703,
+            "relevance:refine": 0.9717469615072284,
+            "support": 0.9775949034240534,
+            "support:refine": 0.8436150406052682
+          },
+          "exact": 1,
+          "group": "928ed32829c40e99f272ff8c35501c9895fb2938912ef788f1efebdca318d44e",
+          "id": "8832e7ee-93f5-4d8a-84f2-478bb19b606b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.18951460294962397,
+            "relevance:refine": 0.21107785686888825,
+            "support": 0.18508384364898112,
+            "support:refine": 0.23545316279927825
+          },
+          "exact": 1,
+          "group": "55b18b60a0dbed125d308cd9b5dd653ac7696db2a49f63163b6b28a8a3dd1862",
+          "id": "e1cf42a1-8eb7-4cb0-9982-d1d30f82fcaf"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8981499707158783,
+            "relevance:refine": 0.9273609787572541,
+            "support": 0.8982306970959197,
+            "support:refine": 0.873578104655448
+          },
+          "exact": 1,
+          "group": "37f2a7276fe90b953bf9b50bedb01283cb1f3c2f28094cc8fe7af92586d0ca38",
+          "id": "874d35dc-2415-43c6-9031-4cb6d7be4d94"
+        },
+        {
+          "evidence": {
+            "relevance": 0.59860605809715,
+            "relevance:refine": 0.8736227911210299,
+            "support": 0.9958164082145213,
+            "support:refine": 0.9417492057642907
+          },
+          "exact": 1,
+          "group": "732100ef7d1f54fd82fdcd096950b132892dada3530e9c86391d05f051a36512",
+          "id": "c98d9916-c123-44c1-8a45-a2b0de89d62c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5978026313549821,
+            "relevance:refine": 0.9186074706063019,
+            "support": 0.9422413347926643,
+            "support:refine": 0.6776679472669159
+          },
+          "exact": 1,
+          "group": "e38234614686f21a6eb50c13aa74e25a461fd2f477f41677a84384678720e7d3",
+          "id": "d68349fb-8231-4b7e-aab6-4bfdb0a4a32f"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5644238181541439,
+            "relevance:refine": 0.8595049821482756,
+            "support": 0.8266319796564124,
+            "support:refine": 0.6229293308962406
+          },
+          "exact": 0,
+          "group": "e83b2bcc9b8373aca193a1ae01d7581c61319589a73770e4c0abd26988d0a4aa",
+          "id": "78d67aa0-cd86-439d-a47d-0a6a6a492400"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4677175896870505,
+            "relevance:refine": 0.7024092417267835,
+            "support": 0.3361709565420685,
+            "support:refine": 0.25564600923456815
+          },
+          "exact": 1,
+          "group": "22d431b76783ff6804dab6e76d945c7a3c19b17a2dd21801ef3880e64447371f",
+          "id": "82fe3ba5-9a06-4f0d-a57d-95b398553f51"
+        },
+        {
+          "evidence": {
+            "relevance": 0.0959782545180912,
+            "relevance:refine": 0.21118153865270856,
+            "support": 0.6480265407081528,
+            "support:refine": 0.3254238911644429
+          },
+          "exact": 1,
+          "group": "edb784697611426f7eff0ab75d84d397aa9b9c3d1210a6d06397223eafa7d25f",
+          "id": "97655b1a-45f8-4400-be58-d1e4bb2b6b85"
+        },
+        {
+          "evidence": {
+            "relevance": 0.1688321437811744,
+            "relevance:refine": 0.15567338495019717,
+            "support": 0.27204832397696127,
+            "support:refine": 0.33106666772201404
+          },
+          "exact": 1,
+          "group": "922919fbd6ed19e6ec7f16efff7444f0dc3394cd34eb2a697070123715722b21",
+          "id": "9c9d4610-7b92-4737-aced-2c94b260e3e6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3190762004359672,
+            "relevance:refine": 0.42018077637749884,
+            "support": 0.9651618664848302,
+            "support:refine": 0.5995786887815873
+          },
+          "exact": 1,
+          "group": "c6c2abd212f56476fe0e63801b1bbb17ce001459bf8f1b519b6efcee97dcf50f",
+          "id": "4aee9d42-48c0-4d0e-865e-7d1cdcbf510b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4648963680756637,
+            "relevance:refine": 0.4939561465256891,
+            "support": 0.4681016771623864,
+            "support:refine": 0.5146859498287273
+          },
+          "exact": 1,
+          "group": "aaaa13f5a0cde5c0ea1703db0be1aa2f6665e780bc5a2edb900ef21e971b2785",
+          "id": "d4a5e5bd-c11c-43d2-894f-9a758417f1e5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.926383279293229,
+            "relevance:refine": 0.984514365213192,
+            "support": 0.9795219472285739,
+            "support:refine": 0.8072795388463689
+          },
+          "exact": 1,
+          "group": "aca2a1e5918180c4e194649e18fa4d3d7ae6dbeb3abb2aa5a3466d3cc1c3eb4f",
+          "id": "dbb6940a-289b-47a9-958c-bf2fd3ddc318"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8000215737978582,
+            "relevance:refine": 0.9969216893830847,
+            "support": 0.9802541828165352,
+            "support:refine": 0.9531612732345678
+          },
+          "exact": 1,
+          "group": "93cc33f7c36acf478cf6626e99d7c55e426ddbe7be9397c84de329a9bb24f190",
+          "id": "cf58c930-8f7a-457e-b078-baaf29d2a5ef"
+        },
+        {
+          "evidence": {
+            "relevance": 0.44242483390935416,
+            "relevance:refine": 0.7261478303287143,
+            "support": 0.9267673667685649,
+            "support:refine": 0.6767687544961678
+          },
+          "exact": 1,
+          "group": "046c26dee957194cbdcf2ebef81bf9ee5c718c0bf4e4a199c616d9bb21bbc52c",
+          "id": "0330296a-fbf5-4f4c-a011-5650a0366d64"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9525741275135176,
+            "relevance:refine": 0.8735527995371412,
+            "support": 0.9810362647845933,
+            "support:refine": 0.8404887298878942
+          },
+          "exact": 1,
+          "group": "1311c21c51dedb04f649d1e9c030e5e6f357f5d30598be97805f0a65e0c20eb5",
+          "id": "520f10a5-cbf5-4331-94ef-0566f8971d0b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.790280595491337,
+            "relevance:refine": 0.9089298563969009,
+            "support": 0.971641626138506,
+            "support:refine": 0.6771528419715036
+          },
+          "exact": 1,
+          "group": "0192da453269645a0a793ee0e6c82c03fce47f51528f26d3c4eb569f4ce9b25a",
+          "id": "bf8dc6ca-7449-4dfa-b6ec-ee483e1f5584"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5694219377612857,
+            "relevance:refine": 0.7704410135404715,
+            "support": 0.9348408106134852,
+            "support:refine": 0.4417043973025677
+          },
+          "exact": 1,
+          "group": "bfe9b7f86e0972cfe8796c19ea2d03759ee44cf1b1040bb203632878b8084dae",
+          "id": "77402b5e-481f-4c7b-8730-2715045ec95b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8272770123586286,
+            "relevance:refine": 0.8864874341917115,
+            "support": 0.9543256923987089,
+            "support:refine": 0.8594430068138369
+          },
+          "exact": 1,
+          "group": "edcb69c15d893c40192b0b7e13bd77db9ce371be9c04a2ef72bdb30a47f51bff",
+          "id": "a505714f-aa61-4fa7-aaed-633d6fcafb76"
+        },
+        {
+          "evidence": {
+            "relevance": 0.858980369314002,
+            "relevance:refine": 0.9826355921920746,
+            "support": 0.9351470680535046,
+            "support:refine": 0.8267614956371729
+          },
+          "exact": 1,
+          "group": "d1c9abf8398c80558637016e821a1a9d3fcd30db14b533d11ec476cb6e43f896",
+          "id": "18562866-e71d-4fb0-89ad-a9a3260d7c5e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6997787809349293,
+            "relevance:refine": 0.4940559723230216,
+            "support": 0.990211887354269,
+            "support:refine": 0.7023413553936663
+          },
+          "exact": 1,
+          "group": "2ccd52bb7cccc1be82c7afb1afe2fa7fff73edb900731bc11a6bb23caded2b8d",
+          "id": "e142bc0a-0824-4d47-a2bc-022df7e681d4"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5061887395662665,
+            "relevance:refine": 0.886506755305114,
+            "support": 0.7704356175222754,
+            "support:refine": 0.3555063353502679
+          },
+          "exact": 1,
+          "group": "2eedd2780f5a76483cab61546a24f1fd933f9dd887d77bcbd9b9db90d08ca0c8",
+          "id": "4e367ec8-1bea-4b79-b50c-ca74e86ae936"
+        },
+        {
+          "evidence": {
+            "relevance": 0.36905712238057153,
+            "relevance:refine": 0.46862628999666,
+            "support": 0.677386792569451,
+            "support:refine": 0.4675880737062901
+          },
+          "exact": 1,
+          "group": "7e353131e901b81d5a47638587b4d5f5ebc16a41d2015ac74d1019f636b671ab",
+          "id": "8deb6fc8-28f4-4750-b89b-e2230c4cca93"
+        },
+        {
+          "evidence": {
+            "relevance": 0.21894977078675498,
+            "relevance:refine": 0.3760017800033028,
+            "support": 0.984514365213192,
+            "support:refine": 0.37540642290880755
+          },
+          "exact": 1,
+          "group": "6a8d89b2efcfa02baace90ee1f8c65ae17d8db9a43d878f6398eb0487da0c051",
+          "id": "d32f3cc5-62cf-48a6-b0b0-dfcb9ad2c821"
+        },
+        {
+          "evidence": {
+            "relevance": 0.25906975411285194,
+            "relevance:refine": 0.18670728153883287,
+            "support": 0.9482481925845196,
+            "support:refine": 0.3648933081291294
+          },
+          "exact": 1,
+          "group": "584d11bdc6cdcc358a9b0a246394f08d6f44673256fba81d685e7f897e0cc0a9",
+          "id": "b42d2e36-d57e-4364-9b21-9b19ec70cbc5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.16243899478950385,
+            "relevance:refine": 0.25993512733894836,
+            "support": 0.4682331064085062,
+            "support:refine": 0.23590373269973702
+          },
+          "exact": 1,
+          "group": "73afab469b8c9f423f5977d097ee891976444e62b2cd57ceae97627ee1d49861",
+          "id": "af6c1a02-bda1-4153-844a-e279392c71ac"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5975327646486546,
+            "relevance:refine": 0.726090459181165,
+            "support": 0.7485097127314047,
+            "support:refine": 0.6507102169799988
+          },
+          "exact": 0,
+          "group": "0c1533fca8ed653479993c83709516fbaf2cf03ba829076ac9732154c90e6ee4",
+          "id": "1ff61714-cb99-4381-92e3-20684b981148"
+        },
+        {
+          "evidence": {
+            "relevance": 0.17132230136603993,
+            "relevance:refine": 0.4686167824577987,
+            "support": 0.49287127366531375,
+            "support:refine": 0.5404208282551204
+          },
+          "exact": 0,
+          "group": "93cfb362137468c9ef7819902d3173638f1326c6aac5b05782424db4fab576c0",
+          "id": "c817ecb0-1480-4c7f-b3fc-58b10f1efcd2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9745702408003282,
+            "relevance:refine": 0.9749745598753692,
+            "support": 0.9777948575764781,
+            "support:refine": 0.9181494903614769
+          },
+          "exact": 1,
+          "group": "18ac741cf788b553babbd06970411cc7bf31bf0444276e5ad16919ebfafd3422",
+          "id": "5d3bb8e9-0dcb-44cb-99c2-a03c2ed49f6f"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9211998123597988,
+            "relevance:refine": 0.9826189740429275,
+            "support": 0.9742159573293308,
+            "support:refine": 0.7241023337812893
+          },
+          "exact": 1,
+          "group": "697f8cc598624c8eb965452babc81d99b2560c97f0da549997e7b840403b2114",
+          "id": "19b8780c-8f03-46b7-af8b-4f4dd8ddfc79"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6516441612757932,
+            "relevance:refine": 0.935236923006954,
+            "support": 0.9088782414637924,
+            "support:refine": 0.8434244408864905
+          },
+          "exact": 1,
+          "group": "f8015a0897e13067618997bc2430b28b995274df50707fe6089afbe115c6149f",
+          "id": "7b1c7a2f-fbff-40c2-9902-a08be5b6f450"
+        },
+        {
+          "evidence": {
+            "relevance": 0.49251841682360475,
+            "relevance:refine": 0.6523116839622035,
+            "support": 0.873223565830083,
+            "support:refine": 0.570589285223545
+          },
+          "exact": 0,
+          "group": "979a5fb5b1f50fffc464a1ce5e0bda3f45ae9c3c8703a71fbe30c8d891910b98",
+          "id": "1981dc9b-0790-4f77-b115-283e228256b1"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5722431593726724,
+            "relevance:refine": 0.7024082310006683,
+            "support": 0.9540072306463563,
+            "support:refine": 0.7486519769269147
+          },
+          "exact": 1,
+          "group": "3d922f86484f03b1a1d0bfd42dc4908418a08d4f795ed3060312a8e9d33f6c88",
+          "id": "bacc493b-b278-401e-b13a-4c9498ee6c2b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5436068288827854,
+            "relevance:refine": 0.989388277978743,
+            "support": 0.8735706984752095,
+            "support:refine": 0.7699795254712023
+          },
+          "exact": 1,
+          "group": "cbebedc96dd9fc6bc1c85dc15618c9d190064948962c30c0422209667cd434d4",
+          "id": "71335d94-3993-4a43-96b8-43c1a0790ed7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9900260157659148,
+            "relevance:refine": 0.9995823237012643,
+            "support": 0.9996631959507736,
+            "support:refine": 0.9952247524292182
+          },
+          "exact": 1,
+          "group": "cb454e22ceeb5f262489b34016a2d695600861bd5f90e15dfc920005f0851e86",
+          "id": "139e2d59-5964-446b-bbe7-c4bd282a37ab"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4930177560326517,
+            "relevance:refine": 0.7704008121645842,
+            "support": 0.967945425628557,
+            "support:refine": 0.6751148803470403
+          },
+          "exact": 0,
+          "group": "ade37ec4688f70067ec4cd8552c319e3366a02a7807de951cbb73644e40e3247",
+          "id": "304e65de-ac05-40f7-9a3a-11781d420ecb"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6981201236224034,
+            "relevance:refine": 0.9960614407490791,
+            "support": 0.6774667360636548,
+            "support:refine": 0.3756828293328936
+          },
+          "exact": 1,
+          "group": "8859b105f240682cdf2e8da95f0c75eac078b63922dbcd33e16c8edf5b26d43c",
+          "id": "b2993bc0-0776-4558-a955-509fbb64ee86"
+        },
+        {
+          "evidence": {
+            "relevance": 0.4391884849277491,
+            "relevance:refine": 0.9893764761097567,
+            "support": 0.9916418624899371,
+            "support:refine": 0.9767343071556869
+          },
+          "exact": 1,
+          "group": "b47773f0bbe25fe41bdf6112da1371c4088707e250ce76f00c855de165a8158f",
+          "id": "21301338-13ea-4e0d-9087-fff752eb09ae"
+        },
+        {
+          "evidence": {
+            "relevance": 0.21043114278824238,
+            "relevance:refine": 0.20410001116099924,
+            "support": 0.9803161581509741,
+            "support:refine": 0.39596578889741624
+          },
+          "exact": 1,
+          "group": "6bd4f1cc4057e9927a09ddfbf5f2089ecd848604e9def2d76671158f2c6a5649",
+          "id": "129a6b9b-1a52-454d-9375-d915649fe127"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5460581621401225,
+            "relevance:refine": 0.8982398256693277,
+            "support": 0.1919482494726294,
+            "support:refine": 0.6261765332810583
+          },
+          "exact": 1,
+          "group": "e3b8a59d8399233a45d136aac549fe5a7dd6a159051f8f7c7b81a6ce93193a6a",
+          "id": "1cb93982-1dfe-4127-be3e-f99f37d8f004"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8416560773501536,
+            "relevance:refine": 0.9273371333617559,
+            "support": 0.9183319552075083,
+            "support:refine": 0.7853404703424133
+          },
+          "exact": 0,
+          "group": "e0dea1e9c95a176142d3021e44ec67a68dc3021c4d925b14c98ecbeb1b927183",
+          "id": "f5eedbe9-3602-4da6-bc74-477f76483a61"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8275904742339333,
+            "relevance:refine": 0.9681363301307395,
+            "support": 0.8595273162786969,
+            "support:refine": 0.8442091442700292
+          },
+          "exact": 1,
+          "group": "03c0d6e17d1ab78a49b4eef8fe38ab8e2710d0e9072ac68d45f171e46f0e2cbb",
+          "id": "669ddd9d-679a-4f24-8fbc-f1b7433a87ec"
+        },
+        {
+          "evidence": {
+            "relevance": 0.1614719212831543,
+            "relevance:refine": 0.2727745432784389,
+            "support": 0.18169567466347675,
+            "support:refine": 0.28589004962561543
+          },
+          "exact": 1,
+          "group": "5cce97dd7b19ca00f53de48dfc435aa5bdb3d48f21ed574b63dfffbceec6e622",
+          "id": "efb09ff9-c974-4a63-8858-13b6e7d8acaf"
+        },
+        {
+          "evidence": {
+            "relevance": 0.519042684594738,
+            "relevance:refine": 0.4686880619047245,
+            "support": 0.9080682329619466,
+            "support:refine": 0.5716143041828652
+          },
+          "exact": 1,
+          "group": "22628f9938c018fb38238216945a8dcfe88335628f0a3c465cca556bed27d392",
+          "id": "3193c07f-38c5-4237-af92-42ceaf30953c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.694592063936408,
+            "relevance:refine": 0.6260744458765131,
+            "support": 0.9243858204380445,
+            "support:refine": 0.7410510835104726
+          },
+          "exact": 0,
+          "group": "1e721c1fd4791eb0c350606f2841e639e21b9e49af5644168126c47f88ebe042",
+          "id": "51c3c8d3-c846-4af9-a163-cabd4c49688c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7087050408387374,
+            "relevance:refine": 0.7703632015204948,
+            "support": 0.7895507227410861,
+            "support:refine": 0.493436745749366
+          },
+          "exact": 0,
+          "group": "6c278b65037dbbaa1873c72f01ba2755c364d19d4ec03c4af9143d7e38ddff95",
+          "id": "329f3969-fdd8-41f2-bedc-870c43880f3b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.41975843427594195,
+            "relevance:refine": 0.9423447819934742,
+            "support": 0.9967992300036184,
+            "support:refine": 0.4683780835864724
+          },
+          "exact": 1,
+          "group": "705c76b5b0bb36e62eb4fb8aa92fb5fa01608e5e984306ee9a4ca55c3d52b2b4",
+          "id": "31d85410-4611-47ec-8b52-c85cf357b810"
+        },
+        {
+          "evidence": {
+            "relevance": 0.174515988589796,
+            "relevance:refine": 0.2728126862493666,
+            "support": 0.599728781420419,
+            "support:refine": 0.37572031700095876
+          },
+          "exact": 0,
+          "group": "c9d4aeaf6760dd7d4da8c37db527be51af20738381fb351f3cc51bbf09c354bb",
+          "id": "58ac8a91-a737-428f-b587-270930208c55"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9543617694717214,
+            "relevance:refine": 0.9955416323367675,
+            "support": 0.974957224620389,
+            "support:refine": 0.9845560610540641
+          },
+          "exact": 1,
+          "group": "69000b75ae137a854b213e52c9028b84bee16b93a3c2ceddee11d244273afaa9",
+          "id": "9c1d93c7-ea42-4245-9860-65c6063fd759"
+        },
+        {
+          "evidence": {
+            "relevance": 0.95259684385965,
+            "relevance:refine": 0.9749758576532496,
+            "support": 0.9678198192394365,
+            "support:refine": 0.9587550214274663
+          },
+          "exact": 0,
+          "group": "e866e16f7edc2127597119aa312c2c96ae955f1add9dee44af65fa88b9d1a37e",
+          "id": "78614451-76fd-4cc6-a8dd-18a0b624595d"
+        },
+        {
+          "evidence": {
+            "relevance": 0.789697205108424,
+            "relevance:refine": 0.9186119604966507,
+            "support": 0.9916215829963704,
+            "support:refine": 0.747615676310023
+          },
+          "exact": 1,
+          "group": "644c69aaf9e074b37cbc9fc93d0706d6bf55f107d321134e77f74a343668caa2",
+          "id": "1d83e356-5cec-43b0-a4ad-374349c5a607"
+        },
+        {
+          "evidence": {
+            "relevance": 0.9326169774006677,
+            "relevance:refine": 0.9487121204328951,
+            "support": 0.9864163955076678,
+            "support:refine": 0.9351332412231337
+          },
+          "exact": 1,
+          "group": "4f768d6f3460dd0164c701b1a3536031136d05597658d0be08fb406e696fcd2f",
+          "id": "c04bad13-73b7-45cc-8285-a9f8e5da02c9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8713043149697992,
+            "relevance:refine": 0.9543791664768364,
+            "support": 0.959299648103567,
+            "support:refine": 0.8552837503770129
+          },
+          "exact": 1,
+          "group": "ca6e480b4810f463c311d59f36428b05ad51a3d7d322be06a93301305e6a3eb3",
+          "id": "e2dcadac-7478-48ac-aa19-16963a4c8ae5"
+        },
+        {
+          "evidence": {
+            "relevance": 0.38646561678288127,
+            "relevance:refine": 0.33653216400599345,
+            "support": 0.5464510127131407,
+            "support:refine": 0.46744159133895213
+          },
+          "exact": 1,
+          "group": "542b22fb003e1c8ad389941a68918992c6c77eadba96df7a659e6d8a899432e0",
+          "id": "158f40c1-b136-4689-b68e-00986ce2bd6c"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3355529184687852,
+            "relevance:refine": 0.33652788599600786,
+            "support": 0.9950797752512519,
+            "support:refine": 0.6739475328847809
+          },
+          "exact": 1,
+          "group": "05280162719738d18ba807865ebfac6034be5ee813603a8f7897d7e3c0955e18",
+          "id": "403f5e47-acc2-4c1f-a387-11301e3d5bd6"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3543836120269988,
+            "relevance:refine": 0.3759884068906305,
+            "support": 0.7485097127314047,
+            "support:refine": 0.49314727201341213
+          },
+          "exact": 1,
+          "group": "b231086e7de9d3e7b387c7f68da00ad4bdaf200eef00bce16d19b8e338eab6fb",
+          "id": "fd8777a6-3e2b-450a-bf76-4ad619d35149"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5689306279110191,
+            "relevance:refine": 0.873599995167752,
+            "support": 0.8269771712298655,
+            "support:refine": 0.8072795388463689
+          },
+          "exact": 1,
+          "group": "15434988b72bd94bc8e2c4eb084c7f5338b99088953450fb27322c325321d0b8",
+          "id": "f3dd1c62-55bd-4043-906a-a2df6ee5079e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.20239612597702117,
+            "relevance:refine": 0.25992461215338036,
+            "support": 0.9078242275939767,
+            "support:refine": 0.417650685724662
+          },
+          "exact": 1,
+          "group": "f03afcf08689bdf919b89930feeccf3178b77208eb8d2840e7ec06cc8f3db4e7",
+          "id": "4979bf58-b396-4832-ae1e-72f18d683d76"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5377849465194413,
+            "relevance:refine": 0.9749799454411574,
+            "support": 0.8862588456177928,
+            "support:refine": 0.963095726828387
+          },
+          "exact": 1,
+          "group": "249059a3a5c4473e16d186e4570221e5bfcbb079daaa77884bcc9510349cc077",
+          "id": "9209ac71-f4b6-4e7e-963c-b3ca55593843"
+        },
+        {
+          "evidence": {
+            "relevance": 0.748407191379577,
+            "relevance:refine": 0.7024031273017308,
+            "support": 0.8595133735474828,
+            "support:refine": 0.8266319796564124
+          },
+          "exact": 1,
+          "group": "7c49cb9625d01baa7290848751f6e05ba830c7da77aec925f915cbab8974f0e8",
+          "id": "5312aba4-44d6-4a34-a5d9-82b39447d7c9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.17807805409583632,
+            "relevance:refine": 0.19772410238101834,
+            "support": 0.37513682482068106,
+            "support:refine": 0.37394291034320554
+          },
+          "exact": 1,
+          "group": "7000dc6af46bcf26e52a561dd7588f46370aa1aad9064aabeedb7ec49b6ca103",
+          "id": "7a4c911d-8558-4cd2-ab98-c843a4bf1d8a"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6962491956012072,
+            "relevance:refine": 0.5732218212005137,
+            "support": 0.7023694584988944,
+            "support:refine": 0.6261002438962622
+          },
+          "exact": 1,
+          "group": "4cba2d80171c3fcb2014586cffe45d17c801309eda7260e62c2bf9d9145f66e9",
+          "id": "ef6bfedd-a920-46b5-95be-5a4da9c37987"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6962491956012072,
+            "relevance:refine": 0.7704008121645842,
+            "support": 0.7482757621334573,
+            "support:refine": 0.7008037998942495
+          },
+          "exact": 1,
+          "group": "bc8cce40f594b66654aad079a3c55c94300ee1b3b2c9b35a6cdf443f668d094b",
+          "id": "bf7ab2e0-fd89-4704-8b85-13240329d10e"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8065486002840172,
+            "relevance:refine": 0.9640737136850164,
+            "support": 0.9777948575764781,
+            "support:refine": 0.9185803620413803
+          },
+          "exact": 1,
+          "group": "8fe7091d4be5b9ae3dd7fada593521f146741d687d637df2a50032708bc1431a",
+          "id": "1be66f33-6ee8-4a19-9529-475df2d38036"
+        },
+        {
+          "evidence": {
+            "relevance": 0.16013771669022017,
+            "relevance:refine": 0.1902086289788651,
+            "support": 0.3108842319605232,
+            "support:refine": 0.17039458261586576
+          },
+          "exact": 1,
+          "group": "158350fe53d38b07f8831531ac65eb251a3f59768d823336b9c4fba130a04f52",
+          "id": "ae498b54-d818-4dde-b290-bf730eb60883"
+        },
+        {
+          "evidence": {
+            "relevance": 0.24272626927012658,
+            "relevance:refine": 0.1557754407934676,
+            "support": 0.3730248765782872,
+            "support:refine": 0.854110031091895
+          },
+          "exact": 0,
+          "group": "76f9ba20fabf9d2a80ae8fcbc2da374376216122301bfa385639701f3b2d1927",
+          "id": "13754c27-f5a1-446d-be78-2780b24e28e9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.8286656201290686,
+            "relevance:refine": 0.8098096294992058,
+            "support": 0.9179390627460082,
+            "support:refine": 0.6997787809349293
+          },
+          "exact": 1,
+          "group": "3e4fcfc4f716bc0d6e8e7bcc7ba1829196b590593c23ddadfae8abaabdd9620e",
+          "id": "b768020e-cc5b-435e-9d9b-fe6666ff62fe"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7889862933661683,
+            "relevance:refine": 0.6523051436269649,
+            "support": 0.7701245026491685,
+            "support:refine": 0.4194190492609988
+          },
+          "exact": 1,
+          "group": "5b92a51c432bd44aba6780d9361793230135be27bb5e59b0e375b2e94d0a3db2",
+          "id": "7142b5bf-837d-431f-a7fc-a5d23b437ee9"
+        },
+        {
+          "evidence": {
+            "relevance": 0.6151851163033775,
+            "relevance:refine": 0.5465034805087181,
+            "support": 0.6256192327137068,
+            "support:refine": 0.6722825037493966
+          },
+          "exact": 1,
+          "group": "ccb0a35c81f5e0c243a2c9408c3d1c1d9041916585e6347e78edf1a9563074bb",
+          "id": "f1527dc0-1b77-4dae-abac-a7815a7320d7"
+        },
+        {
+          "evidence": {
+            "relevance": 0.7243413311485394,
+            "relevance:refine": 0.9803869847524117,
+            "support": 0.677386792569451,
+            "support:refine": 0.916793545917005
+          },
+          "exact": 1,
+          "group": "5b5de2c86e8b353e4a6af467e6ae55abe3d5b57eb146ae5688ebadd52f0c7c80",
+          "id": "702ad636-8f47-4d5a-af8c-f6d4036070c2"
+        },
+        {
+          "evidence": {
+            "relevance": 0.843970445398703,
+            "relevance:refine": 0.9749789435644793,
+            "support": 0.9485415503753408,
+            "support:refine": 0.8275475959257153
+          },
+          "exact": 1,
+          "group": "8deb88eb933717acc9876500da6102e13c12743bc1a1c50a66633a6beb9e3add",
+          "id": "3e8875c2-ba38-436d-a302-4e639a2e0317"
+        },
+        {
+          "evidence": {
+            "relevance": 0.3603780040632592,
+            "relevance:refine": 0.3365032726071823,
+            "support": 0.8587107712258756,
+            "support:refine": 0.396153015851789
+          },
+          "exact": 1,
+          "group": "d9263e964ce4ff83f2e6428068ca6423cf782cbbb51198c848daf0e8502a7c07",
+          "id": "d07b41cc-0c99-4c6a-b7d8-53c0efa40c6b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.49251841682360475,
+            "relevance:refine": 0.3021525055061009,
+            "support": 0.7487005491703983,
+            "support:refine": 0.8964333264891527
+          },
+          "exact": 1,
+          "group": "f3c0518d73f70ef88b6e302b6982652dbbd219828369192bce93ddc11c90b853",
+          "id": "6ad104cd-b4ef-4c9e-a96a-d026c4d0a109"
+        },
+        {
+          "evidence": {
+            "relevance": 0.5993359308474008,
+            "relevance:refine": 0.7488682613008482,
+            "support": 0.8276606884079211,
+            "support:refine": 0.6261765332810583
+          },
+          "exact": 1,
+          "group": "78fec29b8ff48c720959408715fccc19084bd0f842fb06956c2d5d8be8fea59f",
+          "id": "11591ee4-8eff-4a70-a6f7-ab603338122b"
+        },
+        {
+          "evidence": {
+            "relevance": 0.2599004355903917,
+            "relevance:refine": 0.4686971165980977,
+            "support": 0.7907512189782395,
+            "support:refine": 0.2373186881780867
+          },
+          "exact": 0,
+          "group": "d130a7e85730ffdb538ecba5bebf661bcc28bc5b866cf884666b71c9d41e62c2",
+          "id": "c31a34c0-9e8e-433d-88f1-062c59d20c70"
+        }
+      ],
+      "seed": 47
+    }
+  ]
+}

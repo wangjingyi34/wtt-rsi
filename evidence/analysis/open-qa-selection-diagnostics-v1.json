@@ -1,0 +1,62 @@
+{
+  "full": {
+    "heldout_flips": {
+      "13": {
+        "improved": 5,
+        "regressed": 3
+      },
+      "29": {
+        "improved": 2,
+        "regressed": 4
+      },
+      "47": {
+        "improved": 3,
+        "regressed": 1
+      }
+    },
+    "identical_selection_sets": 6,
+    "paired_rounds": 12,
+    "shared_selected_slots": 42,
+    "total_selected_slots": 48
+  },
+  "growth": {
+    "heldout_flips": {
+      "13": {
+        "improved": 5,
+        "regressed": 5
+      },
+      "29": {
+        "improved": 6,
+        "regressed": 5
+      },
+      "47": {
+        "improved": 5,
+        "regressed": 2
+      }
+    },
+    "identical_selection_sets": 6,
+    "paired_rounds": 12,
+    "shared_selected_slots": 41,
+    "total_selected_slots": 48
+  },
+  "weight": {
+    "heldout_flips": {
+      "13": {
+        "improved": 3,
+        "regressed": 9
+      },
+      "29": {
+        "improved": 3,
+        "regressed": 2
+      },
+      "47": {
+        "improved": 5,
+        "regressed": 4
+      }
+    },
+    "identical_selection_sets": 10,
+    "paired_rounds": 12,
+    "shared_selected_slots": 46,
+    "total_selected_slots": 48
+  }
+}

@@ -99,7 +99,7 @@ interface diagnostic and uses no LLM or operational data.
 
 ## Production E1 rating-file audit
 
-Install `krippendorff==0.8.2` in the evaluation environment. Provide the
+Install `krippendorff==0.8.1` in the evaluation environment. Provide the
 approved frozen roster CSV with `blind_sample_id,split,type` and the three
 independent raters' CSV with
 `blind_sample_id,rater_id,score_1_5,rubric_version`. Use pseudonyms and
