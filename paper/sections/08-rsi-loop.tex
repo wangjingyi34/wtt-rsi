@@ -61,10 +61,10 @@ r(\tau)=S^{\mathrm G}(\tau)+G(\tau)\kappa\sum_{i=1}^{m}\varphi_i g_i.
 In the generic design $\bar\Delta_v$ is the mass-weighted mean leaf deficit over measured children (incomplete sibling support receives no update), keeping weights positive with sibling sum $1$ (Appendix~\ref{app:proofs}). Here $g_i\in[0,1]$ is segment outcome and $\kappa\ge0$ weights signed Shapley shaping on gate-passing traces. Growth commits iff (I1)--(I5) hold on reweighted $T_t^w$, and the policy is fine-tuned on admitted traces with a KL-regularised clipped objective on $r(\tau)$~\citep{schulman2017ppo,shao2024deepseekmath}. All loop constants are frozen before the runs and listed in Table~\ref{tab:app-config}.
 
 \paragraph{Validating proposed edits.}
-For the ROPES replication we additionally compare the current and proposed
-trees on a disjoint calibration pool. An edit qualifies when it changes
-the selected set, improves its exact-match rate by at least two points,
-and has a positive paired bootstrap lower bound across background
-groups. The policy and verifier stay fixed during this comparison. The
-qualifying edit is applied from the next round
-(Appendix~\ref{app:ropes-guarded}).
+A structural check tests whether an edit preserves the tree invariants.
+The ROPES study checks how the proposed tree ranks fixed calibration
+responses (Appendix~\ref{app:ropes-guarded}). The policy-level gate
+instead trains from a shared anchor and evaluates the candidate and
+fixed-tree updates against independent answers. It requires a target
+gain and retention of existing capabilities before promotion
+(Appendices~\ref{app:asdiv-policy-gate} and~\ref{app:gsm-growth}).

@@ -1,0 +1,34 @@
+{
+  "cohort_sha256": "52e251c9920b229591df1754c7ec44bfd00a0db30271dd5331f53ff173bc7c98",
+  "confirmation": "positive all-seed point contrasts and paired lower 95% bound",
+  "one_sided_calibration_margin": {
+    "retention": -0.02,
+    "target": 0
+  },
+  "optimizer_steps_per_arm": 8,
+  "seed_ids": [
+    13,
+    29,
+    47
+  ],
+  "selection_slots_per_arm": 32,
+  "source_sha256": {
+    "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+  },
+  "splits": {
+    "calibration": {
+      "groups": 200,
+      "rows": 200
+    },
+    "test": {
+      "groups": 400,
+      "rows": 400
+    },
+    "train": {
+      "groups": 160,
+      "rows": 160
+    }
+  },
+  "target_threshold_calculations": 4
+}

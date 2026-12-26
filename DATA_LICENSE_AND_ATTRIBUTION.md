@@ -46,3 +46,7 @@ indicators and statistics. The benchmark text is not redistributed. ASDiv is
 by Miao, Liang and Su (ACL 2020), [paper](https://aclanthology.org/2020.acl-main.92/)
 and [source distribution](https://github.com/chaochun/nlu-asdiv-dataset).
 The source distribution is licensed [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+The GSM8K growth study uses the original MIT-licensed [GSM8K release](https://github.com/openai/grade-school-math).
+The study artifacts retain question digests, cohort metadata, selected IDs and verified outcome bits.
+The benchmark questions and model weights come from their original distributions.

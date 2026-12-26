@@ -636,3 +636,95 @@ $[-4.17,+1.39]$). A pooled point improvement can therefore coexist
 with a lower cross-branch estimate. The intervals allow gains and
 losses. This analysis uses previously trained checkpoints and supplies
 no new deployment result.
+
+
+\subsection{Isolating the GATES veto}
+\label{app:veto-isolation}
+We hold the leaf draws, conservative transforms, probe prices and
+budgeted robust scores fixed. The APB query split and two audit views
+are those in Appendix~\ref{app:evaluation-portfolio}. The baseline
+accepts a trajectory above a robust-mean cutoff. The veto arm also
+requires all active critical subtrees to clear a second cutoff.
+For each arm we maximise minimum sensitivity across the three
+calibration views, subject to false acceptance at most $25\%$ in
+each view. The fixed-cutoff comparison uses the baseline mean cutoff
+and the fitted critical cutoff together, so the intervention only
+toggles the veto. The refitted comparison gives both arms the same
+calibration false-acceptance cap. Test rates need not respect that cap.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Clean} & \multicolumn{2}{c}{Paraphrase} & \multicolumn{2}{c}{Reorder} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Rule & Sens. & FA & Sens. & FA & Sens. & FA \\
+\midrule
+No veto & 52.49 & 22.29 & 53.16 & 21.34 & 53.49 & 20.70 \\
+Fixed cutoff & 47.84 & 18.15 & 48.17 & 17.83 & 48.17 & 17.20 \\
+Refitted veto & 61.46 & 31.21 & 60.13 & 32.17 & 62.13 & 33.12 \\
+
+\bottomrule
+\end{tabular}
+\caption{Sensitivity and false acceptance (FA), in percent, on
+the same 615 APB test trajectories.}
+\label{tab:isolated-veto}
+\end{table}
+
+In the fixed-cutoff comparison, the clean paired 95\% intervals are $[-6.43, -2.18]$ for false acceptance and $[-7.17, -2.46]$ for sensitivity. Refitting yields clean intervals $[+4.35, +13.42]$ and $[+4.78, +13.29]$, respectively. Intervals use 4,000 paired query-group resamples stratified by domain. The veto changes the operating point. The false-acceptance budget is an empirical calibration constraint.
+
+\subsection{Policy-gated growth on GSM8K}
+\label{app:gsm-growth}
+We use Qwen4-35B BF16 LoRA on GSM8K~\citep{cobbe2021gsm8k}.
+Deterministic splits mask numbers and normalise question wording
+for grouping. Adaptation and calibration come from official train,
+with shared normalised official test groups excluded. The new
+confirmation panel comes from official test. It has 200 problems
+with at least four released calculation annotations and 200 shorter
+problems. The 200 calibration problems are balanced the same way.
+The annotations route samples and define strata. The policy sees only
+the question and returns a number under a 16-token cap. Numeric exact
+match uses the released answers. This protocol evaluates short numeric
+outputs and does not estimate performance with generated rationales.
+
+Each seed starts from a common four-update supervised anchor.
+Both arms make eight updates of four examples. Two protected
+training positions are shared in every update. Among four eligible
+target questions, the fixed policy samples any two. The candidate
+tree splits these long-calculation questions by the presence of
+division and allocates one position to each child. The two updates
+share the objective, prior checkpoint and candidate pool. Input
+lengths may differ. An edit qualifies on calibration if the
+candidate's one-sided 95\% lower bound exceeds zero on the target
+and $-2$ points on retention. Confirmation evaluates both frozen
+policies even when the edit is rejected; only the approved policy
+can be active. The prespecified confirmation criterion requires
+changed training selections across all seeds, positive changes in
+all seeds and a positive lower endpoint of the 95\% paired interval
+for the balanced confirmation panel. We resample the
+question groups 10,000 times, preserving seed pairs, and stratify the
+pooled contrast by target and retention. A numeric-parser error
+on grouped digits interrupted two candidate-arm evaluations.
+We normalised both strings and replayed those two arms with the
+same anchors and selections. The completed outcomes were retained.
+
+On calibration, the edit changes target exact match by $+0.33$ points (lower bound $+0.00$), and retention exact match by $+2.67$ points (lower bound $+0.00$). The gate rejected the edit. The candidate changed 7/7/5 of the 32 training positions by seed. The shadow contrast was $-0.25$ points (95\% CI $[-1.08, +0.50]$). The comparison did not meet the stability criterion. Overall exact
+match was $66/1200$ for the fixed tree and $63/1200$ for the proposed
+edit under the short-answer protocol. On the target stratum, both
+policies had $14/600$ exact matches.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & 13 & 29 & 47 & Total \\
+\midrule
+Fixed tree & 24 & 21 & 21 & 66 \\
+Candidate split & 19 & 21 & 23 & 63 \\
+
+\bottomrule
+\end{tabular}
+\caption{Exact matches on 400 GSM8K confirmation questions per seed.}
+\label{tab:gsm-growth}
+\end{table}

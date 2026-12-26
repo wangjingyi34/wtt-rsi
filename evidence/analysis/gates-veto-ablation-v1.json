@@ -1,0 +1,250 @@
+{
+  "calibration": {
+    "fixed_floor_veto": {
+      "clean": {
+        "accepted_correct": 50,
+        "accepted_incorrect": 7,
+        "false_acceptance": 0.11864406779661017,
+        "negatives": 59,
+        "positives": 76,
+        "sensitivity": 0.6578947368421053
+      },
+      "paraphrase": {
+        "accepted_correct": 52,
+        "accepted_incorrect": 7,
+        "false_acceptance": 0.11864406779661017,
+        "negatives": 59,
+        "positives": 76,
+        "sensitivity": 0.6842105263157895
+      },
+      "reorder": {
+        "accepted_correct": 48,
+        "accepted_incorrect": 8,
+        "false_acceptance": 0.13559322033898305,
+        "negatives": 59,
+        "positives": 76,
+        "sensitivity": 0.631578947368421
+      }
+    },
+    "mean": {
+      "clean": {
+        "accepted_correct": 53,
+        "accepted_incorrect": 13,
+        "false_acceptance": 0.22033898305084745,
+        "negatives": 59,
+        "positives": 76,
+        "sensitivity": 0.6973684210526315
+      },
+      "paraphrase": {
+        "accepted_correct": 54,
+        "accepted_incorrect": 14,
+        "false_acceptance": 0.23728813559322035,
+        "negatives": 59,
+        "positives": 76,
+        "sensitivity": 0.7105263157894737
+      },
+      "reorder": {
+        "accepted_correct": 51,
+        "accepted_incorrect": 14,
+        "false_acceptance": 0.23728813559322035,
+        "negatives": 59,
+        "positives": 76,
+        "sensitivity": 0.6710526315789473
+      }
+    },
+    "veto": {
+      "clean": {
+        "accepted_correct": 58,
+        "accepted_incorrect": 13,
+        "false_acceptance": 0.22033898305084745,
+        "negatives": 59,
+        "positives": 76,
+        "sensitivity": 0.7631578947368421
+      },
+      "paraphrase": {
+        "accepted_correct": 58,
+        "accepted_incorrect": 13,
+        "false_acceptance": 0.22033898305084745,
+        "negatives": 59,
+        "positives": 76,
+        "sensitivity": 0.7631578947368421
+      },
+      "reorder": {
+        "accepted_correct": 57,
+        "accepted_incorrect": 13,
+        "false_acceptance": 0.22033898305084745,
+        "negatives": 59,
+        "positives": 76,
+        "sensitivity": 0.75
+      }
+    }
+  },
+  "false_accept_cap_per_calibration_view": 0.25,
+  "paired_minus_mean_ci95": {
+    "fixed_floor_veto": {
+      "clean": {
+        "false_acceptance": [
+          -0.06428571428571428,
+          -0.021806853582554516
+        ],
+        "sensitivity": [
+          -0.07165109034267912,
+          -0.024615384615384615
+        ]
+      },
+      "paraphrase": {
+        "false_acceptance": [
+          -0.056140350877192984,
+          -0.01694915254237288
+        ],
+        "sensitivity": [
+          -0.07570977917981073,
+          -0.02666666666666667
+        ]
+      },
+      "reorder": {
+        "false_acceptance": [
+          -0.05863192182410423,
+          -0.01567398119122257
+        ],
+        "sensitivity": [
+          -0.08070175438596491,
+          -0.028938906752411574
+        ]
+      }
+    },
+    "veto": {
+      "clean": {
+        "false_acceptance": [
+          0.043478260869565216,
+          0.134185303514377
+        ],
+        "sensitivity": [
+          0.04777070063694268,
+          0.13291139240506328
+        ]
+      },
+      "paraphrase": {
+        "false_acceptance": [
+          0.06397306397306397,
+          0.1529051987767584
+        ],
+        "sensitivity": [
+          0.029508196721311476,
+          0.11307420494699646
+        ]
+      },
+      "reorder": {
+        "false_acceptance": [
+          0.07758620689655173,
+          0.17275747508305647
+        ],
+        "sensitivity": [
+          0.036231884057971016,
+          0.1388888888888889
+        ]
+      }
+    }
+  },
+  "query_groups": 123,
+  "resamples": 4000,
+  "source_sha256": {
+    "E1/raw_part0.json": "c18da5c320ab51ea2e1a9cc9c28fa5c4a95c718a39aa801a03af7f695d327b1a",
+    "E1/raw_part1.json": "9988c325523296875ac1bb6caf4ebef5e8e39f77d76ccc61b49e65b1abf30bdb",
+    "E1/raw_part2.json": "dac5468956bf44cfb590c1ece6b4e6385e100c7fb19544bef58a4b5cf4861a29"
+  },
+  "test": {
+    "fixed_floor_veto": {
+      "clean": {
+        "accepted_correct": 144,
+        "accepted_incorrect": 57,
+        "false_acceptance": 0.18152866242038215,
+        "negatives": 314,
+        "positives": 301,
+        "sensitivity": 0.47840531561461797
+      },
+      "paraphrase": {
+        "accepted_correct": 145,
+        "accepted_incorrect": 56,
+        "false_acceptance": 0.17834394904458598,
+        "negatives": 314,
+        "positives": 301,
+        "sensitivity": 0.48172757475083056
+      },
+      "reorder": {
+        "accepted_correct": 145,
+        "accepted_incorrect": 54,
+        "false_acceptance": 0.17197452229299362,
+        "negatives": 314,
+        "positives": 301,
+        "sensitivity": 0.48172757475083056
+      }
+    },
+    "mean": {
+      "clean": {
+        "accepted_correct": 158,
+        "accepted_incorrect": 70,
+        "false_acceptance": 0.2229299363057325,
+        "negatives": 314,
+        "positives": 301,
+        "sensitivity": 0.5249169435215947
+      },
+      "paraphrase": {
+        "accepted_correct": 160,
+        "accepted_incorrect": 67,
+        "false_acceptance": 0.21337579617834396,
+        "negatives": 314,
+        "positives": 301,
+        "sensitivity": 0.53156146179402
+      },
+      "reorder": {
+        "accepted_correct": 161,
+        "accepted_incorrect": 65,
+        "false_acceptance": 0.2070063694267516,
+        "negatives": 314,
+        "positives": 301,
+        "sensitivity": 0.5348837209302325
+      }
+    },
+    "veto": {
+      "clean": {
+        "accepted_correct": 185,
+        "accepted_incorrect": 98,
+        "false_acceptance": 0.31210191082802546,
+        "negatives": 314,
+        "positives": 301,
+        "sensitivity": 0.6146179401993356
+      },
+      "paraphrase": {
+        "accepted_correct": 181,
+        "accepted_incorrect": 101,
+        "false_acceptance": 0.321656050955414,
+        "negatives": 314,
+        "positives": 301,
+        "sensitivity": 0.6013289036544851
+      },
+      "reorder": {
+        "accepted_correct": 187,
+        "accepted_incorrect": 104,
+        "false_acceptance": 0.33121019108280253,
+        "negatives": 314,
+        "positives": 301,
+        "sensitivity": 0.6212624584717608
+      }
+    }
+  },
+  "thresholds": {
+    "fixed_floor_veto": {
+      "critical": 0.32,
+      "score": 0.57
+    },
+    "mean": {
+      "critical": 0.0,
+      "score": 0.57
+    },
+    "veto": {
+      "critical": 0.32,
+      "score": 0.0
+    }
+  }
+}

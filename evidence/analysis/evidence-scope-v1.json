@@ -16,10 +16,16 @@
     "evidence_tier": "retrospective_calibrated_apb_and_paired_inventory_checkpoint_analysis",
     "result": "evidence/analysis/evaluation-portfolio-v1.json"
   },
+  "gates_veto_isolation": {
+    "result": "evidence/analysis/gates-veto-ablation-v1.json"
+  },
   "gpt_repeat_pilot": {
     "evidence_tier": "masked_trace_same_model_repeat_study",
     "human_ratings": 0,
     "result": "evidence/analysis/gpt-repeat-pilot-v1.json"
+  },
+  "gsm8k_matched_growth": {
+    "result": "evidence/analysis/gsm8k-growth-v1-confirmation.json"
   },
   "internal_confirmation": {
     "blind_labels_observed": 0,

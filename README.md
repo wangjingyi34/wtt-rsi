@@ -136,3 +136,22 @@ draws and previously trained checkpoints.
 ```sh
 python3 -m experiments.evaluation_portfolio evidence/deployment
 ```
+
+## Isolated veto and independent growth checks
+
+The [veto ablation](evidence/analysis/gates-veto-ablation-v1.json) holds
+the robust evidence and judge budget fixed. At the shared mean cutoff,
+the veto changes clean false acceptance by -4.14 points and clean
+sensitivity by -4.65 points. Refitting the two rules under a
+shared calibration cap changes the trade-off.
+
+The [GSM8K study protocol](experiments/deployment/GSM8K_GROWTH.md)
+uses separate calibration and confirmation panels. The calibration gate
+rejected the refinement. Its independent shadow contrast was
+-0.25 points (95% CI [-1.08, +0.50]).
+
+From the manuscript root, replay the isolated veto:
+
+```sh
+python3 -m experiments.gates_veto_ablation evidence/deployment/E1
+```
