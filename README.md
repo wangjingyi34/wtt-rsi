@@ -125,3 +125,14 @@ The release records the gate decision, both matched comparisons, the
 bound for each class, and per-question correctness.
 
 Policy-gate outcome: the edit was rejected. Against the matched fixed policy, target accuracy changed by +0.50 percentage points with a one-sided lower bound of -1.33 points. Against the pre-edit anchor the change was -0.33 points. Full results and class-specific bounds are in [the calibration record](evidence/analysis/asdiv-policy-gate-v1-calibration.json).
+
+## Admission and composition replay
+
+The [paired evaluation record](evidence/analysis/evaluation-portfolio-v1.json)
+includes four scorers under the same APB admission audit and S/J/C outcome
+profiles for matched inventory updates. This analysis reuses frozen judge
+draws and previously trained checkpoints.
+
+```sh
+python3 -m experiments.evaluation_portfolio evidence/deployment
+```

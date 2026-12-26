@@ -4,7 +4,7 @@
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig1_overview.pdf}
-\caption{Architecture for tool-using agents. Logged rollouts enter tree projection and scoring. Adaptive evidence feeds post-training while the holdout measures policy outcomes.}
+\caption{World-task measurement and RSI evaluation. The tree and scorer drive training; independent calibration checks admission and proposed edits. The sealed panel measures policy outcomes.}
 \label{fig:overview}
 \end{figure*}
 
@@ -15,4 +15,7 @@ and~\ref{sec:world-tree}). \gates{} computes the mixed and gated scores,
 the gate decision and segment credit (Section~\ref{sec:scoring}). Deficits
 propose new tasks and edits. Admission filters the proposed tasks, and
 post-training updates the policy on the admitted training set
-(Section~\ref{sec:rsi}). The separate holdout supplies only evaluation outcomes.
+(Section~\ref{sec:rsi}). The evaluation protocol records admission behaviour, composition
+scores and edit decisions. A policy-level gate compares candidate
+updates with the pre-edit and fixed-tree policies on independent
+calibration data. The sealed holdout measures final outcomes.

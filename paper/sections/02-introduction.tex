@@ -3,11 +3,24 @@
 
 A tool-using agent can return the right answer after skipping a check, or make a valid tool call while exhausting a shared budget. An outcome label alone cannot distinguish these trajectories~\citep{lightman2023verify,li2026toolprmbench,fan2026agentprocessbench}. Self-improving loops that synthesise their own tasks~\citep{star2022,aksitov2024rest,agentgym2024} risk optimising rubric artefacts instead.
 
-We introduce \method{}. Its versioned world-task tree records which criteria a trajectory exercises. The \gates{} scorer uses that record to quantify evidence, probe score sensitivity, and identify criteria for the next curriculum round. An immutable holdout measures policy performance.
+
+We introduce \method{}, an evaluation framework for recursive self-improvement
+(RSI) in tool-using agents. It links the criteria exercised by a trajectory
+to the training decisions they inform and the policy outcomes measured
+after an update.
 
 \paragraph{Contributions.}
 \begin{itemize}
-\item \textbf{Versioned task measurement.} A typed task tree stores criterion weights and edit history. The same path shares determine score aggregation, probe prices and the priority of curriculum edits (Sections~\ref{sec:world-tree}--\ref{sec:rsi}).
-\item \textbf{Auditable process scores.} \gates{} uses conservative rubric evidence, priced probes, segment credit and critical vetoes. We prove a margin-conditioned stability bound and exact credit identities, and measure what separate admission calibration changes on held-out queries.
-\item \textbf{Controlled tests of adaptive curricula.} We distinguish the effect of tree-guided selection from the effect of tree growth using matched update budgets, and use an independent task verifier to measure whether the policy improves (Sections~\ref{sec:results}--\ref{sec:analysis}).
+\item \textbf{World-task decision tree.} Typed, versioned edits preserve a
+weighted task hierarchy. The same path shares govern scoring, probe costs
+and curriculum priorities. Shared ancestry distinguishes isolated, joint
+and cross-branch evaluation.
+\item \textbf{GATES process scoring.} Conservative rubric evidence and
+budgeted probes feed critical-subtree vetoes and segment credit. We derive
+a margin-conditioned stability bound and compare admission decisions on
+the same perturbed evidence.
+\item \textbf{RSI evaluation protocol.} We measure scorer behaviour, report
+policy outcomes by task composition, and gate candidate edits on target
+gain and retention. A sealed outcome panel provides a reference for
+assessing an updated policy (Sections~\ref{sec:results}--\ref{sec:analysis}).
 \end{itemize}

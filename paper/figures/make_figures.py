@@ -188,7 +188,7 @@ def overview():
         ("World-task tree", "teal", "Map exercised leaves", "Assign path shares"),
         ("GATES score", "ochre", "Evidence and probes", "Veto and Shapley"),
         ("Curriculum", "red", "Synthesize from deficits", "Gate · Quantile · Novelty"),
-        ("Policy update", "purple", "Train on admitted S", "Version policy and tree"),
+        ("Policy update", "purple", "Train on admitted S", "Candidate checkpoint"),
     ]
     for index, (title, theme, first, second) in enumerate(stages):
         x = 12 + 116 * index
@@ -202,16 +202,18 @@ def overview():
     feedback = COLORS["purple"][0]
     arrow(ax, [(516, 74), (516, 91), (67, 91), (67, 74)],
           color=feedback, dashed=True, width=1.05)
-    ax.text(290, 91, "Next round carries the new evidence, tree and policy",
+    ax.text(290, 91, "Next round uses the accepted tree and policy",
             fontsize=8.75, color=feedback, ha="center", va="center", zorder=7,
             bbox=dict(facecolor="white", edgecolor="none", pad=1.25))
     edge, fill = COLORS["gray"]
     frame(ax, 5, 101, 590, 15, fill=fill, edge=edge)
     glyph(ax, "shield", 17, 108.5, edge)
-    label(ax, 27, 108.5, "Fixed external evaluation", size=9, weight="bold", color=edge)
-    label(ax, 180, 108.5, "Immutable holdout", size=8.75)
-    arrow(ax, [(276, 108.5), (305, 108.5)], color=edge, width=1)
-    label(ax, 314, 108.5, "Verify task outcomes", size=8.75)
+    label(ax, 27, 108.5, "RSI evaluation", size=9, weight="bold", color=edge)
+    label(ax, 131, 108.5, "Score calibration", size=8.75)
+    label(ax, 251, 108.5, "Target gain and retention", size=8.75)
+    label(ax, 424, 108.5, "Sealed outcome panel", size=8.75)
+    for left, right in ((216, 241), (379, 414)):
+        arrow(ax, [(left, 108.5), (right, 108.5)], color=edge, width=1)
     arrow(ax, [(571, 74), (571, 101)], color=edge, width=0.85)
     label(ax, 564, 91, r"$\mathcal{P}_{t+1}$", size=9.5, align="right", color=edge)
     return fig

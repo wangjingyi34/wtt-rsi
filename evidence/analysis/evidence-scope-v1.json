@@ -12,6 +12,10 @@
     "evidence_tier": "controlled_restricted_choice_replay",
     "result": "evidence/analysis/matched-tree-factorial-v2.json"
   },
+  "evaluation_portfolio": {
+    "evidence_tier": "retrospective_calibrated_apb_and_paired_inventory_checkpoint_analysis",
+    "result": "evidence/analysis/evaluation-portfolio-v1.json"
+  },
   "gpt_repeat_pilot": {
     "evidence_tier": "masked_trace_same_model_repeat_study",
     "human_ratings": 0,

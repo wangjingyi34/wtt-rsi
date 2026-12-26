@@ -564,3 +564,75 @@ Division & $+0.00$ & $-1.78$ & $-0.44$ & $-3.11$ \\
 \caption{ASDiv policy-gate changes and one-sided 95\% lower bounds in percentage points.}
 \label{tab:asdiv-policy-gate}
 \end{table}
+
+\subsection{Admission stability and capability profiles}
+\label{app:evaluation-portfolio}
+
+We replay the archived APB judge draws on the original query-disjoint
+split of 135 calibration and 615 test traces. The GATES construction panel
+omits paraphrase and reorder; only those two probe families are used to
+audit decisions. We keep the remaining construction panel fixed across
+views. For each method, a threshold on the $0.01$ grid maximises the
+minimum balanced accuracy across clean, paraphrase and reorder on the
+calibration set. Ties favour clean balanced accuracy, then proximity to
+$0.40$, then the lower threshold. We use released final correctness as
+the reference on all three views of the same trace. A flip is a change
+from the clean decision on either audited view. Confidence intervals
+pair trajectories and resample query groups within domains.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& Cutoff & Flip (\%) & Clean BA & Clean FPR \\
+\midrule
+Flat mean & 0.66 & 13.82 & 0.667 & 0.277 \\
+Tree mean & 0.73 & 14.96 & 0.621 & 0.143 \\
+Robust mean & 0.53 & 8.29 & 0.667 & 0.283 \\
+GATES admission & 0.32 & 7.32 & 0.651 & 0.312 \\
+
+\bottomrule
+\end{tabular}
+\caption{Decision stability on the APB test traces. BA is balanced
+accuracy; FPR is false acceptance among incorrect trajectories.}
+\label{tab:admission-portfolio}
+\end{table}
+
+Robust mean and GATES share the same conservative leaf evidence and
+budgeted probe scores. Their paired difference in flip rates is
+$-0.98$ points (95\% CI $[-4.07,+1.95]$). Relative to Tree-mean,
+GATES yields fewer flips and more clean false admissions at the fitted
+operating points. The two outcomes quantify different aspects of
+admission.
+
+We pair each inventory reward arm with its supervised checkpoint
+on the same 144 held-out tasks per seed. Task composition defines the
+strata; each contains 48 cases from 12 templates. We average paired
+seed differences within cases and draw 4,000 paired bootstrap
+replicates over templates within each stratum. The change profile
+reports isolated (S), joint (J) and cross-branch (C) exact success.
+
+\begin{table}[!htb]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Reward & Pooled & S & J & C \\
+\midrule
+Outcome & 1.62 & 0.69 & 2.08 & 2.08 \\
+Flat & 0.23 & 0.69 & 0.69 & -0.69 \\
+Gate & 0.23 & 0.69 & 1.39 & -1.39 \\
+Full & -0.23 & 0.69 & 0.69 & -2.08 \\
+
+\bottomrule
+\end{tabular}
+\caption{Exact-success change from the supervised anchor, in percentage points.}
+\label{tab:composition-profile}
+\end{table}
+
+For the flat reward, the C change is $-0.69$ points (95\% CI
+$[-4.17,+2.08]$); for gate-only reward it is $-1.39$ points (CI
+$[-4.17,+1.39]$). A pooled point improvement can therefore coexist
+with a lower cross-branch estimate. The intervals allow gains and
+losses. This analysis uses previously trained checkpoints and supplies
+no new deployment result.

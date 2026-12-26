@@ -50,4 +50,10 @@ After oracle item repair & 0.6514 & rec. 1.00 & n/a & 45 \\
 \section{Conclusion}
 \label{sec:conclusion}
 
-\method{} records the criteria, probe costs and vetoes behind each curriculum update. On the evaluated tasks, tree-guided selection outperforms uniform selection in controlled replay, and the fixed probe panel yields smaller score changes under \gates{}. The reading-comprehension growth intervals span zero. On SVAMP, prioritising higher-error leaves lowers exact match despite changing many training selections. Judge scores and rule-verified performance can also diverge on individual inventory traces.
+
+\method{} links a versioned world-task decision tree, the \gates{} scorer
+and an RSI evaluation protocol. Tree-guided selection improves on uniform
+sampling in controlled replay. Critical-subtree admission is less sensitive
+to the two tested rewrites than ordinary mean scoring, and retention checks
+can reject a proposed update. Policy gains from changing the tree depend
+on the update and task; we measure them against fixed trees on sealed panels.

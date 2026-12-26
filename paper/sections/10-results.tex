@@ -80,8 +80,14 @@ With the frozen threshold, \gates{} has the lowest ECE point estimate ($0.0918$)
 
 \paragraph{Repeated GPT assessment.} Across three GPT passes, 183 of 240 masked traces have two or more numeric ratings ($\alpha=0.884$). Against the median GPT rating, calibrated minimum and mean rules reach balanced accuracies 0.732 and 0.869 with false acceptance rates of 1.9\% and 5.6\% on 136 complete holdout traces (Appendix~\ref{app:gpt-repeat-pilot}).
 
-\paragraph{Reading comprehension transfer.}
-On SQuAD~2.0~\citep{rajpurkar2018squad2}, the open-response 35B model obtains $51/80$ exact matches. Calibration favours requiring agreement on the two rubric criteria, yielding identical decisions for the critical minimum and mean. Both admit $69/80$ answers with balanced accuracy $0.554$ (Appendix~\ref{app:squad}).
+
+\paragraph{Decision stability and composition diagnostics.}
+On 615 APB test traces, \gates{} changes admission on $7.3\%$ of traces
+under paraphrase or reorder versus $15.0\%$ for Tree-mean (paired
+difference $-7.64$ points, 95\% CI $[-11.54,-3.74]$) and $8.3\%$
+for the ungated robust mean. In inventory, two reward arms improve
+pooled exact match by $0.23$ points each while their cross-branch
+estimates decline (Appendix~\ref{app:evaluation-portfolio}).
 
 \paragraph{Open-response policy updates.}
 In three matched 35B LoRA runs, the full arm changes exact match relative to the fixed tree by $+0.83$ points (article-group CI $[-2.22, +4.12]$). The full and fixed arms shared 42 of 48 selected slots across paired rounds (Appendix~\ref{app:open-qa-factorial}).
