@@ -1,0 +1,27 @@
+{
+  "calibration_amendment": "Partial fixed-arm outputs on the selection fold showed that invoice accuracy varies substantially from balance accuracy. We replaced the proposed 90%-95% absolute floor with a selection-fold lower-bound rule before comparing complete edit arms. The no-regression requirement and target gate were retained. No guard or confirmation case was run before this change.",
+  "candidate_edits": [
+    "flow",
+    "layout"
+  ],
+  "design": "Prospective controlled 35B matched retrieval evaluation after a calibration-only decoding preflight",
+  "examples_per_query": 2,
+  "gate_rule": "Target one-sided paired 95% lower bound > 0, exactly preserved input and outcomes in both old families, and each seed reaches the family accuracy floor fixed on the selection fold.",
+  "generation_preflight": "96-token discovery preflight hit the cap on 55 of the first 72 fixed-arm completions. Increase the common cap and accept terminal answer labels with optional typographic markup on the discovery fold before selecting any edit. No guard or confirmation scores used.",
+  "max_input_tokens": 512,
+  "max_output_tokens": 384,
+  "panel_sizes": {
+    "confirm": 240,
+    "guard": 96,
+    "select": 72
+  },
+  "retention_floor_rule": "Round the one-sided 95% Wilson lower bound of each old family worst fixed seed down on a 5-point grid. Exact input and outcome preservation remains mandatory.",
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "selection_rule": "Maximize paired calibration target gain among edits preserving both old-family prompts; tie by edit name. An edit that changes an old-family outcome is ineligible and may be evaluated as a shadow candidate.",
+  "source": "Original deterministic controlled ledger tasks; all confirmation prompts generated for the launch after gate freeze.",
+  "stability_rule": "Frozen edit accepted, nonzero selection changes per seed, all seed target contrasts positive, target and pooled paired 95% lower bounds > 0, and both old families preserved."
+}

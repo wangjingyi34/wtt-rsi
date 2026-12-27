@@ -1,0 +1,117 @@
+{
+  "checkpoint_config_and_index_sha256": {
+    "config.json": "14f1a7430d1af641c545ad54bff3c0541994dc5a8061cd58245ff6f484a0b1ba",
+    "model.safetensors.index.json": "0e83dee470bca51ebfd44394ac57cd7136e3ce497660af7c47c171348242e947",
+    "tokenizer-compat/tokenizer.json": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e",
+    "tokenizer-compat/tokenizer_config.json": "21cbc1e03ec4c0fe7b5c6d6a575000c6cb30839a0149d5eaf7262a05ad4fbb5c"
+  },
+  "completed_phases": {
+    "v1-select": [
+      {
+        "completed": "2026-12-27T10:34:48Z",
+        "receipt_count": 10,
+        "seed": 13,
+        "started": "2026-12-27T10:29:26Z"
+      },
+      {
+        "completed": "2026-12-27T10:34:39Z",
+        "receipt_count": 10,
+        "seed": 29,
+        "started": "2026-12-27T10:29:26Z"
+      },
+      {
+        "completed": "2026-12-27T10:34:50Z",
+        "receipt_count": 10,
+        "seed": 47,
+        "started": "2026-12-27T10:29:26Z"
+      }
+    ],
+    "v2-select": [
+      {
+        "completed": "2026-12-27T10:49:11Z",
+        "receipt_count": 10,
+        "seed": 13,
+        "started": "2026-12-27T10:31:58Z"
+      },
+      {
+        "completed": "2026-12-27T10:48:55Z",
+        "receipt_count": 10,
+        "seed": 29,
+        "started": "2026-12-27T10:31:58Z"
+      },
+      {
+        "completed": "2026-12-27T10:49:39Z",
+        "receipt_count": 10,
+        "seed": 47,
+        "started": "2026-12-27T10:31:58Z"
+      }
+    ],
+    "v3-confirm": [
+      {
+        "completed": "2026-12-27T12:01:56Z",
+        "receipt_count": 23,
+        "seed": 13,
+        "started": "2026-12-27T11:22:00Z"
+      },
+      {
+        "completed": "2026-12-27T12:01:30Z",
+        "receipt_count": 23,
+        "seed": 29,
+        "started": "2026-12-27T11:22:01Z"
+      },
+      {
+        "completed": "2026-12-27T11:59:54Z",
+        "receipt_count": 23,
+        "seed": 47,
+        "started": "2026-12-27T11:22:01Z"
+      }
+    ],
+    "v3-guard": [
+      {
+        "completed": "2026-12-27T11:20:36Z",
+        "receipt_count": 11,
+        "seed": 13,
+        "started": "2026-12-27T11:03:32Z"
+      },
+      {
+        "completed": "2026-12-27T11:19:46Z",
+        "receipt_count": 11,
+        "seed": 29,
+        "started": "2026-12-27T11:03:32Z"
+      },
+      {
+        "completed": "2026-12-27T11:21:52Z",
+        "receipt_count": 11,
+        "seed": 47,
+        "started": "2026-12-27T11:03:32Z"
+      }
+    ],
+    "v3-select": [
+      {
+        "completed": "2026-12-27T11:01:37Z",
+        "receipt_count": 13,
+        "seed": 13,
+        "started": "2026-12-27T10:44:18Z"
+      },
+      {
+        "completed": "2026-12-27T11:01:48Z",
+        "receipt_count": 13,
+        "seed": 29,
+        "started": "2026-12-27T10:44:18Z"
+      },
+      {
+        "completed": "2026-12-27T11:02:47Z",
+        "receipt_count": 13,
+        "seed": 47,
+        "started": "2026-12-27T10:44:18Z"
+      }
+    ]
+  },
+  "hardware": "Two Hygon DCUs per seed",
+  "model": "Qwen4-35B-A3B BF16, frozen weights",
+  "seeds": [
+    13,
+    29,
+    47
+  ]
+}

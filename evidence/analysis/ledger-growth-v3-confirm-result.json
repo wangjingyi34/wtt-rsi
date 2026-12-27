@@ -1,0 +1,164 @@
+{
+  "case_sha256": "f587a42ab9ce7efe3d0470054924d7f99cf3cddb95ca8fd387a51d8cb6e48826",
+  "contrasts": {
+    "flow": {
+      "adjustment": {
+        "change": 0.3375,
+        "changed_inputs": [
+          102,
+          93,
+          93
+        ],
+        "ci95": [
+          0.2770833333333333,
+          0.4041666666666666
+        ],
+        "groups": 20,
+        "lower95": 0.28541666666666665,
+        "n": 160,
+        "preserved_outcomes": false,
+        "seed_change": [
+          0.325,
+          0.40625,
+          0.28125
+        ],
+        "seed_correct": {
+          "fixed": [
+            42,
+            39,
+            47
+          ],
+          "flow": [
+            94,
+            104,
+            92
+          ]
+        }
+      },
+      "all": {
+        "change": 0.225,
+        "changed_inputs": [
+          102,
+          93,
+          93
+        ],
+        "ci95": [
+          0.1847222222222222,
+          0.26944444444444443
+        ],
+        "groups": 20,
+        "lower95": 0.19027777777777777,
+        "n": 240,
+        "preserved_outcomes": false,
+        "seed_change": [
+          0.21666666666666667,
+          0.2708333333333333,
+          0.1875
+        ],
+        "seed_correct": {
+          "fixed": [
+            115,
+            111,
+            125
+          ],
+          "flow": [
+            167,
+            176,
+            170
+          ]
+        }
+      },
+      "balance": {
+        "change": 0.0,
+        "changed_inputs": [
+          0,
+          0,
+          0
+        ],
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "groups": 20,
+        "lower95": 0.0,
+        "n": 40,
+        "preserved_outcomes": true,
+        "seed_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_correct": {
+          "fixed": [
+            38,
+            39,
+            39
+          ],
+          "flow": [
+            38,
+            39,
+            39
+          ]
+        }
+      },
+      "invoice": {
+        "change": 0.0,
+        "changed_inputs": [
+          0,
+          0,
+          0
+        ],
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "groups": 20,
+        "lower95": 0.0,
+        "n": 40,
+        "preserved_outcomes": true,
+        "seed_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_correct": {
+          "fixed": [
+            35,
+            33,
+            39
+          ],
+          "flow": [
+            35,
+            33,
+            39
+          ]
+        }
+      }
+    }
+  },
+  "decision": {
+    "active_arm": "flow",
+    "retention_pass": true,
+    "stable": true
+  },
+  "generation": {
+    "fixed": {
+      "cap_rate": 0.24722222222222223,
+      "mean_completion_tokens": 245.725,
+      "mean_prompt_tokens": 179.23888888888888,
+      "parse_rate": 0.7555555555555555
+    },
+    "flow": {
+      "cap_rate": 0.10972222222222222,
+      "mean_completion_tokens": 224.9638888888889,
+      "mean_prompt_tokens": 179.2486111111111,
+      "parse_rate": 0.8944444444444445
+    }
+  },
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "stage": "confirm"
+}

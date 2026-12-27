@@ -409,11 +409,10 @@ The held-out panel comprises 600 questions from 386 passages in the
 official development partition. We compare numerical answers by exact
 decimal equality against the released references.
 
-Both swap arms keep three of the four responses selected by the base
-tree. A replacement can enter the fourth position when it preserves
-or improves the base gate status, remains within the base-score
-margin, and outranks the boundary response under the edited tree and
-child criterion. The adaptive arm selects the best eligible response
+Both swap arms retain three base-tree responses. A replacement for
+the fourth must preserve or improve the base gate status, stay within
+the base-score margin, and outrank the boundary response under the
+edited tree and child criterion. The adaptive arm selects the best eligible response
 under the edited tree. The unguided arm samples uniformly from the
 eligible set. The fixed arm keeps the original top four. All three
 arms use the base-tree training reward, so edits affect selection
@@ -820,3 +819,72 @@ Seed & Fixed & Split & $\Delta$ (points) \\
 256 output tokens.}
 \label{tab:gsm-long}
 \end{table}
+
+% BEGIN LEDGER GROWTH
+\paragraph{Why a longer allowance did not establish a gain.}
+On the 256-token panel, the edit replaces 20 of 96 training positions.
+It corrects 25 answers the fixed tree misses and loses 28 that it
+gets right. The target stratum accounts for 16 gains and 19 losses.
+Each arm reaches the cap on 46 target outputs. These paired counts
+indicate limited separation under the tested selection rule. They
+leave the cause of individual errors unresolved.
+
+\subsection{Policy-gated growth in ledger reconciliation}
+\label{app:ledger-growth}
+We construct a controlled workflow in which a model infers how to
+apply a reserve from reference cases. One adjustment convention
+applies the reserve to units before valuation, and the other applies
+it to the monetary total. Balance and invoice form two protected
+sibling families. The oracle checks the integer answer. New panels
+use distinct numeric tuples and wording. A 96-token selection-fold
+preflight reveals frequent truncation. The matched run uses a
+384-token cap and two examples per prompt. Mixed-family batches
+produce discordance on 10 of 72 old-family predictions under the
+case-type edit, despite identical prompts. We rerun selection and keep families in separate
+batches for all subsequent phases.
+
+Three retrieval seeds vary tie-breaking with the same checkpoint
+and reference bank. The
+fixed tree ranks examples within the parent by IDF-weighted lexical
+overlap. Two ramification proposals partition adjustments by visible
+case type or office. Each proposed edit changes the set of eligible
+examples. It preserves the parent's mass and the two sibling routes.
+The model weights stay fixed. Greedy decoding and the 512-token
+input cap apply to all arms. In this one-edit setting, a flat
+selector with the same case-type filter would retrieve the same
+examples. The test measures the proposed routing distinction
+under the tree's edit rules.
+
+The 72-case selection fold ranks eligible edits by adjustment gain.
+For each old family, the worst fixed-tree seed sets an absolute floor
+from its one-sided Wilson lower bound, rounded down to a five-point
+grid. No changed input or changed outcome is allowed on either old
+family. On a separate 96-case gate fold, the candidate must clear the
+floors in every seed and the adjustment paired lower endpoint must
+exceed zero. The plan freezes before the 240-question confirmation.
+We resample 20 twelve-case blocks 10,000 times, keeping seed pairs
+and preserving the family mix.
+
+
+Selection-fold adjustment differences are $+23.61$ points for case type and $0.00$ points for office. The selected axis is case type. The frozen balance and invoice floors are 80.0\% and 25.0\%. On the gate fold the adjustment lower bound is $+32.29$ points. The gate approved the edit.
+
+On confirmation the adjustment contrast is $+33.75$ points (95\% CI $[+27.71, +40.42]$). The overall contrast is $+22.50$ points (95\% CI $[+18.47, +26.94]$). Both old families preserve every matched outcome and clear the frozen floors. Exact match is 96.7\% on balance and 89.2\% on invoice. Adjustment accuracy improves in every seed and both pooled lower endpoints are positive. The fixed and edited prompts differ on 102/93/93 of the 160 adjustment questions by seed. The parse rates are 75.6\% and 89.4\%, respectively. Among 279 adjustment pairs with both answers parseable, the fixed and split policies give 111 and 195 exact matches. This subset describes the jointly parseable outputs.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Seed & Fixed & Split & $\Delta$ (points) \\
+\midrule
+13 & 42 & 94 & $+32.50$ \\
+29 & 39 & 104 & $+40.62$ \\
+47 & 47 & 92 & $+28.12$ \\
+
+\bottomrule
+\end{tabular}
+\caption{Exact adjustment matches per 160 held-out ledger
+questions under the same two-example budget.}
+\label{tab:ledger-growth}
+\end{table}
+% END LEDGER GROWTH

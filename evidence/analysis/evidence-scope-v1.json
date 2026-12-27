@@ -49,6 +49,14 @@
     "evidence_tier": "planned_internal_study",
     "external_reference_observed": false
   },
+  "ledger_policy_growth": {
+    "confirmation": "evidence/analysis/ledger-growth-v3-confirm-result.json",
+    "decision": "evidence/analysis/ledger-growth-v3-plan.json",
+    "edit_accepted": true,
+    "evidence_tier": "controlled_generated_workflow_frozen_35b_demonstration_policy",
+    "execution_receipts": "evidence/analysis/ledger-growth-v3-run-manifest.json",
+    "stable_on_confirmation": true
+  },
   "open_qa_factorial": {
     "evidence_tier": "public_open_response_qa_matched_35b",
     "result": "evidence/analysis/open-qa-factorial-v1.json"

@@ -1,0 +1,25 @@
+{
+  "candidate_edits": [
+    "flow",
+    "layout"
+  ],
+  "design": "Prospective controlled 35B matched retrieval evaluation",
+  "examples_per_query": 2,
+  "gate_rule": "Target one-sided paired 95% lower bound > 0, exactly preserved input and outcomes in both old families, and each seed reaches the family accuracy floor fixed on the selection fold.",
+  "max_input_tokens": 512,
+  "max_output_tokens": 96,
+  "panel_sizes": {
+    "confirm": 240,
+    "guard": 96,
+    "select": 72
+  },
+  "retention_floor_rule": "Round each old family worst fixed seed accuracy down on a 5-point grid and clip to 90%-95%. No old-family regression allowed.",
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "selection_rule": "Maximize paired calibration target gain among edits preserving both old-family prompts; tie by edit name.",
+  "source": "Original deterministic controlled ledger tasks; all confirmation prompts generated for the launch after gate freeze.",
+  "stability_rule": "Frozen edit accepted, nonzero selection changes per seed, all seed target contrasts positive, target and pooled paired 95% lower bounds > 0, and both old families preserved."
+}

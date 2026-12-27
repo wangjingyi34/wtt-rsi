@@ -184,3 +184,21 @@ split. The shadow contrast is -0.36 points
 [Frozen plan](evidence/analysis/gsm8k-long-v1-plan.json) ·
 [Confirmation](evidence/analysis/gsm8k-long-v1-confirmation.json) ·
 [Run manifest](evidence/analysis/gsm8k-long-v1-run-manifest.json)
+
+## Calibration-guarded ledger growth
+
+The [ledger study](experiments/deployment/LEDGER_GROWTH.md) tests
+a transactional tree split with a frozen 35B checkpoint, the same
+reference bank, and two examples per request. A 72-case fold selects
+an edit, a separate 96-case fold applies the gate, and 240 new questions
+measure the frozen comparison. The gate approved the split by
+case type. On 160 held-out adjustment questions across three seeds,
+the paired difference is +33.75 points (95% CI [+27.71, +40.42]).
+The observed seed-conditional result meets
+the prespecified confirmation criterion for this controlled workflow.
+
+[Selection](evidence/analysis/ledger-growth-v3-select-result.json) ·
+[Frozen decision](evidence/analysis/ledger-growth-v3-plan.json) ·
+[Confirmation](evidence/analysis/ledger-growth-v3-confirm-result.json) ·
+[Execution manifest](evidence/analysis/ledger-growth-v3-run-manifest.json) ·
+[GSM8K failure analysis](evidence/analysis/gsm8k-long-v1-selection-diagnosis.json)

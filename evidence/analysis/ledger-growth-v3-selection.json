@@ -1,0 +1,21 @@
+{
+  "best": "flow",
+  "edited_mass": 0.3333333333333333,
+  "leaves_after": [
+    "balance",
+    "invoice",
+    "adjustment.0",
+    "adjustment.1"
+  ],
+  "leaves_before": [
+    "adjustment",
+    "balance",
+    "invoice"
+  ],
+  "retention_floors": {
+    "balance": 0.8,
+    "invoice": 0.25
+  },
+  "select_report_sha256": "e1dce7b11c16c7fae312e14b1ec341110f7083f912212d05e12a5cfaf07e8915",
+  "selection_pass": true
+}

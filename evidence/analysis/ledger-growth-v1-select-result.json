@@ -1,0 +1,319 @@
+{
+  "case_sha256": "2f4491b9b1f045ab5f4421bd6cf78fb1ee95a079b7feb6d0e17ce558a6677b2e",
+  "contrasts": {
+    "flow": {
+      "adjustment": {
+        "change": 0.020833333333333332,
+        "changed_inputs": [
+          16,
+          20,
+          19
+        ],
+        "ci95": [
+          -0.013888888888888888,
+          0.05555555555555555
+        ],
+        "groups": 6,
+        "lower95": -0.006944444444444444,
+        "n": 48,
+        "preserved_outcomes": false,
+        "seed_change": [
+          -0.020833333333333332,
+          0.020833333333333332,
+          0.0625
+        ],
+        "seed_correct": {
+          "fixed": [
+            1,
+            1,
+            1
+          ],
+          "flow": [
+            0,
+            2,
+            4
+          ]
+        }
+      },
+      "all": {
+        "change": 0.004629629629629629,
+        "changed_inputs": [
+          16,
+          20,
+          19
+        ],
+        "ci95": [
+          -0.032407407407407406,
+          0.0462962962962963
+        ],
+        "groups": 6,
+        "lower95": -0.027777777777777776,
+        "n": 72,
+        "preserved_outcomes": false,
+        "seed_change": [
+          0.0,
+          -0.013888888888888888,
+          0.027777777777777776
+        ],
+        "seed_correct": {
+          "fixed": [
+            10,
+            14,
+            14
+          ],
+          "flow": [
+            10,
+            13,
+            16
+          ]
+        }
+      },
+      "balance": {
+        "change": 0.0,
+        "changed_inputs": [
+          0,
+          0,
+          0
+        ],
+        "ci95": [
+          -0.1111111111111111,
+          0.1111111111111111
+        ],
+        "groups": 6,
+        "lower95": -0.08333333333333333,
+        "n": 12,
+        "preserved_outcomes": false,
+        "seed_change": [
+          0.08333333333333333,
+          0.0,
+          -0.08333333333333333
+        ],
+        "seed_correct": {
+          "fixed": [
+            8,
+            11,
+            12
+          ],
+          "flow": [
+            9,
+            11,
+            11
+          ]
+        }
+      },
+      "invoice": {
+        "change": -0.05555555555555555,
+        "changed_inputs": [
+          0,
+          0,
+          0
+        ],
+        "ci95": [
+          -0.1111111111111111,
+          0.0
+        ],
+        "groups": 6,
+        "lower95": -0.1111111111111111,
+        "n": 12,
+        "preserved_outcomes": false,
+        "seed_change": [
+          0.0,
+          -0.16666666666666666,
+          0.0
+        ],
+        "seed_correct": {
+          "fixed": [
+            1,
+            2,
+            1
+          ],
+          "flow": [
+            1,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "layout": {
+      "adjustment": {
+        "change": -0.006944444444444444,
+        "changed_inputs": [
+          0,
+          1,
+          0
+        ],
+        "ci95": [
+          -0.020833333333333332,
+          0.0
+        ],
+        "groups": 6,
+        "lower95": -0.020833333333333332,
+        "n": 48,
+        "preserved_outcomes": false,
+        "seed_change": [
+          0.0,
+          -0.020833333333333332,
+          0.0
+        ],
+        "seed_correct": {
+          "fixed": [
+            1,
+            1,
+            1
+          ],
+          "layout": [
+            1,
+            0,
+            1
+          ]
+        }
+      },
+      "all": {
+        "change": -0.004629629629629629,
+        "changed_inputs": [
+          0,
+          1,
+          0
+        ],
+        "ci95": [
+          -0.027777777777777776,
+          0.013888888888888888
+        ],
+        "groups": 6,
+        "lower95": -0.02314814814814815,
+        "n": 72,
+        "preserved_outcomes": false,
+        "seed_change": [
+          0.0,
+          -0.013888888888888888,
+          0.0
+        ],
+        "seed_correct": {
+          "fixed": [
+            10,
+            14,
+            14
+          ],
+          "layout": [
+            10,
+            13,
+            14
+          ]
+        }
+      },
+      "balance": {
+        "change": 0.0,
+        "changed_inputs": [
+          0,
+          0,
+          0
+        ],
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "groups": 6,
+        "lower95": 0.0,
+        "n": 12,
+        "preserved_outcomes": true,
+        "seed_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_correct": {
+          "fixed": [
+            8,
+            11,
+            12
+          ],
+          "layout": [
+            8,
+            11,
+            12
+          ]
+        }
+      },
+      "invoice": {
+        "change": 0.0,
+        "changed_inputs": [
+          0,
+          0,
+          0
+        ],
+        "ci95": [
+          -0.08333333333333333,
+          0.08333333333333333
+        ],
+        "groups": 6,
+        "lower95": -0.05555555555555555,
+        "n": 12,
+        "preserved_outcomes": false,
+        "seed_change": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "seed_correct": {
+          "fixed": [
+            1,
+            2,
+            1
+          ],
+          "layout": [
+            1,
+            2,
+            1
+          ]
+        }
+      }
+    }
+  },
+  "decision": {
+    "best": "flow",
+    "edited_mass": 0.3333333333333333,
+    "leaves_after": [
+      "balance",
+      "invoice",
+      "adjustment.0",
+      "adjustment.1"
+    ],
+    "leaves_before": [
+      "adjustment",
+      "balance",
+      "invoice"
+    ],
+    "retention_floors": {
+      "balance": 0.4,
+      "invoice": 0.0
+    },
+    "selection_pass": false
+  },
+  "generation": {
+    "fixed": {
+      "cap_rate": 0.7638888888888888,
+      "mean_completion_tokens": 88.13425925925925,
+      "mean_prompt_tokens": 175.4814814814815,
+      "parse_rate": 0.22685185185185186
+    },
+    "flow": {
+      "cap_rate": 0.7222222222222222,
+      "mean_completion_tokens": 86.51388888888889,
+      "mean_prompt_tokens": 175.47222222222223,
+      "parse_rate": 0.2824074074074074
+    },
+    "layout": {
+      "cap_rate": 0.7592592592592593,
+      "mean_completion_tokens": 88.09722222222223,
+      "mean_prompt_tokens": 175.47685185185185,
+      "parse_rate": 0.23148148148148148
+    }
+  },
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "stage": "select"
+}

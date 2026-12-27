@@ -1,0 +1,51 @@
+{
+  "changed_training_slots": {
+    "13": 8,
+    "29": 7,
+    "47": 5
+  },
+  "groups": {
+    "all": {
+      "both_parsed_outcome_00": 23,
+      "both_parsed_outcome_01": 2,
+      "both_parsed_outcome_10": 4,
+      "both_parsed_outcome_11": 717,
+      "edit_cap_hits": 59,
+      "fixed_cap_hits": 64,
+      "outcome_00": 70,
+      "outcome_01": 25,
+      "outcome_10": 28,
+      "outcome_11": 717
+    },
+    "retention": {
+      "both_parsed_outcome_00": 5,
+      "both_parsed_outcome_10": 1,
+      "both_parsed_outcome_11": 387,
+      "edit_cap_hits": 13,
+      "fixed_cap_hits": 18,
+      "outcome_00": 15,
+      "outcome_01": 9,
+      "outcome_10": 9,
+      "outcome_11": 387
+    },
+    "target": {
+      "both_parsed_outcome_00": 18,
+      "both_parsed_outcome_01": 2,
+      "both_parsed_outcome_10": 3,
+      "both_parsed_outcome_11": 330,
+      "edit_cap_hits": 46,
+      "fixed_cap_hits": 46,
+      "outcome_00": 55,
+      "outcome_01": 16,
+      "outcome_10": 19,
+      "outcome_11": 330
+    }
+  },
+  "interpretation": "Conditioning on parseable answers is descriptive. All rows remain in the paired primary analysis.",
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "training_slots_per_seed": 32
+}

@@ -93,6 +93,8 @@ estimates decline (Appendix~\ref{app:evaluation-portfolio}).
 
 \paragraph{Growth on GSM8K.} We test a division split with matched 35B updates and generated rationales~\citep{cobbe2021gsm8k}. At 256 tokens the gate rejected the split. On 280 new questions, the fixed and split policies score $88.7\%$ and $88.3\%$ exact match. The shadow contrast is $-0.36$ points (95\% CI $[-2.02, +1.43]$). The 128-token contrast is $+0.10$ points. See Appendices~\ref{app:gsm-growth}--\ref{app:gsm-long}.
 
+\paragraph{Calibration-guarded ledger growth.} Calibration commits a split by case type in a controlled ledger workflow. With two retrieved examples and frozen 35B weights, the change on 160 fresh adjustment cases is $+33.75$ points (95\% CI $[+27.71, +40.42]$). Both old families retain identical outcomes. Appendix~\ref{app:ledger-growth} reports retention and all three seeds.
+
 \paragraph{Open-response policy updates.}
 In three matched 35B LoRA runs, the full arm changes exact match relative to the fixed tree by $+0.83$ points (article-group CI $[-2.22, +4.12]$). The full and fixed arms shared 42 of 48 selected slots across paired rounds (Appendix~\ref{app:open-qa-factorial}).
 

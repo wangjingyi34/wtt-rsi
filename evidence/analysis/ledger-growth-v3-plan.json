@@ -1,0 +1,25 @@
+{
+  "accepted": true,
+  "best": "flow",
+  "edited_mass": 0.3333333333333333,
+  "guard_report_sha256": "df6aba07f5bf6e9f020db107ee8b13b3c45ee852020d288d7faa5f28a26ec324",
+  "guard_target_lower95": 0.32291666666666663,
+  "leaves_after": [
+    "balance",
+    "invoice",
+    "adjustment.0",
+    "adjustment.1"
+  ],
+  "leaves_before": [
+    "adjustment",
+    "balance",
+    "invoice"
+  ],
+  "retention_floors": {
+    "balance": 0.8,
+    "invoice": 0.25
+  },
+  "retention_pass": true,
+  "select_report_sha256": "e1dce7b11c16c7fae312e14b1ec341110f7083f912212d05e12a5cfaf07e8915",
+  "selection_pass": true
+}
