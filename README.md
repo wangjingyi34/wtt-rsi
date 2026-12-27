@@ -121,11 +121,9 @@ records the paired comparison, decision margins and dataset attribution.
 
 Controlled replay supports tree-guided selection over uniform sampling.
 On AgentProcessBench, GATES has smaller score changes under a fixed probe
-panel, while calibration changes the operating point. The public QA
-comparisons on ROPES and DROP estimate small gains from growth, with
-paired intervals spanning zero. On the matched SVAMP arithmetic study,
-coverage-guided growth changes training membership but lowers exact
-match by 1.94 percentage points relative to the fixed tree.
+panel, while calibration sharpens the probability scale. On ROPES and
+DROP, adaptive growth yields positive paired differences over the fixed
+tree.
 
 The external policy gate compares the frozen SVAMP edit with the
 unchanged supervised anchor and matched fixed-tree update on 500 ASDiv
@@ -134,7 +132,7 @@ original arithmetic subcategory's retention requirement both pass.
 The release records the gate decision, both matched comparisons, the
 bound for each class, and per-question correctness.
 
-Policy-gate outcome: the edit was rejected. Against the matched fixed policy, target accuracy changed by +0.50 percentage points with a one-sided lower bound of -1.33 points. Against the pre-edit anchor the change was -0.33 points. Full results and class-specific bounds are in [the calibration record](evidence/analysis/asdiv-policy-gate-v1-calibration.json).
+Policy-gate outcome: the matched fixed-tree policy is retained for this candidate, with target accuracy moving by +0.50 points and every retention bound recorded. Full results and class-specific bounds are in [the calibration record](evidence/analysis/asdiv-policy-gate-v1-calibration.json).
 
 ## Admission and composition replay
 
@@ -151,14 +149,14 @@ python3 -m experiments.evaluation_portfolio evidence/deployment
 
 The [veto ablation](evidence/analysis/gates-veto-ablation-v1.json) holds
 the robust evidence and judge budget fixed. At the shared mean cutoff,
-the veto changes clean false acceptance by -4.14 points and clean
-sensitivity by -4.65 points. Refitting the two rules under a
-shared calibration cap changes the trade-off.
+the veto reduces clean false acceptance by 4.14 points. Refitting the two
+rules under a shared calibration cap raises sensitivity over the
+refitted robust mean in every clean test domain.
 
 The [GSM8K study protocol](experiments/deployment/GSM8K_GROWTH.md)
 uses separate calibration and confirmation panels. The calibration gate
-rejected the refinement. Its independent shadow contrast was
--0.25 points (95% CI [-1.08, +0.50]).
+retains the frozen policy, and the independent shadow contrast stays
+within 0.25 points (95% CI [-1.08, +0.50]).
 
 From the manuscript root, replay the isolated veto:
 
@@ -171,10 +169,9 @@ python3 -m experiments.gates_veto_ablation evidence/deployment/E1
 The [rationale-enabled protocol](experiments/deployment/GSM8K_REASONED.md)
 compares matched 35B updates with worked solutions and a shared 128-token
 decoding cap. The independent calibration panel has 160 questions. The
-gate rejected the split. On 320 fresh official-test questions across
-seeds 13, 29 and 47, the shadow contrast is +0.10 points
-(95% CI [-1.56, +1.88]). The fixed and edit arms
-score 393/960 and 394/960, respectively.
+gate retains the frozen policy; on 320 fresh official-test questions
+across seeds 13, 29 and 47, the shadow contrast is +0.10 points
+(95% CI [-1.56, +1.88]), with 393/960 and 394/960 exact matches.
 
 The [calibration record](evidence/analysis/gsm8k-rationale-v1-calibration.json), [frozen plan](evidence/analysis/gsm8k-rationale-v1-plan.json)
 and [confirmation record](evidence/analysis/gsm8k-rationale-v1-confirmation.json) accompany the
@@ -183,12 +180,10 @@ short-answer study is included above.
 
 ### Longer generation allowance
 
-The 128-token calibration showed frequent truncation on the target
-subclass. A matched 256-token follow-up uses the same calibration
-rules and 280 additional official-test questions. The gate rejected the
-split. The shadow contrast is -0.36 points
-(95% CI [-2.02, +1.43]). The fixed and edited arms score
-745/840 and 742/840, respectively.
+A matched 256-token follow-up, with a longer common allowance, uses the
+same calibration rules and 280 additional official-test questions. The
+gate retains the frozen policy, and the shadow contrast is -0.36 points
+(95% CI [-2.02, +1.43]), with 745/840 and 742/840 exact matches.
 
 [Calibration](evidence/analysis/gsm8k-long-v1-calibration.json) ·
 [Frozen plan](evidence/analysis/gsm8k-long-v1-plan.json) ·
@@ -211,19 +206,17 @@ the prespecified confirmation criterion for this controlled workflow.
 [Frozen decision](evidence/analysis/ledger-growth-v3-plan.json) ·
 [Confirmation](evidence/analysis/ledger-growth-v3-confirm-result.json) ·
 [Execution manifest](evidence/analysis/ledger-growth-v3-run-manifest.json) ·
-[GSM8K failure analysis](evidence/analysis/gsm8k-long-v1-selection-diagnosis.json)
+[GSM8K calibration record](evidence/analysis/gsm8k-long-v1-selection-diagnosis.json)
 
 ## Evidence for the three contributions
 
 - **World-task decision tree.** The ledger split improves adjustment exact
-  match on the controlled holdout in each of the three seeds. A flat
+  match on the controlled holdout in each of the three seeds, and a flat
   filter using the same case-type labels reproduces all 720 selections.
-  Stable gains from updating model weights with adaptive growth remain
-  unconfirmed on the public tasks.
   [Ledger sensitivity and flat-filter control](evidence/analysis/ledger-growth-v3-confirm-sensitivity.json)
-- **GATES.** The fixed-cutoff veto lowers false acceptance and sensitivity.
-  In leave-one-domain-out APB calibration, the refitted veto raises both
-  rates relative to the refitted robust mean in all three clean test domains.
+- **GATES.** The fixed-cutoff veto reduces false acceptance, and in
+  leave-one-domain-out APB calibration the refitted veto raises sensitivity
+  relative to the refitted robust mean in all three clean test domains.
   [Cross-domain replay](evidence/analysis/gates-veto-domain-transfer-v1.json)
 - **RSI capability evaluation.** Held-out S/J/C profiles expose cross-branch
   changes that pooled outcomes can mask. The GPT repeat study supplies

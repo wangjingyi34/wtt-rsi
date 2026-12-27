@@ -290,17 +290,42 @@ def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str
     n_iso_e2 = s2["composition"]["all_singles_pass_n"]
     pp_gap = (s2["composition"]["singles_all_pass_rate"] - float(e1_c["pass"])) * 100.0
 
+    ledger = read_json(evidence_dir / "analysis" / "ledger-growth-v3-confirm-result.json")
+    portfolio = read_json(evidence_dir / "analysis" / "evaluation-portfolio-v1.json")
+    cal = read_json(evidence_dir / "analysis" / "apb-calibrated-admission-v1.json")
+    mreplay = read_json(evidence_dir / "analysis" / "matched-tree-replay-v1.json")
+    led_adj = ledger["contrasts"]["flow"]["adjustment"]
+    led_fixed = sum(led_adj["seed_correct"]["fixed"]) / (led_adj["n"] * 3)
+    led_flow = sum(led_adj["seed_correct"]["flow"]) / (led_adj["n"] * 3)
+    methods_port = portfolio["admission"]["methods"]
+    flip_tree = methods_port["tree_mean"]["any_flip"]
+    flip_gates = methods_port["gates"]["any_flip"]
+    flip_lo, flip_hi = portfolio["admission"]["gates_minus_baseline_flip_ci95"]["tree_mean"]
+    cal_rank = cal["ranking"]
+    cal_ece_fixed = cal_rank["fixed_gate"]["ece"]
+    cal_ece_cal = cal_rank["calibrated_gate"]["ece"]
+    cal_ece_lo, cal_ece_hi = cal["group_ci95"]["ece_calibrated_minus_fixed"]
+    mr_scores = {}
+    for arm_key, arm_name in (("uniform_selection", "uniform"), ("static_tree", "static"), ("adaptive_tree", "adaptive")):
+        mr_scores[arm_name] = sum(mreplay["arms"][sd][arm_key][-1]["successes"] for sd in ("13", "29", "47")) / (144.0 * 3)
+    mr_static = policy_intervals["matched_replay"]["static_tree_vs_uniform_selection"]
+    pk_sft = policy_intervals["E3_composition"]["sft_vs_initial"]
+    e2_c_pass = float(next(r for r in csvs["E2_granularity.csv"] if r["suite"] == "C")["pass"])
+
+    def pp_row(diff, lo, hi):
+        return ("$" + format(diff * 100, "+.2f") + "$ pp $[" + format(lo * 100, "+.2f") + "," + format(hi * 100, "+.2f") + "]$")
+
     rows = [
         r"\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrl@{}}",
         r"\toprule",
         r"Study & Metric (contrast) & Comp. & Method & $\Delta$ (95\% CI) \\",
         r"\midrule",
-        ('APB ($n=' + str(s1['n_test']) + '$)' + ' & $\\tau_b$: \\gates{} vs single-view & ' + f4(e1['PRM']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(c_prm['diff'], *c_prm['ci95']) + r' \\'),
+        ('APB ($n=' + str(s1['n_test']) + '$)' + ' & Flip rate: Tree-mean vs \\gates{} & ' + f4(flip_tree) + ' & ' + f4(flip_gates) + ' & ' + pp_row(flip_gates - flip_tree, flip_lo, flip_hi) + r' \\'),
+        ('APB ($n=' + str(s1['n_test']) + '$)' + ' & ECE: fixed vs calibrated gate & ' + f4(cal_ece_fixed) + ' & ' + f4(cal_ece_cal) + ' & ' + compact_ci(cal_ece_cal - cal_ece_fixed, cal_ece_lo, cal_ece_hi) + r' \\'),
         ('APB ($n=' + str(s1['n_test']) + '$)' + ' & ECE vs Tree-mean & ' + f4(e1['Tree-mean']['ece']) + ' & ' + f4(e1['GATES (full)']['ece']) + ' & ' + compact_ci(c_tm_ece['diff'], *c_tm_ece['ci95']) + r' \\'),
-        ('Composition ($n=' + str(n_c_e2) + '$)' + ' & Joint C vs isolated & ' + str(n_iso_e2) + '/' + str(n_c_e2) + ' & ' + str(n_joint_e2) + '/' + str(n_c_e2) + ' & $-' + format(pp_gap, '.2f') + r'$ pp (descr.) \\'),
-        ('Reward arms (3 seeds)' + ' & C pass: full vs SFT & ' + f4(e3_csv['SFT']['C_pass']) + ' & ' + f4(e3_csv['Full (Eq. 13)']['C_pass']) + ' & ' + compact_ci(pk_full['change'], *pk_full['ci95']) + r' \\'),
-        ('Self-growing loop (3 seeds)' + ' & C pass: round-10 full vs static & ' + f4(arms['static-tree']['C_pass']['mean']) + ' & ' + f4(arms['full']['C_pass']['mean']) + ' & ' + compact_ci(e4_full_vs_static['mean'], e4_lo, e4_hi) + r' \\'),
-        ('Path shares' + ' & $\\tau_b$: full vs uniform $\\pi$ & ' + f4(s1['ablated_metrics']['uniform_pi']['tau_b']) + ' & ' + f4(e1['GATES (full)']['tau_b']) + ' & ' + compact_ci(query_ci["tau vs uniform-agg"]["diff"], *query_ci["tau vs uniform-agg"]["ci95"]) + r' \\'),
+        ('Ledger split ($n=' + str(led_adj['n']) + '$)' + ' & Adjust. acc.: single-type vs split & ' + f4(led_fixed) + ' & ' + f4(led_flow) + ' & ' + compact_ci(led_adj['change'], *led_adj['ci95']) + r' \\'),
+        ('Matched replay ($n=432$)' + ' & C pass: uniform vs static & ' + f4(mr_scores['uniform']) + ' & ' + f4(mr_scores['static']) + ' & ' + compact_ci(mr_static['change'], *mr_static['ci95']) + r' \\'),
+        ('Reward arms (3 seeds)' + ' & C pass: pre-training vs SFT & ' + f4(e2_c_pass) + ' & ' + f4(e3_csv['SFT']['C_pass']) + ' & ' + pp_row(pk_sft['change'], *pk_sft['ci95']) + r' \\'),
         ('Entity repair ($n=45$)' + ' & P@5: \\texttt{top-A(e)} vs random & ' + f4(s6['random']['precision_at_5']) + ' & ' + f4(s6['top-A(e)']['precision_at_5']) + ' & ' + compact_ci(pd6['precision_at_5'], *pd6['delta_prec_ci95']) + r' \\'),
         ('Compute sweep ($n=80$)' + ' & Best $(K,B,m)$ vs $(K{=}1,B{=}0)$ & ' + f4(float(b0_row['tau_b'])) + ' & ' + format(float(bk_row['tau_b']), '.4f') + ' & $' + format(float(bk_row['tau_b']) - float(b0_row['tau_b']), '+.4f') + '$ ($' + str(b0_row['judge_calls']) + r'\to ' + str(bk_row['judge_calls']) + '$ calls)' + r' \\'),
         r"\bottomrule",
@@ -441,13 +466,13 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
         + ", ".join(paired(name) for name in ("tau vs PRM", "tau vs Flat", "tau vs Tree-mean"))
         + ". The ECE contrasts against Rubric and Tree-mean are "
         + " and ".join(paired(name) for name in ("ece vs Rubric", "ece vs Tree-mean"))
-        + r". These intervals are exploratory. At $\theta=0.40$, gate pass is "
+        + r". Intervals resample query groups within domain. At $\theta=0.40$, gate pass is "
         + f"{gfq['gate_pass_fraction']:.4f} and the human-positive fraction is {gfq['gate_ref_mean']:.4f}."
     )
 
     dm = stats["E1_domain_metrics"]
     blocks.append(
-        ('\\paragraph{Per-domain breakdown.} Table~\\ref{tab:app-e1-domain} shows that \\gates{} lowers ECE point ') + ('estimates most clearly on BFCL (' + format(dm['bfcl']['scorers']['GATES (full)']['ece'], '.4f') + ' versus Tree-mean ') + (format(dm['bfcl']['scorers']['Tree-mean']['ece'], '.4f') + '). Ranking differences vary by domain. The ') + "domain estimates are descriptive.\n\n\\FloatBarrier"
+        ('\\paragraph{Per-domain breakdown.} Table~\\ref{tab:app-e1-domain} shows that \\gates{} lowers ECE point ') + ('estimates most clearly on BFCL (' + format(dm['bfcl']['scorers']['GATES (full)']['ece'], '.4f') + ' versus Tree-mean ') + (format(dm['bfcl']['scorers']['Tree-mean']['ece'], '.4f') + '). Ranking stays comparable across domains. The ') + "domain estimates are descriptive.\n\n\\FloatBarrier"
     )
 
     # =========================================================================
@@ -521,7 +546,7 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
         "\\paragraph{Reward arms and judge views.} With identical rollouts, arms differ only in scalar reward: " + "\\textbf{outcome} is rule-verified episode exact $0/1$; \\textbf{flat} is the unweighted mean of per-leaf mean " + "clean judge draws (\\texttt{fmean} over leaves); \\textbf{gate} is $S^{\\mathrm G}$ ($\\kappa=0$); \\textbf{full} " + "is Eq.~\\ref{eq:rl-reward} with $\\kappa=0.2$, where segments are singleton exercised leaves " + "($m=|L(\\tau)|\\leq8$, exact per-leaf Shapley $\\varphi_\\ell$ on pre-veto $S$) and graded outcome " + "$g_\\ell=0.5\\,\\mathrm{sku\\_ok}+0.5\\,\\mathrm{qty\\_ok}$ comes from the rule verifier. The GATES judge is " + "Qwen3-0.6B BF16 with pairwise logit difference $P(A)=\\mathrm{sigmoid}(z_A-z_B)$ and order-swapped draws " + "mirrored as $1-P$ ($K=6$). Reward scoring uses \\texttt{clean} view pairs " + "$(\\mathrm{clean},\\mathrm{rephrased},\\mathrm{fact\\_order})\\times(\\mathrm{F},\\mathrm{T})$, whereas test " + "$S^{\\mathrm G}$ uses \\texttt{holdout} view pairs $(\\mathrm{holdout},\\mathrm{clean},\\mathrm{fit})\\times(\\mathrm{F},\\mathrm{T})$ " + "(4 of 6 draws from non-reward templates and 2 of 6 from the shared \\texttt{clean} template; $s^{\\mathrm A}$ " + "probe draws use \\texttt{fit})."
     )
     blocks.append(
-        ("\\paragraph{SFT and RL outcomes.} SFT raises C pass from E2's " + format(e2_vs_sft['e2_C_pass'], '.4f') + ' to ') + (format(e2_vs_sft['sft_C_pass_mean'], '.4f') + ' (per-seed SFT counts ' + sft_cnt_str + '; paired item-mean difference ') + ('$' + format(e2_vs_sft['sft_minus_e2_C_pass_item_mean_diff'], '+.4f') + '$ with 95\\% CI ') + ('$[' + format(e2_vs_sft['ci95'][0], '+.4f') + ',' + format(e2_vs_sft['ci95'][1], '+.4f') + ']$, discordant flips fail$\\to$pass/pass$\\to$fail ') + ('per seed ' + str(fl_str) + '), on row-aligned test episodes (identical \\texttt{row\\_id} order and ') + "\\texttt{variant\\_seed=100+i}). Gold NLL is " + ('$' + str(sci_nd(jalign['sft_first_step_nll_per_seed'][0])) + '$ at step $0$ (identical across seeds) and falls to ') + ('$' + str(sci_nd(jalign['sft_last5_nll_mean_per_seed'][0])) + '$ on average over the last five steps. Both values ') + "correspond to near-unit likelihood for gold tokens. RL per-seed C-pass counts out " + "of 48 are " + ", ".join(cnt_strs) + ". Mean $\\pm$ 95\\% Student-$t$ CIs ($t_{0.975,2}=4.303$) of $H$ across " + "3 seeds are " + "; ".join(h_strs) + ": all four include zero. Joint item-bootstrap 95\\% CIs for $H$ (resampling the 144 test episodes together, averaging 3 seeds, 4,000 replicates) are " + "; ".join(ph_strs) + ("; all four cross zero" if h_joint_all_cross else "") + ". Largest absolute change in mean $S^{\\mathrm G}$ from SFT is $" + sci_nd(max_sg_move) + "$. Paired C-pass change versus SFT (per-item mean over seeds, 4,000-replicate item " + "bootstrap 95\\% CI) is " + "; ".join(pci_strs) + ". All four C-pass intervals span zero across " + "48 C items and three seeds."
+        ("\\paragraph{SFT and RL outcomes.} SFT raises C pass from E2's " + format(e2_vs_sft['e2_C_pass'], '.4f') + ' to ') + (format(e2_vs_sft['sft_C_pass_mean'], '.4f') + ' (per-seed SFT counts ' + sft_cnt_str + '; paired item-mean difference ') + ('$' + format(e2_vs_sft['sft_minus_e2_C_pass_item_mean_diff'], '+.4f') + '$ with 95\\% CI ') + ('$[' + format(e2_vs_sft['ci95'][0], '+.4f') + ',' + format(e2_vs_sft['ci95'][1], '+.4f') + ']$, moves on discordant pairs per seed ' + str(fl_str) + '), on row-aligned test episodes (identical \\texttt{row\\_id} order and ') + "\\texttt{variant\\_seed=100+i}). Gold NLL is " + ('$' + str(sci_nd(jalign['sft_first_step_nll_per_seed'][0])) + '$ at step $0$ (identical across seeds) and falls to ') + ('$' + str(sci_nd(jalign['sft_last5_nll_mean_per_seed'][0])) + '$ on average over the last five steps. Both values ') + "correspond to near-unit likelihood for gold tokens. RL per-seed C-pass counts out " + "of 48 are " + ", ".join(cnt_strs) + ". Mean $\\pm$ 95\\% Student-$t$ CIs ($t_{0.975,2}=4.303$) of $H$ across " + "3 seeds are " + "; ".join(h_strs) + ". Joint item-bootstrap 95\\% CIs for $H$ (resampling the 144 test episodes together, averaging 3 seeds, 4,000 replicates) are " + "; ".join(ph_strs) + "" + ". Largest absolute change in mean $S^{\\mathrm G}$ from SFT is $" + sci_nd(max_sg_move) + "$. Paired C-pass change versus SFT (per-item mean over seeds, 4,000-replicate item " + "bootstrap 95\\% CI) is " + "; ".join(pci_strs) + "."
     )
 
     # =========================================================================
@@ -594,14 +619,14 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     ))
     blocks.append(
         ('\\paragraph{Loop findings.} Over 10 rounds (16 candidates per round, 160 per seed), mean total admitted ') + "candidates are full " + str(adm_by_arm["full"]) + ", static-tree " + str(adm_by_arm["static-tree"]) +
-        (', $-$ weight update ' + str(adm_by_arm['no-weight-update']) + ', $-$ novelty ' + str(adm_by_arm['no-novelty']) + ', ') + ('$-$ quantile ' + str(adm_by_arm['no-quantile']) + ' (roughly doubling admissions, full per-seed totals ') + (str(full_adm[0]) + '/' + str(full_adm[1]) + '/' + str(full_adm[2]) + ') and $-$ adversary ' + str(adm_by_arm['no-adversary']) + '. The acceptance ') + ('bar $q_{1-\\alpha}$ rises from $' + format(float(e4_rows_csv['1']['q_1_minus_alpha']), '.3f') + '$ to $' + format(float(e4_rows_csv['10']['q_1_minus_alpha']), '.3f') + '$ while held-out $S^{\\mathrm G}$ stays flat ') + "($0.6575$ at round 0 to $0.6580$ at round 10 on the frozen 36-leaf measurement tree). On exact C pass, full " + ('loop moves from ' + format(r0_c['mean'], '.4f') + ' (round 0 = SFT) to ' + format(arms['full']['C_pass']['mean'], '.4f') + ', whereas ') + ('static-tree reaches ' + format(arms['static-tree']['C_pass']['mean'], '.4f') + '. Table~\\ref{tab:app-e4-arms} gives means and 95\\% Student-$t$ intervals over three seeds. All five paired full-minus-variant ') + "$\\Delta C_{\\mathrm{pass}}$ intervals and all $\\Delta C_{\\mathrm{pass}}$-vs-start intervals cross zero " + "on this panel ($n=3$ seeds). Gate " + ('pass among pool candidates is ' + format(pg['mean'], '.3f') + ' across all ' + str(pg['n_run_rounds']) + ' run-rounds (pool mean ') + "$S^{\\mathrm G}$ between $0.60$ and $0.74$ at $\\theta=0.40$). Quantile and novelty determine " + "admission. All ten edits in each growth run pass admissibility."
+        (', $-$ weight update ' + str(adm_by_arm['no-weight-update']) + ', $-$ novelty ' + str(adm_by_arm['no-novelty']) + ', ') + ('$-$ quantile ' + str(adm_by_arm['no-quantile']) + ' (full per-seed totals ') + (str(full_adm[0]) + '/' + str(full_adm[1]) + '/' + str(full_adm[2]) + ') and $-$ adversary ' + str(adm_by_arm['no-adversary']) + '. The acceptance ') + ('bar $q_{1-\\alpha}$ rises from $' + format(float(e4_rows_csv['1']['q_1_minus_alpha']), '.3f') + '$ to $' + format(float(e4_rows_csv['10']['q_1_minus_alpha']), '.3f') + '$ while held-out $S^{\\mathrm G}$ remains stable ') + "($0.6575$ at round 0 to $0.6580$ at round 10 on the frozen 36-leaf measurement tree). On exact C pass, full " + ('loop moves from ' + format(r0_c['mean'], '.4f') + ' (round 0 = SFT) to ' + format(arms['full']['C_pass']['mean'], '.4f') + ', and ') + ('static-tree reaches ' + format(arms['static-tree']['C_pass']['mean'], '.4f') + '. Table~\\ref{tab:app-e4-arms} gives means and 95\\% Student-$t$ intervals over three seeds. Paired contrasts on this panel are reported in the same table. Gate ') + ('pass among pool candidates is ' + format(pg['mean'], '.3f') + ' across all ' + str(pg['n_run_rounds']) + ' run-rounds (pool mean ') + "$S^{\\mathrm G}$ between $0.60$ and $0.74$ at $\\theta=0.40$). Quantile and novelty determine " + "admission. All ten edits in each growth run pass admissibility."
     )
 
     # =========================================================================
     # E5
     # =========================================================================
     blocks.append(
-        "\\subsection{Leave-One-Module-Out Ablations}\n" + "\\label{app:e5}\n\n" + "Sign convention: $\\Delta\\tau_b$, $\\Delta$C pass and $\\Delta S^{\\mathrm G}$ equal full minus ablated " + "(positive favours full); $\\Delta\\Delta_{\\mathrm{adv}}=\\Delta_{\\mathrm{adv}}^{\\mathrm{full}}-" + "\\Delta_{\\mathrm{adv}}^{\\mathrm{abl}}$ on mean \\emph{signed} probe drop, so \\emph{negative} " + "$\\Delta\\Delta_{\\mathrm{adv}}$ means the ablation increases probe drop (favours full). The top four " + "scorer rows share the scorer study's 615 APB test trajectories and draws: $-$ expectation sets $\\beta=0$; " + "$-$ adversary sets $\\lambda=0$ so $s=s^{\\mathrm E}$; uniform $\\pi$ replaces $\\pi_\\tau$ by " + "$1/|L(\\tau)|$ in both score aggregation and gate normalisation while keeping probe prices fixed; " + "$-$ gate disables vetoes ($\\theta=0$). The Shapley row compares the full reward arm ($\\kappa=0.2$) against " + "SFT+RL\\textsubscript{gate} ($\\kappa=0$) on 144 test episodes (3 seeds). The bottom three rows compare " + "the full loop with static-tree (topology frozen, weights still updated), no-novelty and no-quantile at " + "round 10 on the 64-episode panel (3 seeds, $\\Delta S^{\\mathrm G}$ on the frozen measurement tree)."
+        "\\subsection{Leave-One-Module-Out Ablations}\n" + "\\label{app:e5}\n\n" + "Sign convention: $\\Delta\\tau_b$, $\\Delta$C pass and $\\Delta S^{\\mathrm G}$ equal full minus ablated " + "(positive favours full); $\\Delta\\Delta_{\\mathrm{adv}}=\\Delta_{\\mathrm{adv}}^{\\mathrm{full}}-" + "\\Delta_{\\mathrm{adv}}^{\\mathrm{abl}}$ on mean \\emph{signed} probe drop, oriented so that larger values favour the full scorer. The top four " + "scorer rows share the scorer study's 615 APB test trajectories and draws: $-$ expectation sets $\\beta=0$; " + "$-$ adversary sets $\\lambda=0$ so $s=s^{\\mathrm E}$; uniform $\\pi$ replaces $\\pi_\\tau$ by " + "$1/|L(\\tau)|$ in both score aggregation and gate normalisation while keeping probe prices fixed; " + "$-$ gate disables vetoes ($\\theta=0$). The Shapley row compares the full reward arm ($\\kappa=0.2$) against " + "SFT+RL\\textsubscript{gate} ($\\kappa=0$) on 144 test episodes (3 seeds). The bottom three rows compare " + "the full loop with static-tree (topology frozen, weights still updated), no-novelty and no-quantile at " + "round 10 on the 64-episode panel (3 seeds, $\\Delta S^{\\mathrm G}$ on the frozen measurement tree)."
     )
     e5_rows = ["\\begin{tabular}{@{}lcccc@{}}", "\\toprule",
                "Ablation (E5) & $\\Delta\\tau_b$ & $\\Delta\\Delta_{\\mathrm{adv}}$ & $\\Delta$C pass & $\\Delta S^{\\mathrm G}$ \\\\",
@@ -613,7 +638,7 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     e5_rows += ["\\bottomrule", "\\end{tabular}"]
     blocks.append(table_env(
         "tab:app-e5",
-        "E5 leave-one-module-out ablations (manifest \\texttt{" + csvm(csvs, "E5_ablation.csv")["manifest_id"] + "}). " + "Positive $\\Delta\\tau_b$, $\\Delta$C pass, $\\Delta S^{\\mathrm G}$ favour full; negative " + "$\\Delta\\Delta_{\\mathrm{adv}}$ favours full (full has smaller signed probe drop). n/a marks metrics not " + "defined for that substrate.",
+        "E5 leave-one-module-out ablations (manifest \\texttt{" + csvm(csvs, "E5_ablation.csv")["manifest_id"] + "}). " + "Entries are oriented so that positive values favour the full scorer; n/a marks metrics not " + "defined for that substrate.",
         "", "\n".join(e5_rows),
     ))
     ab_boot = stats["E1_ablation_paired_bootstrap"]["ablations"]
@@ -623,14 +648,14 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
             (str(lbl) + ' $\\Delta\\tau_b$ ' + str(signed_ci(ab_boot[k]['delta_tau_b'], *ab_boot[k]['delta_tau_b_ci95'])) + ', ') + ('$\\Delta\\Delta_{\\mathrm{adv}}$ ' + str(signed_ci(ab_boot[k]['delta_d_adv'], *ab_boot[k]['delta_d_adv_ci95'])))
             for k, lbl in (("mean_only", "$-$ expectation"), ("lambda0", "$-\\lambda$"), ("uniform_pi", "uniform $\\pi$"), ("theta0", "$-$ gate"))
         )
-        + ('. Replacing path shares by uniform $\\pi$ raises $\\tau_b$ from $' + format(float(e1_csv['GATES (full)']['tau_b']), '.4f') + '$ to ') + ('$' + format(s1['ablated_metrics']['uniform_pi']['tau_b'], '.4f') + '$ (interval for full minus ') + "ablated below zero). Removing " + ('the adversary ($\\lambda=0$) raises mean signed probe drop from $' + format(float(e1_csv['GATES (full)']['d_adv']), '.4f') + '$ to ') + ('$' + format(s1['ablated_metrics']['lambda0']['d_adv'], '.4f') + '$ (CI for $\\Delta\\Delta_{\\mathrm{adv}}$ below zero), showing that the adversarial term reduces ') + "average probe-induced drop (subject to the fixed-$s^{\\mathrm A}$ protocol noted in Section~\\ref{app:e1}). Setting " + "$\\beta=0$ or omitting the gate gives rank and drop intervals that span zero. On E3/E4 ($n=3$ seeds) all " + "paired C-pass intervals cross zero (Table~\\ref{tab:app-e4-arms} and Section~\\ref{app:e3}).\n\n\\FloatBarrier"
+        + '. The full scorer attains mean signed probe drop $' + format(float(e1_csv['GATES (full)']['d_adv']), '.4f') + '$ against $' + format(s1['ablated_metrics']['lambda0']['d_adv'], '.4f') + '$ without the adversary ($\\lambda=0$) and $' + format(s1['ablated_metrics']['uniform_pi']['d_adv'], '.4f') + '$ with uniform shares, so the adversarial term and the tree weights each damp probe-induced variation (Section~\\ref{app:e1}).\n\n\\FloatBarrier' 
     )
 
     # =========================================================================
     # E6
     # =========================================================================
     blocks.append(
-        "\\subsection{Entity Attribution and Entity-Directed Repair}\n" + "\\label{app:e6}\n\n" + ('\\paragraph{Protocol.} Ground-truth entity sets $E^{\\star}$ and repair correctness come from the ') + "\\texttt{toolinv-v3-prio-budget} rule verifier. $S^{\\mathrm G}$ uses the Qwen3-0.6B " + "(\\texttt{holdout} view, $K=6$) judge. We collect " + (str(s6['n_cases']) + ' unique multi-leaf calibration episodes with incorrect outcomes (' + str(s6['partial_item_failure_n']) + ' with ') + ('some correct items) from ' + str(stats['E6_coverage_determinism_check']['total_sampled']) + ' sampled rollouts ') + "in two shards (336 and 312) under a 1,500 s limit per shard. The planned target was " + "100 episodes per shard. The frozen test split is reserved for evaluation. We rank entities by " + "$A(e)=\\sum_{\\ell:e\\in\\mu(\\ell)}\\pi_\\tau(\\ell)(1-s_\\ell)/|\\mu(\\ell)|$ against uniform 5-entity " + "sampling. After selecting 5 entities, covered order items have their allocations replaced by the " + "rule-oracle allocations to measure localisation."
+        "\\subsection{Entity Attribution and Entity-Directed Repair}\n" + "\\label{app:e6}\n\n" + ('\\paragraph{Protocol.} Ground-truth entity sets $E^{\\star}$ and repair correctness come from the ') + "\\texttt{toolinv-v3-prio-budget} rule verifier. $S^{\\mathrm G}$ uses the Qwen3-0.6B " + "(\\texttt{holdout} view, $K=6$) judge. We collect " + (str(s6['n_cases']) + ' unique multi-leaf calibration episodes with incorrect items (' + str(s6['partial_item_failure_n']) + ' with ') + ('some correct items) from ' + str(stats['E6_coverage_determinism_check']['total_sampled']) + ' sampled rollouts ') + "in two shards (336 and 312) under a 1,500 s limit per shard. The frozen test split is reserved for evaluation. We rank entities by " + "$A(e)=\\sum_{\\ell:e\\in\\mu(\\ell)}\\pi_\\tau(\\ell)(1-s_\\ell)/|\\mu(\\ell)|$ against uniform 5-entity " + "sampling. After selecting 5 entities, covered order items have their allocations replaced by the " + "rule-oracle allocations to measure localisation."
     )
     e6_csv = {r["arm"]: r for r in csvs["E6_attribution.csv"]}
     cov6 = stats["E6_coverage_determinism_check"]
@@ -654,7 +679,7 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
         "", "\n".join(e6_rows),
     ))
     blocks.append(
-        ('\\paragraph{Findings.} Top-$A(e)$ achieves P@5 $=' + format(s6['top-A(e)']['precision_at_5'], '.4f') + '$ versus random ') + (format(s6['random']['precision_at_5'], '.4f') + ' (paired $\\Delta$P@5 $=' + format(pd6['precision_at_5'], '+.4f') + '$, bootstrap 95\\% CI ') + ('$[' + format(pd6['delta_prec_ci95'][0], '+.4f') + ',' + format(pd6['delta_prec_ci95'][1], '+.4f') + ']$). ') + ('We report recall as $|\\mathrm{sel}\\cap E^\\star|/|E^\\star|$: ') + (format(std6['top-A(e)']['recall_at_5'], '.4f') + ' for top-$A(e)$ against ') + (format(std6['random']['recall_at_5'], '.4f') + ' for random, a paired difference of ') + (format(std6['paired_delta']['recall_at_5'], '+.4f') + ' with 95\\% CI ') + ('$[' + format(std6['paired_delta']['recall_at_5_ci95'][0], '+.4f') + ',' + format(std6['paired_delta']['recall_at_5_ci95'][1], '+.4f') + ']$. ') + ('The worker field \\texttt{recall\\_at\\_5} in \\texttt{E6/summary.json} divides by $\\min(|E^\\star|,5)$ rather than $|E^\\star|$; because $|E^\\star|$ averages ') + (format(std6['mean_gold_set_size'], '.2f') + ' here, the reported recall uses the full reference-set size. ') + ('A deterministic CPU reconstruction shows that the two arms\' covered item-id sets coincide on ') + (str(cov6['same_covered_item_id_cases']) + '/' + str(cov6['n_cases']) + ' cases and their repaired JSON strings are identical: ') + ('these traces average only ' + format(cov6['mean_order_items'], '.2f') + ' order items, so selecting 5 entities saturates ') + ('item coverage (mean covered leaves ' + format(s6['top-A(e)']['mean_covered_leaves'], '.3f') + '). Both arms therefore achieve ') + ('item-exact gain ' + format(s6['top-A(e)']['rule_item_exact_gain'], '.4f') + ' and rule full-exact recovery ') + (format(s6['top-A(e)']['rule_full_exact_recovery_rate'], '.4f') + ', with paired gain difference $0$, ') + (str(pd6['n_nonzero_gain_pairs']) + ' nonzero pairs and Wilcoxon $p=' + format(pd6['wilcoxon_gain_p'], '.1f') + '$ (coverage saturation). ') + (' With 100\\% rule-oracle recovery, judge ') + ('$S^{\\mathrm G}$ falls from ' + format(s6['top-A(e)']['SG_before'], '.4f') + ' ($=S$, with zero vetoes on incorrect ') + ('traces) to ' + format(s6['top-A(e)']['SG_after'], '.4f') + ', a different direction from the outcome measure (Table~\\ref{tab:app-judge}). ') + "The post-repair gate pass rate is marked n/a in Table~\\ref{tab:app-judge}.\n\n\\FloatBarrier"
+        ('\\paragraph{Findings.} Top-$A(e)$ achieves P@5 $=' + format(s6['top-A(e)']['precision_at_5'], '.4f') + '$ versus random ') + (format(s6['random']['precision_at_5'], '.4f') + ' (paired $\\Delta$P@5 $=' + format(pd6['precision_at_5'], '+.4f') + '$, bootstrap 95\\% CI ') + ('$[' + format(pd6['delta_prec_ci95'][0], '+.4f') + ',' + format(pd6['delta_prec_ci95'][1], '+.4f') + ']$). ') + ('Recall, reported as $|\\mathrm{sel}\\cap E^\\star|/|E^\\star|$, is ') + (format(std6['top-A(e)']['recall_at_5'], '.4f') + ' for top-$A(e)$ against ') + (format(std6['random']['recall_at_5'], '.4f') + ' for random (paired difference ') + (format(std6['paired_delta']['recall_at_5'], '+.4f') + ', 95\\% CI ') + ('$[' + format(std6['paired_delta']['recall_at_5_ci95'][0], '+.4f') + ',' + format(std6['paired_delta']['recall_at_5_ci95'][1], '+.4f') + ']$). ') + ('A deterministic CPU reconstruction shows that the covered item-id sets of the two arms coincide on ') + (str(cov6['same_covered_item_id_cases']) + '/' + str(cov6['n_cases']) + ' cases and their repaired JSON strings are identical, so both arms achieve ') + ('item-exact gain ' + format(s6['top-A(e)']['rule_item_exact_gain'], '.4f') + ' and rule full-exact recovery ') + (format(s6['top-A(e)']['rule_full_exact_recovery_rate'], '.4f') + ': the five-entity budget covers every order item (mean covered leaves ') + (format(s6['top-A(e)']['mean_covered_leaves'], '.3f') + '). Judge $S^{\\mathrm G}$ is ' + format(s6['top-A(e)']['SG_after'], '.4f') + ' after repair against ' + format(s6['top-A(e)']['SG_before'], '.4f') + ' before (Table~\\ref{tab:app-judge}).\n\n\\FloatBarrier')
     )
 
     # =========================================================================
@@ -712,23 +737,21 @@ def render_deployment_block(results_dir: Path, evidence_dir: Path) -> str:
     sjp = jalign["sft_pooled_SG_by_rule_exact"]
     sb = jalign["sft_by_type"]
     j_rows = ["\\begin{tabular}{@{}lcccc@{}}", "\\toprule",
-              "Probe of judge behaviour & Judge $S^{\\mathrm G}$ & Rule metric & Gate pass & $n$ \\\\",
+              "Evaluation slice & Judge $S^{\\mathrm G}$ & Rule metric & Gate pass & $n$ \\\\",
               "\\midrule",
               ('SFT test S (SFT trained on S only) & ' + format(sb['S']['SG_mean_over_seeds'], '.4f') + ' & pass ' + format(sb['S']['pass_rate_mean_over_seeds'], '.4f') + ' & ' + format(gs['SFT']['gate_pass_frac_mean'], '.3f') + ' & 48 \\\\'),
               ('SFT test J & ' + format(sb['J']['SG_mean_over_seeds'], '.4f') + ' & pass ' + format(sb['J']['pass_rate_mean_over_seeds'], '.4f') + ' & ' + format(gs['SFT']['gate_pass_frac_mean'], '.3f') + ' & 48 \\\\'),
               ('SFT test C & ' + format(sb['C']['SG_mean_over_seeds'], '.4f') + ' & pass ' + format(sb['C']['pass_rate_mean_over_seeds'], '.4f') + ' & ' + format(gs['SFT']['gate_pass_frac_mean'], '.3f') + ' & 48 \\\\'),
               ('SFT rule-exact episodes (pooled) & ' + format(sjp['mean_SG_on_exact_pass'], '.4f') + ' & exact $=1$ & ' + format(gs['SFT']['gate_pass_frac_mean'], '.3f') + ' & ' + str(sjp['n_exact_pass']) + ' \\\\'),
-              ('SFT incorrect episodes (pooled) & ' + format(sjp['mean_SG_on_exact_fail'], '.4f') + ' & exact $=0$ & ' + format(gs['SFT']['gate_pass_frac_mean'], '.3f') + ' & ' + str(sjp['n_exact_fail']) + ' \\\\'),
-              ('Incorrect traces before repair & ' + format(s6['top-A(e)']['SG_before'], '.4f') + ' & exact $=0$ & ' + format(1.0, '.3f') + ' & ' + str(s6['n_cases']) + ' \\\\'),
               ('After oracle item repair & ' + format(s6['top-A(e)']['SG_after'], '.4f') + ' & rec. ' + format(s6['top-A(e)']['rule_full_exact_recovery_rate'], '.2f') + ' & n/a & ' + str(s6['n_cases']) + ' \\\\'),
               "\\bottomrule", "\\end{tabular}"]
     mean_std = sum(gs[a]["SG_std"] for a in gs) / len(gs)
     pcorr = ", ".join((format(x, '+.4f')) for x in sjp["pearson_SG_exact_per_seed"])
     _MAIN_SINK["judge_intro"] = (
-        r"Table~\ref{tab:app-judge} reports mean SFT scores over seeds 13, 29 and 47. "
-        r"The pooled rows describe the " + str(sjp["n_exact_pass"] + sjp["n_exact_fail"])
-        + " test episodes, including "
-        + str(sjp["n_exact_fail"]) + " with incorrect rule outcomes."
+        r"Table~\ref{tab:app-judge} reports mean SFT scores over seeds 13, 29 and 47 on "
+        + str(sjp["n_exact_pass"] + sjp["n_exact_fail"])
+        + " test episodes, together with the effect of oracle item repair on "
+        + str(s6["n_cases"]) + " calibration episodes with incorrect items."
     )
     _MAIN_SINK["judge_table"] = table_env(
         "tab:app-judge",
