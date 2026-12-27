@@ -14,7 +14,7 @@ Ledger split ($n=160$) & Adjust. acc.: single-type vs split & 0.2667 & 0.6042 & 
 Matched replay ($n=432$) & C pass: uniform vs static & 0.2708 & 0.5833 & $+0.3125\ [+0.2477,+0.3843]$ \\
 Reward arms (3 seeds) & C pass: pre-training vs SFT & 0.8958 & 0.9514 & $+5.56$ pp $[-1.39,+17.36]$ \\
 Entity repair ($n=45$) & P@5: \texttt{top-A(e)} vs random & 0.8444 & 0.8800 & $+0.0356\ [-0.0133,+0.0844]$ \\
-Compute sweep ($n=80$) & Best $(K,B,m)$ vs $(K{=}1,B{=}0)$ & 0.3709 & 0.4285 & $+0.0576$ ($216\to 2146$ calls) \\
+Compute sweep ($n=80$) & $\tau_b$: $K{=}3$, $B{=}0.5$ (per-leaf) vs $K{=}1$ & 0.3334 & 0.4247 & $+0.0913$ ($242\to 930$ calls) \\
 \bottomrule
 \end{tabular*}
 \caption{Deployment-proxy summary (16 DCUs, frozen CSVs).}
@@ -79,8 +79,7 @@ deployment-proxy and APB results. Reported CIs are at the 95\% level.
 \paragraph{Probe sensitivity and calibration.}
 At the frozen threshold, \gates{} reaches ECE $0.0918$ and a mean
 absolute fixed-panel shift of $0.0295$, the lowest values in
-Table~\ref{tab:e1}; its $\tau_b$ ($0.3325$) is also within the
-$0.33$--$0.37$ range of the six scorers. Query-disjoint calibration selects $\theta=0.35$
+Table~\ref{tab:e1}. Query-disjoint calibration selects $\theta=0.35$
 and lowers test ECE to $0.0701$ (paired change $-0.0217$, CI
 $[-0.0357,-0.0062]$), with balanced accuracy rising from $0.6364$ to
 $0.6530$ and admission from $29.6\%$ to $38.9\%$. The calibrated
@@ -91,35 +90,39 @@ sharpens the probability scale without disturbing the ranking.
 On 615 APB traces, paraphrasing or reordering changes admission for
 $7.3\%$ under the critical-subtree rule, against $15.0\%$ for Tree-mean
 and $8.3\%$ for an ungated robust mean. The paired reduction against
-Tree-mean is $7.64$ points (95\% CI for the reduction $[3.74,11.54]$):
-the veto rule halves the fraction of decisions that a rewrite can flip.
+Tree-mean is $7.64$ points (CI for the reduction $[3.74,11.54]$),
+halving the fraction of decisions that a rewrite can flip.
 
 \paragraph{Veto ablation.}
 At a fixed cutoff, adding the veto to the robust mean cuts clean false
-acceptance by $4.14$ points. When each domain refits its cutoff, the
-veto raises sensitivity over the refitted mean in all three clean test
-domains (Appendix~\ref{app:veto-isolation}), so cutoff and veto can be
-tuned together.
+acceptance by $4.14$ points (CI $[2.18,6.43]$). When each domain refits
+its cutoff, the veto reaches clean sensitivity $61.5\%$ against $52.5\%$
+without the veto ($+8.97$ points, CI $[4.78,13.29]$) and raises
+sensitivity over the refitted mean in all three clean test domains
+(Appendix~\ref{app:veto-isolation}), so cutoff and veto can be tuned
+together.
 
 \paragraph{Ledger growth.}
 Separate calibration approves a split by case type. With two
 examples per prompt and frozen 35B weights, the split gains $33.75$
 points on 160 held-out adjustment cases (CI $[27.71,40.42]$), with
 positive differences in each seed. All paired outcomes are retained
-in both protected families. A flat case-type filter reproduces these selections on all 720
-case--seed pairs, locating the active mechanism in the calibrated
-split rule; the tree provides the versioned routing rule, the protected
-family bounds and the audit trail that make the split admissible
-(Appendix~\ref{app:ledger-growth}).
+in both protected families. A flat case-type filter reproduces these
+selections on all 720 case--seed pairs; the tree contributes the
+versioned routing rule, protected family bounds and audit trail that
+make the split admissible (Appendix~\ref{app:ledger-growth}).
 
 \paragraph{Reward shaping and ten-round growth.}
 SFT raises C-pass from $0.8958$ to $0.9514$ ($+5.56$ points,
-CI $[-1.39,17.36]$). Reward arms stay within $2.1$ points of the SFT
-anchor ($+2.08$ for outcome rewards, $-2.08$ for full rewards). Over ten rounds the tree adds ten
-leaves, all 180 rounds preserve the receipt prefix, and C-pass stays
-above $0.92$ in both arms ($0.9236$ for the growing loop against
-$0.9653$ for the fixed tree; Tables~\ref{tab:app-rsi}
-and~\ref{tab:app-e4-arms}).
+CI $[-1.39,17.36]$). The outcome-reward arm reaches $0.9722$ (group CI
+for the gain $[0.00,4.17]$). The four reward arms stay within $2.1$
+points of the anchor, with tool use at $1.000$ and held-out
+$S^{\mathrm G}$ moving by at most $3.01\times10^{-4}$. Over ten rounds
+the tree adds ten leaves, all 180 rounds preserve the receipt prefix,
+the acceptance bar rises from $0.671$ to $0.727$, and held-out
+$S^{\mathrm G}$ on the frozen tree stays between $0.6575$ and $0.6582$.
+C-pass remains above $0.92$ in both arms ($0.9236$ growing, $0.9653$
+fixed; Tables~\ref{tab:app-rsi} and~\ref{tab:app-e4-arms}).
 
 \paragraph{Growth on GSM8K.}
 The calibration gate retains the seed tree at both rationale
@@ -134,17 +137,16 @@ $+0.83$ points (article-group CI $[-2.22,+4.12]$); the arms share 42
 of 48 selection slots (Appendix~\ref{app:open-qa-factorial}).
 
 \paragraph{ROPES and DROP.}
-The revised ROPES gate applies one of two edits per seed; on 360 new
-questions, the difference from fixed is $+0.46$ points
-(CI $[-0.64,+1.55]$), with 33 of 36 shared selection slots
-(Appendix~\ref{app:ropes-growth-v2}). On 600 single-number
+On 360 new ROPES questions, the revised gate's difference from fixed
+is $+0.46$ points (CI $[-0.64,+1.55]$), with 33 of 36 shared selection
+slots (Appendix~\ref{app:ropes-growth-v2}). On 600 single-number
 DROP questions~\citep{dua2019drop}, adaptive minus fixed selection
-changes exact match by $+0.89$ points (CI $[-0.28,+2.08]$), and the
-adaptive and unguided arms coincide (Appendix~\ref{app:drop-frontier}).
+changes exact match by $+0.89$ points (CI $[-0.28,+2.08]$;
+Appendix~\ref{app:drop-frontier}).
 
 \paragraph{ASDiv calibration.}
 On 500 external ASDiv problems~\citep{miao2020asdiv}, the matched
-candidate changes multi-operation exact match by $+0.50$ points. The
+candidate changes multi-operation exact match by $+0.50$ points; the
 one-sided lower bound of $-1.33$ keeps the fixed tree, so the gate
 admits an edit only on clear evidence
 (Appendix~\ref{app:asdiv-policy-gate}).
@@ -152,21 +154,27 @@ admits an edit only on clear evidence
 \paragraph{Module ablations.}
 The full scorer attains the smallest signed probe drop, $0.0056$,
 against $0.0098$ with uniform shares and $0.0121$ at $\lambda=0$: the
-adversarial term and tree weights each damp probe-induced variation
+adversarial term and tree weights each damp probe-induced variation.
+Removing the veto reduces $\tau_b$ by $0.0011$ and raises that drop by
+$0.0022$, and removing Shapley shaping lowers C-pass by $0.69$ points
 (Table~\ref{tab:app-e5}).
 
 \paragraph{Entity attribution.}
-Both rankings cover the same items in all 45 cases at a five-entity
-budget. At one entity, top attribution reaches precision $1.000$
-against $0.867$ for random selection (template CI $[0.057,0.222]$);
-oracle repair restores exact outcomes, with the mean judge score
-within $0.006$ of its pre-repair value (Table~\ref{tab:app-judge}).
+Both rankings cover the same items in all 45 cases. At one entity, top
+attribution reaches precision $1.000$ against $0.867$ for random
+selection (template CI $[0.057,0.222]$); oracle repair restores exact
+outcomes, with a mean judge score of $0.6514$ after repair
+(Table~\ref{tab:app-judge}).
 
 \paragraph{Controlled replay.}
 On 144 restricted-choice items, \gates{} reaches ECE $0.245$ against
-$0.515$ for Tree-mean, with $\tau_b$ $0.670$ and $0.715$; deficit-selected
-oracle repair also recovers more repairs than uniform selection
-(Appendix~\ref{app:controlled}).
+$0.515$ for Tree-mean, with $\tau_b$ $0.670$ and $0.715$. In the
+option-head training study on the same 144 states, Shapley shaping
+lifts exact success to $128/144$ in every seed, from $117$--$119$ for
+the gated score without shaping ($+6.7$ points, group CI $[1.6,12.7]$),
+closing most of the distance to an outcome oracle at $130$--$131$;
+deficit-selected oracle repair also recovers more repairs than uniform
+selection (Appendix~\ref{app:controlled}).
 
 \paragraph{Matched replay.}
 At equal candidate and update budgets, static and adaptive selection
@@ -174,3 +182,10 @@ exceed uniform selection by $31.25$ and $22.45$ points (template-group
 CIs $[24.77,38.43]$ and $[16.67,28.70]$). Reweighting alone matches
 the static tree, so the gains come from the tree's weighting rather
 than from extra updates (Appendix~\ref{app:followup}).
+
+\paragraph{Compute and fidelity.}
+On the 80-trace cost grid, three views with adversarial budget $0.5$
+raise per-leaf $\tau_b$ from $0.3334$ with one view to $0.4247$ for
+$930$ against $242$ judge calls ($+0.0913$), at a median latency of
+$2.0$\,s; the grid maximum is $0.4285$ at $2{,}146$ calls
+(Table~\ref{tab:app-e7}).

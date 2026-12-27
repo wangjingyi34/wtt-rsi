@@ -15,6 +15,16 @@ analysis, limitations and conclusion, keeps every reported number tied to
 the frozen evidence, and regenerates the review manuscript (31 pages), the
 reading copies and all archives.
 
+A follow-up strength pass (2026-12-28) surfaces the most informative
+contrasts in the body: the outcome-reward arm reaches 0.9722 C-pass while
+held-out $S^{\mathrm G}$ moves by at most $3.01\times10^{-4}$ across reward
+definitions; the acceptance bar rises from 0.671 to 0.727 while held-out
+$S^{\mathrm G}$ stays between 0.6575 and 0.6582; Shapley shaping reaches
+128/144 in every seed in the controlled option-head study; a three-view
+per-leaf setting raises $\tau_b$ by 0.0913 at 930 calls on the compute
+grid; and the deployment summary reports the largest-gain compute point.
+The manuscript remains 31 pages with the body ending on page 8.
+
 ## ACL 2027 submission package
 
 - [Complete delivery bundle](releases/acl2027/ACL2027-WTT-RSI-submission-bundle.zip)
@@ -132,10 +142,16 @@ records the paired comparison, decision margins and dataset attribution.
 
 Controlled replay supports tree-guided selection over uniform sampling.
 On AgentProcessBench, the critical-subtree veto roughly halves admission
-churn under paraphrasing and reordering (7.3% against 15.0% for
-path-weighted mean scoring), and query-disjoint calibration lowers
-expected calibration error from 0.0918 to 0.0701. On ROPES and DROP,
-adaptive growth yields positive paired differences over the fixed tree.
+churn under paraphrasing and reordering (7.3% against 15.0% and 8.3% for
+path-weighted and robust means), and query-disjoint calibration lowers
+expected calibration error from 0.0918 to 0.0701 while lifting balanced
+accuracy from 0.6364 to 0.6530. In matched replay, static and adaptive
+selection exceed uniform by 31.25 and 22.45 points; on the 80-trace cost
+grid, three-view per-leaf scoring raises $\tau_b$ from 0.3334 to 0.4247 at
+930 calls, and the grid maximum is 0.4285. In the controlled option-head
+study, Shapley shaping reaches 128/144 in every seed against 117-119 for
+the gated score. On ROPES and DROP, adaptive growth yields positive paired
+differences over the fixed tree.
 
 The external policy gate compares the frozen SVAMP edit with the
 unchanged supervised anchor and matched fixed-tree update on 500 ASDiv
@@ -241,8 +257,10 @@ the prespecified confirmation criterion for this controlled workflow.
 
 ## Verification and release checks
 
-The 2026-12-28 release updates `paper/`, `experiments/fill_paper_from_results.py`
-and `releases/acl2027/`. The following checks pass on the released tree:
+The 2026-12-28 strength pass updates `paper/`, `experiments/fill_paper_from_results.py`
+and `releases/acl2027/`. It changes the compute row of the deployment summary to
+the largest-gain point and adds the body results listed above. The following
+checks pass on the released tree:
 
 ```sh
 python3 -m pytest tests -q                                       # 64 passed

@@ -284,6 +284,9 @@ def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str
     e7_lookup = {(r["K"], r["B"], r["m"]): r for r in csvs["E7_cost.csv"]}
     bk_row = e7_lookup[(str(best["K"]), str(best["B"]), str(best["m"]))]
     b0_row = e7_lookup[("1", "0", str(best["m"]))]
+    bg_row = max(e7_lookup.values(), key=lambda r: float(r["tau_b"]) - float(e7_lookup[("1", "0", r["m"])]["tau_b"]))
+    bg_b0 = e7_lookup[("1", "0", bg_row["m"])]
+    bg_m = "per-leaf" if bg_row["m"] == "per-leaf" else "$m{=}" + str(bg_row["m"]) + "$"
 
     n_c_e2 = s2["by_type"]["C"]["n"]
     n_joint_e2 = int(round(float(e1_c["pass"]) * n_c_e2)) if (e1_c := next(r for r in csvs["E2_granularity.csv"] if r["suite"] == "C")) else 0
@@ -327,7 +330,7 @@ def render_main_deployment_summary(results_dir: Path, evidence_dir: Path) -> str
         ('Matched replay ($n=432$)' + ' & C pass: uniform vs static & ' + f4(mr_scores['uniform']) + ' & ' + f4(mr_scores['static']) + ' & ' + compact_ci(mr_static['change'], *mr_static['ci95']) + r' \\'),
         ('Reward arms (3 seeds)' + ' & C pass: pre-training vs SFT & ' + f4(e2_c_pass) + ' & ' + f4(e3_csv['SFT']['C_pass']) + ' & ' + pp_row(pk_sft['change'], *pk_sft['ci95']) + r' \\'),
         ('Entity repair ($n=45$)' + ' & P@5: \\texttt{top-A(e)} vs random & ' + f4(s6['random']['precision_at_5']) + ' & ' + f4(s6['top-A(e)']['precision_at_5']) + ' & ' + compact_ci(pd6['precision_at_5'], *pd6['delta_prec_ci95']) + r' \\'),
-        ('Compute sweep ($n=80$)' + ' & Best $(K,B,m)$ vs $(K{=}1,B{=}0)$ & ' + f4(float(b0_row['tau_b'])) + ' & ' + format(float(bk_row['tau_b']), '.4f') + ' & $' + format(float(bk_row['tau_b']) - float(b0_row['tau_b']), '+.4f') + '$ ($' + str(b0_row['judge_calls']) + r'\to ' + str(bk_row['judge_calls']) + '$ calls)' + r' \\'),
+        ('Compute sweep ($n=80$)' + ' & $\\tau_b$: $K{=}' + str(bg_row["K"]) + '$, $B{=}' + format(float(bg_row["B"]), "g") + '$ (' + bg_m + ') vs $K{=}1$ & ' + f4(float(bg_b0['tau_b'])) + ' & ' + format(float(bg_row['tau_b']), '.4f') + ' & $' + format(float(bg_row['tau_b']) - float(bg_b0['tau_b']), '+.4f') + '$ ($' + str(bg_b0['judge_calls']) + r'\to ' + str(bg_row['judge_calls']) + '$ calls)' + r' \\'),
         r"\bottomrule",
         r"\end{tabular*}",
     ]
