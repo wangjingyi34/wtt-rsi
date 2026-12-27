@@ -4,6 +4,16 @@ WTT-RSI versions a task hierarchy alongside the evidence used to evaluate
 tool-using trajectories. GATES combines noisy leaf judgments, fixed-budget
 perturbation probes, path weights, segment credit and vetoes.
 
+## ACL 2027 submission package
+
+- [Complete delivery bundle](releases/acl2027/ACL2027-WTT-RSI-submission-bundle.zip)
+- [Anonymous submission PDF](releases/acl2027/acl2027-rsi-anonymous-review.pdf) · [Main text and references](releases/acl2027/acl2027-rsi-main-text.pdf) · [Supporting material](releases/acl2027/acl2027-rsi-supporting-material.pdf)
+- [Standalone LaTeX source](releases/acl2027/acl2027-rsi-latex-source.zip) · [Software ZIP](releases/acl2027/wtt-rsi-software-anonymous.zip) · [Data ZIP](releases/acl2027/wtt-rsi-data-anonymous.zip)
+- [Submission instructions](releases/acl2027/submission-readme.md) · [File checksums](releases/acl2027/SHA256SUMS.txt) · [Follow-up experiment handoff](releases/acl2027/WORKBUDDY-NEXT.md)
+
+Build the standalone LaTeX project with `make -C paper`. For OpenReview,
+use the anonymous submission PDF and the separate software and data archives.
+
 ## Reproduce the inventory diagnostics
 
 Python 3.10+ is sufficient for the core framework, benchmark and scoring checks.
