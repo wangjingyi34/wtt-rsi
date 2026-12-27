@@ -58,13 +58,12 @@ w_v\leftarrow \tilde w_v \Big/ \sum_{u\in\mathrm{ch}(p)}\tilde w_u,
 r(\tau)=S^{\mathrm G}(\tau)+G(\tau)\kappa\sum_{i=1}^{m}\varphi_i g_i.
 \label{eq:rl-reward}
 \end{equation}
-In the generic design $\bar\Delta_v$ is the mass-weighted mean leaf deficit over measured children (incomplete sibling support receives no update), keeping weights positive with sibling sum $1$ (Appendix~\ref{app:proofs}). Here $g_i\in[0,1]$ is segment outcome and $\kappa\ge0$ weights signed Shapley shaping on gate-passing traces. Growth commits iff (I1)--(I5) hold on reweighted $T_t^w$, and the policy is fine-tuned on admitted traces with a KL-regularised clipped objective on $r(\tau)$~\citep{schulman2017ppo,shao2024deepseekmath}. All loop constants are frozen before the runs and listed in Table~\ref{tab:app-config}.
+In the generic design $\bar\Delta_v$ is the mass-weighted mean leaf deficit over measured children (incomplete sibling support receives no update), keeping weights positive with sibling sum $1$ (Appendix~\ref{app:proofs}). Here $g_i\in[0,1]$ is segment outcome and $\kappa\ge0$ weights signed Shapley shaping on gate-passing traces. The reference loop checks (I1)--(I5) on $T_t^w$ and fine-tunes the policy on admitted traces with a KL-regularised clipped objective on $r(\tau)$~\citep{schulman2017ppo,shao2024deepseekmath}. All loop constants are frozen before the runs and listed in Table~\ref{tab:app-config}.
 
 \paragraph{Validating proposed edits.}
-A structural check tests whether an edit preserves the tree invariants.
-The ROPES study checks how the proposed tree ranks fixed calibration
-responses (Appendix~\ref{app:ropes-guarded}). The policy-level gate
-instead trains from a shared anchor and evaluates the candidate and
-fixed-tree updates against independent answers. It requires a target
-gain and retention of existing capabilities before promotion
-(Appendices~\ref{app:asdiv-policy-gate} and~\ref{app:gsm-growth}).
+Structural checks enforce (I1)--(I5). In the policy-level variant, we
+train the edited and fixed-tree policies from one anchor and compare
+them on a separate calibration panel. An edit is eligible when the
+paired lower bound exceeds zero on targeted skills and the prespecified
+retention margin on existing skills. We freeze that decision before
+evaluating on new holdout questions (Appendix~\ref{app:gsm-growth}).

@@ -91,7 +91,7 @@ estimates decline (Appendix~\ref{app:evaluation-portfolio}).
 
 \paragraph{Isolating the veto.} With the robust score and admission cutoff held fixed, the veto changes clean false acceptance by $-4.14$ points and sensitivity by $-4.65$ points. When refitted under a common calibration cap, the veto admits more correct and more incorrect answers on test (Appendix~\ref{app:veto-isolation}).
 
-\paragraph{Growth on GSM8K.} We split the long-calculation branch by division and compare matched 35B updates~\citep{cobbe2021gsm8k}. The calibration gate rejected the edit. On 400 held-out problems, edit minus fixed exact match is $-0.25$ points (95\% CI $[-1.08, +0.50]$) (Appendix~\ref{app:gsm-growth}).
+\paragraph{Growth on GSM8K.} We test a division split with matched 35B updates and generated rationales~\citep{cobbe2021gsm8k}. At 256 tokens the gate rejected the split. On 280 new questions, the fixed and split policies score $88.7\%$ and $88.3\%$ exact match. The shadow contrast is $-0.36$ points (95\% CI $[-2.02, +1.43]$). The 128-token contrast is $+0.10$ points. See Appendices~\ref{app:gsm-growth}--\ref{app:gsm-long}.
 
 \paragraph{Open-response policy updates.}
 In three matched 35B LoRA runs, the full arm changes exact match relative to the fixed tree by $+0.83$ points (article-group CI $[-2.22, +4.12]$). The full and fixed arms shared 42 of 48 selected slots across paired rounds (Appendix~\ref{app:open-qa-factorial}).

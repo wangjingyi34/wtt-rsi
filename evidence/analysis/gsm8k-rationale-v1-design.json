@@ -1,0 +1,25 @@
+{
+  "cohort_sha256": "f8be64cd0cfd54e11b4724ab46d169c2f00b5d3d66e15f712f697284f379fa16",
+  "confirmation": "positive point estimates in all seeds and positive paired 95% lower bound",
+  "deterministic_numeric_answer_verifier": true,
+  "excluded_old_group_count": 760,
+  "frozen_gate": "Positive one-sided 95% target bound and retention lower bound greater than -2 points",
+  "generation_cap": 128,
+  "panels": {
+    "calibration": 160,
+    "test": 320,
+    "train": 160
+  },
+  "proposal": "Divide four-or-more-calculation branch into division and non-division",
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "selected_per_round": 4,
+  "source_sha256": {
+    "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+  },
+  "update_rounds": 8
+}

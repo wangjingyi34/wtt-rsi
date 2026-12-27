@@ -155,3 +155,32 @@ From the manuscript root, replay the isolated veto:
 ```sh
 python3 -m experiments.gates_veto_ablation evidence/deployment/E1
 ```
+
+## Rationale-enabled GSM8K growth
+
+The [rationale-enabled protocol](experiments/deployment/GSM8K_REASONED.md)
+compares matched 35B updates with worked solutions and a shared 128-token
+decoding cap. The independent calibration panel has 160 questions. The
+gate rejected the split. On 320 fresh official-test questions across
+seeds 13, 29 and 47, the shadow contrast is +0.10 points
+(95% CI [-1.56, +1.88]). The fixed and edit arms
+score 393/960 and 394/960, respectively.
+
+The [calibration record](evidence/analysis/gsm8k-rationale-v1-calibration.json), [frozen plan](evidence/analysis/gsm8k-rationale-v1-plan.json)
+and [confirmation record](evidence/analysis/gsm8k-rationale-v1-confirmation.json) accompany the
+[run manifest](evidence/analysis/gsm8k-rationale-v1-run-manifest.json) and paired receipts. The prior
+short-answer study is included above.
+
+### Longer generation allowance
+
+The 128-token calibration showed frequent truncation on the target
+subclass. A matched 256-token follow-up uses the same calibration
+rules and 280 additional official-test questions. The gate rejected the
+split. The shadow contrast is -0.36 points
+(95% CI [-2.02, +1.43]). The fixed and edited arms score
+745/840 and 742/840, respectively.
+
+[Calibration](evidence/analysis/gsm8k-long-v1-calibration.json) ·
+[Frozen plan](evidence/analysis/gsm8k-long-v1-plan.json) ·
+[Confirmation](evidence/analysis/gsm8k-long-v1-confirmation.json) ·
+[Run manifest](evidence/analysis/gsm8k-long-v1-run-manifest.json)

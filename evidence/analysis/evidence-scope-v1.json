@@ -24,8 +24,25 @@
     "human_ratings": 0,
     "result": "evidence/analysis/gpt-repeat-pilot-v1.json"
   },
+  "gsm8k_long_budget_growth": {
+    "calibration": "evidence/analysis/gsm8k-long-v1-calibration.json",
+    "confirmation": "evidence/analysis/gsm8k-long-v1-confirmation.json",
+    "edit_accepted": false,
+    "evidence_tier": "public_benchmark_fresh_group_disjoint_rationale_enabled",
+    "frozen_plan": "evidence/analysis/gsm8k-long-v1-plan.json",
+    "generation_cap": 256,
+    "run_manifest": "evidence/analysis/gsm8k-long-v1-run-manifest.json"
+  },
   "gsm8k_matched_growth": {
     "result": "evidence/analysis/gsm8k-growth-v1-confirmation.json"
+  },
+  "gsm8k_rationale_growth": {
+    "calibration": "evidence/analysis/gsm8k-rationale-v1-calibration.json",
+    "confirmation": "evidence/analysis/gsm8k-rationale-v1-confirmation.json",
+    "edit_accepted": false,
+    "evidence_tier": "public_benchmark_fresh_group_disjoint_rationale_enabled",
+    "frozen_plan": "evidence/analysis/gsm8k-rationale-v1-plan.json",
+    "run_manifest": "evidence/analysis/gsm8k-rationale-v1-run-manifest.json"
   },
   "internal_confirmation": {
     "blind_labels_observed": 0,

@@ -728,3 +728,95 @@ Candidate split & 19 & 21 & 23 & 63 \\
 \caption{Exact matches on 400 GSM8K confirmation questions per seed.}
 \label{tab:gsm-growth}
 \end{table}
+
+\subsection{Rationale-enabled growth on GSM8K}
+\label{app:gsm-rationale}
+
+We repeat the division split with worked solutions for supervised
+training and a prompt that asks for calculations followed by a
+numeric answer. The adaptation and calibration panels contain 160
+questions each from official train. The confirmation panel has
+320 questions from official test. The three panels have disjoint
+normalised question groups and exclude every group used in
+Appendix~\ref{app:gsm-growth}. A target question has at least four
+calculation annotations. Each panel is balanced by target status
+and division status. Only the question and output instructions
+appear in the policy prompts.
+
+Both 35B adapters start from the same 16-example anchor within
+each seed. Each arm makes eight updates of four examples. Two
+retention examples are shared in every update. The fixed arm
+samples two from four target candidates. The edit takes one
+from each child of the split. Greedy decoding has the same
+128-token cap. A deterministic verifier compares the final
+numeric answer with the reference. Missing or invalid final
+answers count as incorrect.
+
+The one-sided paired 95\% calibration lower bound must exceed
+zero on the 80 target questions and $-2$ points on the 80 retention
+questions. The decision is hashed before confirmation. On
+calibration, the target contrast is $-0.83$ points (lower
+bound $-4.17$) and the retention contrast is $-1.67$ points
+(lower bound $-5.00$). The gate retained the fixed tree and sent the frozen candidate to shadow evaluation.
+
+The confirmation interval resamples question groups within depth
+strata 10,000 times and conditions on the three observed seeds.
+The paired edit contrast is $+0.10$ points (95\% CI $[-1.56, +1.88]$).
+The target and retention contrasts are $-1.25$ and
+$+1.46$ points, respectively. The edit replaces 8/7/5
+of 32 training positions by seed. The effects do not meet the prespecified criterion of a positive contrast in every seed and a positive pooled lower endpoint.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & 13 & 29 & 47 & Total \\
+\midrule
+Fixed tree & 128 & 130 & 135 & 393 \\
+Candidate split & 133 & 132 & 129 & 394 \\
+\bottomrule
+\end{tabular}
+\caption{Exact matches on 320 fresh GSM8K questions per seed.}
+\label{tab:gsm-rationale}
+\end{table}
+
+The fixed and edit policies produce parseable answers on
+42.5\% and 42.9\% of completions, respectively.
+58.6\% and 58.4\% reach the token cap. The mean
+completion lengths are 114.3 and 114.4 tokens. Generation
+and supervision also differ from the short-answer study, so the
+two protocols give separate comparisons.
+
+
+\subsection{Longer generation allowance on GSM8K}
+\label{app:gsm-long}
+More than 80\% of target completions in the 128-token calibration
+study reached the cap in both arms. We raised the common allowance
+to 256 tokens, with decoding batches of 20. The training examples,
+candidate pools, arm definitions, calibration items and eligibility
+rule carried over. A separate group-disjoint confirmation panel
+contains 280 official-test questions, 70 per stratum, excluding
+every group in the earlier two studies.
+
+
+On calibration, target exact match changes by $-2.08$ points (lower bound $-5.42$). Retention exact match changes by $-0.42$ points (lower bound $-2.50$). The gate retained the fixed tree. Confirmation evaluates the split in shadow mode. Target cap-hit rates are $7.5\%$ for the fixed tree and $8.8\%$ for the candidate.
+
+The 280-question confirmation contrast is $-0.36$ points (paired 95\% CI $[-2.02, +1.43]$). On the target and retention strata it is $-0.71$ and $0.00$ points, respectively. The effects do not satisfy the prespecified stability criterion. The fixed and split arms yield final numeric answers on $91.7\%$ and $91.9\%$ of completions, with cap-hit rates of $7.6\%$ and $7.0\%$.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Seed & Fixed & Split & $\Delta$ (points) \\
+\midrule
+13 & 251 & 245 & $-2.14$ \\
+29 & 246 & 251 & $+1.79$ \\
+47 & 248 & 246 & $-0.71$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact matches on 280 fresh GSM8K questions per seed at
+256 output tokens.}
+\label{tab:gsm-long}
+\end{table}

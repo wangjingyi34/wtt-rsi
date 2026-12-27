@@ -1,0 +1,54 @@
+{
+  "benchmark": "GSM8K, rationale-enabled paired growth evaluation",
+  "hardware": "Two Hygon DCUs per seed",
+  "model": "Qwen4-35B-A3B BF16 attention LoRA",
+  "phases": {
+    "calibrate": {
+      "dispatch": "gsm8k-rationale-v1-calibrate-dispatch.json",
+      "receipt": "gsm8k-rationale-v1-calibrate-receipts.json",
+      "workers": [
+        {
+          "completed": "2026-12-27T04:09:02Z",
+          "events": 34,
+          "seed": 13
+        },
+        {
+          "completed": "2026-12-27T04:09:22Z",
+          "events": 34,
+          "seed": 29
+        },
+        {
+          "completed": "2026-12-27T04:09:49Z",
+          "events": 34,
+          "seed": 47
+        }
+      ]
+    },
+    "confirm": {
+      "dispatch": "gsm8k-rationale-v1-confirm-dispatch.json",
+      "receipt": "gsm8k-rationale-v1-confirm-receipts.json",
+      "workers": [
+        {
+          "completed": "2026-12-27T04:49:23Z",
+          "events": 50,
+          "seed": 13
+        },
+        {
+          "completed": "2026-12-27T04:48:44Z",
+          "events": 50,
+          "seed": 29
+        },
+        {
+          "completed": "2026-12-27T04:48:46Z",
+          "events": 50,
+          "seed": 47
+        }
+      ]
+    }
+  },
+  "seeds": [
+    13,
+    29,
+    47
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "env": {
+    "CASE_SHA256": "b30b455451c3c2e29c7abd6a7a6cf75aa6a3cfff65d14ec803b208b810866aca",
+    "GENERATION_CAP": "256",
+    "GEN_BS": "20",
+    "N_DCU": "2",
+    "PHASE": "confirm",
+    "PLAN_SHA256": "0d7454447123f69d243b6b6df336a7c2f8aa6e040b4969aa71f1cec152e4f189"
+  },
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "sha256": {
+    "bf16_common.py": "499e5e51ace1f90f9b3f9d3652b5445bcbedd497c3cefa2cbd16f90fec0b115b",
+    "cases.gz.b64": "a8c9c426c506aeab0597d5be55a134a6ecabc1adc49ce7f6870ab30d1d484c8c",
+    "drop_frontier_cohort.py": "ecc2b6d71cec15a82d3952b60e911fec08e77463506bac718c4792d253d4179c",
+    "drop_frontier_worker.py": "9f70d387d330a2a7a6704fd76896b18f96de85e9bf0b556ffe0e36c594d50e75",
+    "fast_moe.py": "16a14d4eaa27b5a49ee6dcee70a477a730421fd21cc871462789c46229708a0d",
+    "frontier_growth.py": "4e8994922af0c7217faa7366b5571f8d1e4c89573e24ce936cb7150f3e06556e",
+    "gsm8k_reasoned_worker.py": "a2ea46c82de0a089a5254b9ab620d41ec5b7f6ab3d2e2ea9bc86acecf94e5ac7",
+    "guarded_growth.py": "ed666b8f557e12f2095e30c0a4cd1aeec99e500ff0233b60b4cb997ce2b108ce",
+    "main.py": "b2b45c804956cc7ee294328a882f57ee3a97e6d52b07ac216f4b11aa54b9696c",
+    "open_qa_guarded.py": "c67565715da7bbd778c9b293f5fbb5cf3ce2ede235bba41c4b94e98efe7a1e4b",
+    "plan.json": "0d7454447123f69d243b6b6df336a7c2f8aa6e040b4969aa71f1cec152e4f189",
+    "production_e1_hygon_smoke.py": "5a7e3358213d5d5b69b78b1857ff0119ff17010395e7c2f0d906136952a5ca10",
+    "ropes_growth_v2.py": "da453ba314acaafb8542b60d77f693b78bd0d41d69d94e6be1ff4bd7121dd070",
+    "squad_gate_transfer.py": "88ec14e406831ffc4442eab78ed343cdb2a755cd5267b12de2b71d36b9541102",
+    "toolinv_env.py": "b3d761a7b3aa1d22add5aff6ba06374040448e4e9fa9f225a23dae148e1e7d1c"
+  }
+}

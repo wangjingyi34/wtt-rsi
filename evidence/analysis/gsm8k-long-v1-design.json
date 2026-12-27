@@ -1,0 +1,28 @@
+{
+  "carryover": "The 128-token study's training and calibration items, anchor schedules, arm definitions and gate rule are held fixed.",
+  "cohort_sha256": "0a629676aa380438fdcde719a26dafe9afdc2b915bb8b2a8ce034c337ee5eb1a",
+  "confirmation": "positive point estimates in all seeds and positive paired 95% lower bound",
+  "confirmation_split": "New GSM8K official test groups, excluding both prior comparisons.",
+  "deterministic_numeric_answer_verifier": true,
+  "excluded_old_group_count": 760,
+  "frozen_gate": "Positive one-sided 95% target bound and retention lower bound greater than -2 points",
+  "generation_cap": 256,
+  "panels": {
+    "calibration": 160,
+    "test": 280,
+    "train": 160
+  },
+  "proposal": "Divide four-or-more-calculation branch into division and non-division",
+  "reason_for_followup": "The 128-token calibration cap was reached by over 80% of target completions in both arms.",
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "selected_per_round": 4,
+  "source_sha256": {
+    "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+  },
+  "update_rounds": 8
+}
