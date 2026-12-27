@@ -1,13 +1,15 @@
 """Check matched ledger receipts and freeze the selected structural edit."""
 import argparse
-from collections import defaultdict
-from math import floor, sqrt
+from collections import Counter, defaultdict
+from math import floor, log, sqrt
 import json
 from pathlib import Path
 from random import Random
 from statistics import fmean
 
-from ledger_growth import ARMS, CAP, FAMILIES, SEEDS, SHOTS, SIZE, compact, digest, fixtures, prompts, tree
+from ledger_growth import (
+    ARMS, CAP, FAMILIES, FLOW, SEEDS, SHOTS, SIZE, bank, compact, digest, fixtures, prompts, tree, words,
+)
 from ledger_growth_worker import CHUNK
 
 RESAMPLES = 10000
@@ -165,6 +167,62 @@ def status(stage, contrasts, plan):
             "active_arm": arm if plan["accepted"] else "fixed"}
 
 
+def flat_case_type_picks(cases, seed):
+    """A case-type filter with the same bank, lexical ranker and tie-break."""
+    reference = bank()
+    inverse_counts = Counter(word for row in reference for word in words(row["question"]))
+    case_types = {alias: kind for vocab in FLOW.values()
+                  for kind, aliases in enumerate(vocab) for alias in aliases}
+
+    def key(row):
+        if row["family"] != "adjustment":
+            return row["family"], None
+        case_type = row["question"].split("Case type: ", 1)[1].split(".", 1)[0]
+        return row["family"], case_types[case_type]
+
+    buckets = defaultdict(list)
+    for row in reference:
+        buckets[key(row)].append((row["id"], words(row["question"])))
+    choices = {}
+    for case in cases:
+        query_words = words(case["question"])
+        candidates = []
+        for row_id, reference_words in buckets[key(case)]:
+            relevance = sum(log((len(reference) + 1) / inverse_counts[word])
+                            for word in sorted(query_words & reference_words))
+            candidates.append((-relevance, digest(f"{seed}:{case['id']}:{row_id}"), row_id))
+        choices[case["id"]] = [row_id for _, _, row_id in sorted(candidates)[:SHOTS]]
+    return choices
+
+
+def confirmation_sensitivity(cases, outcomes, candidate):
+    """Inspect paired wins, losses and dependence on any one confirmation block."""
+    adjustment = [row for row in cases if row["family"] == "adjustment"]
+    blocks = defaultdict(list)
+    by_seed = {}
+    flat_matches = {}
+    for seed in SEEDS:
+        before, after = outcomes[seed]["fixed"], outcomes[seed][candidate]
+        differences = {row["id"]: after[row["id"]]["exact"] - before[row["id"]]["exact"]
+                       for row in adjustment}
+        by_seed[seed] = {
+            "wins": sum(value == 1 for value in differences.values()),
+            "losses": sum(value == -1 for value in differences.values()),
+            "by_case_type": {kind: fmean(differences[row["id"]] for row in adjustment
+                                        if row["flow"] == kind) for kind in (0, 1)},
+        }
+        flat = flat_case_type_picks(cases, seed)
+        flat_matches[seed] = sum(flat[row["id"]] == after[row["id"]]["selected"] for row in cases)
+        for row in adjustment:
+            blocks[row["group"]].append(differences[row["id"]])
+    block_means = {block: fmean(values) for block, values in blocks.items()}
+    omitted = {block: fmean(value for key, value in block_means.items() if key != block)
+               for block in block_means}
+    return {"adjustment_n": len(adjustment), "candidate": candidate, "confirmation_n": len(cases),
+            "flat_case_type_matching_selections": flat_matches,
+            "by_seed": by_seed, "block_deltas": block_means, "drop_one_block_deltas": omitted}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=tuple(SIZE))
@@ -172,13 +230,21 @@ def main():
         parser.add_argument(field, type=Path)
     parser.add_argument("--plan", type=Path)
     parser.add_argument("--freeze", type=Path)
+    parser.add_argument("--confirmation-sensitivity", action="store_true")
     args = parser.parse_args()
+    if args.confirmation_sensitivity and (args.stage != "confirm" or not args.plan or args.freeze):
+        parser.error("--confirmation-sensitivity requires confirm and --plan, without --freeze")
     dispatch = json.loads(args.dispatch.read_text())
     plan = json.loads(args.plan.read_text()) if args.plan else None
     if args.plan and digest(args.plan.read_text()) != dispatch["env"]["PLAN_SHA256"]:
         raise ValueError("Calibration plan digest mismatch")
     workers = json.loads(args.workers.read_text())
     cases, outcomes, arms = audit_workers(args.stage, workers, dispatch, plan)
+    if args.confirmation_sensitivity:
+        report = confirmation_sensitivity(cases, outcomes, plan["best"])
+        report["case_sha256"] = dispatch["env"]["CASE_SHA256"]
+        print(json.dumps(report, indent=2, sort_keys=True))
+        return
     generation, contrasts = metrics(cases, outcomes, arms, int(dispatch["env"].get("OUTPUT_CAP", CAP)))
     decision = status(args.stage, contrasts, plan)
     report = {"stage": args.stage, "seeds": SEEDS, "generation": generation,

@@ -202,3 +202,21 @@ the prespecified confirmation criterion for this controlled workflow.
 [Confirmation](evidence/analysis/ledger-growth-v3-confirm-result.json) ·
 [Execution manifest](evidence/analysis/ledger-growth-v3-run-manifest.json) ·
 [GSM8K failure analysis](evidence/analysis/gsm8k-long-v1-selection-diagnosis.json)
+
+## Evidence for the three contributions
+
+- **World-task decision tree.** The ledger split improves adjustment exact
+  match on the controlled holdout in each of the three seeds. A flat
+  filter using the same case-type labels reproduces all 720 selections.
+  Stable gains from updating model weights with adaptive growth remain
+  unconfirmed on the public tasks.
+  [Ledger sensitivity and flat-filter control](evidence/analysis/ledger-growth-v3-confirm-sensitivity.json)
+- **GATES.** The fixed-cutoff veto lowers false acceptance and sensitivity.
+  In leave-one-domain-out APB calibration, the refitted veto raises both
+  rates relative to the refitted robust mean in all three clean test domains.
+  [Cross-domain replay](evidence/analysis/gates-veto-domain-transfer-v1.json)
+- **RSI capability evaluation.** Held-out S/J/C profiles expose cross-branch
+  changes that pooled outcomes can mask. The GPT repeat study supplies
+  evidence on score repeatability within a checkpoint.
+  [Capability profiles](evidence/analysis/evaluation-portfolio-v1.json) ·
+  [GPT scoring](evidence/analysis/gpt-repeat-pilot-v1.json)

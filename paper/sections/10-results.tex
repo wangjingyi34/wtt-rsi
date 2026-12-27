@@ -74,7 +74,7 @@ Tree-mean & 0.4002 & 0.3354 & 0.2248 & 0.0694 & 0.1050 & 0.1565 \\
 \label{sec:results}
 
 Tables~\ref{tab:deploy-main}--\ref{tab:app-e1-domain} summarise the
-deployment-proxy and APB results. Intervals are exploratory 95\% CIs.
+deployment-proxy and APB results. Reported CIs are at the 95\% level.
 
 \paragraph{Probe sensitivity and admission.}
 At the frozen threshold, \gates{} gives ECE $0.0918$ and a mean
@@ -88,40 +88,41 @@ $38.9\%$, and false acceptance from $16.2\%$ to $23.9\%$. The calibrated
 $\tau_b$ is $0.3396$ (change CI $[-0.0089,+0.0230]$).
 
 \paragraph{Repeated GPT assessment.}
-Across three GPT passes, 183 of 240 masked traces receive at least
-two numeric ratings ($\alpha=0.884$). On 136 holdout traces with
-complete scores, the calibrated minimum and mean rules have balanced
-accuracies of 0.732 and 0.869 and false acceptance rates of 1.9\%
-and 5.6\% against the median GPT rating
-(Appendix~\ref{app:gpt-repeat-pilot}).
+Across three passes of one GPT checkpoint, 183 of 240 masked traces
+receive at least two numeric ratings ($\alpha=0.884$). The minimum
+and mean rules agree with the GPT reference on 119 and 124 of 180
+holdout traces, respectively, counting incomplete cases in the
+denominator (Appendix~\ref{app:gpt-repeat-pilot}).
 
 \paragraph{Decision stability and task composition.}
 On 615 APB traces, paraphrasing or reordering changes admission
-for $7.3\%$ with \gates{}, $15.0\%$ with Tree-mean and $8.3\%$
-with an ungated robust mean. The paired difference from Tree-mean
-is $-7.64$ points (CI $[-11.54,-3.74]$). Two inventory reward arms
-each gain $0.23$ points overall and have lower point estimates on
-cross-branch tasks (Appendix~\ref{app:evaluation-portfolio}).
+for $7.3\%$ with the critical-subtree rule, $15.0\%$ with Tree-mean
+and $8.3\%$ with an ungated robust mean. The respective paired
+contrasts are $-7.64$ points (CI $[-11.54,-3.74]$) and $-0.98$
+(CI $[-4.07,+1.95]$). Two inventory reward arms gain $0.23$ points
+overall while their cross-branch estimates decline
+(Appendix~\ref{app:evaluation-portfolio}).
 
 \paragraph{Veto ablation.}
 With the robust score and cutoff fixed, adding the veto changes
-clean false acceptance by $-4.14$ points and sensitivity by $-4.65$
-points. At the refitted cutoffs, the veto has higher test sensitivity and
-false acceptance under a shared calibration cap (Appendix~\ref{app:veto-isolation}).
+clean false acceptance by $-4.14$ points and sensitivity by $-4.65$.
+In retrospective domain transfer, the refitted veto raises both
+rates relative to the refitted mean in all three clean test domains
+(Appendix~\ref{app:veto-isolation}).
 
 \paragraph{Ledger growth.}
-A separate calibration fold approves a split by case type. At two
-retrieved examples per prompt and frozen 35B weights, the split
-changes exact match by $+33.75$ points on 160 held-out adjustment
-cases (CI $[+27.71,+40.42]$). The two existing task families retain
-the same outcomes in every pair (Appendix~\ref{app:ledger-growth}).
+Separate calibration approves a split by case type. With two
+examples per prompt and frozen 35B weights, the split gains $33.75$
+points on 160 held-out adjustment cases (CI $[27.71,40.42]$), with
+positive differences in each seed. All paired outcomes are retained
+in both protected families. A flat case-type filter selects the same
+examples on all 720 case--seed pairs
+(Appendix~\ref{app:ledger-growth}).
 
 \paragraph{Growth on GSM8K.}
-Calibration retains the fixed tree under both rationale-generation
-budgets~\citep{cobbe2021gsm8k}. The candidate contrast on 280 new
-questions at 256 tokens is $-0.36$ points (CI $[-2.02,+1.43]$),
-with exact match of $88.7\%$ for fixed and $88.3\%$ for the split.
-The 128-token contrast is $+0.10$ points
+Calibration retains the fixed tree at both rationale budgets~\citep{cobbe2021gsm8k}.
+The 256-token shadow contrast on 280 new questions is $-0.36$ points
+(CI $[-2.02,+1.43]$); the 128-token contrast is $+0.10$ points
 (Appendices~\ref{app:gsm-growth}--\ref{app:gsm-long}).
 
 \paragraph{Open-response policy updates.}

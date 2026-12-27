@@ -136,10 +136,9 @@ Calibrated mean & 1.00 & 69/80 & .554 & .793 \\
 \label{tab:squad-gate}
 \end{table}
 
-Both calibrated settings require all four votes to be positive. Their paired
-article-bootstrap interval for the balanced-accuracy difference is $[0,0]$
-because the rules agree on all 80 answers. Their common decision requires
-four positive votes.
+Both calibrated settings require all four votes to be positive.
+The rules agree on all 80 answers, yielding a paired article-bootstrap
+interval of $[0,0]$ for the balanced-accuracy difference.
 
 \subsection{Entity localisation with a smaller selection budget}
 We retrospectively evaluate the first one and two entities in the archived
@@ -565,10 +564,14 @@ Division & $+0.00$ & $-1.78$ & $-0.44$ & $-3.11$ \\
 \label{app:evaluation-portfolio}
 
 We replay the archived APB judge draws on the original query-disjoint
-split of 135 calibration and 615 test traces. Paraphrase and reorder are held out for the admission audit.
-The construction panel is fixed across views. For each method, a threshold on the $0.01$ grid maximises the
-minimum balanced accuracy across clean, paraphrase and reorder on the
-calibration set. Ties favour clean balanced accuracy, then proximity to
+split of 135 calibration and 615 test traces. Paraphrase and reorder
+are excluded from the fixed probe construction panel. We use these
+rewrites on calibration queries for threshold selection and on
+different test queries for the admission audit. Each $0.01$-grid
+threshold maximises minimum balanced accuracy across the three views
+on calibration. Critical-subtree admission thresholds the minimum
+active critical score; it omits the separate robust-mean cutoff used
+in the next subsection. Ties favour clean balanced accuracy, then proximity to
 $0.40$, then the lower threshold. We use released final correctness as
 the reference on all three views of the same trace. A flip is a change
 from the clean decision on either audited view. Confidence intervals
@@ -664,6 +667,36 @@ the same 615 APB test trajectories.}
 \end{table}
 
 In the fixed-cutoff comparison, the clean paired 95\% intervals are $[-6.43, -2.18]$ for false acceptance and $[-7.17, -2.46]$ for sensitivity. Refitting yields clean intervals $[+4.35, +13.42]$ and $[+4.78, +13.29]$, respectively. Intervals use 4,000 paired query-group resamples stratified by domain.
+
+\paragraph{Threshold transfer across domains.}
+We repeat threshold fitting using calibration queries from two domains
+and apply the frozen rules to test queries from the third. The study
+reuses archived scores and independent final-correctness labels.
+Table~\ref{tab:veto-transfer} reports descriptive clean rates; the JSON
+archive also includes both rewrites. Adding a veto at the original
+mean cutoff reduces both rates in each domain. With refitting, both
+rates rise across all three domains. A 25\% calibration cap yields
+clean false acceptance of 47.37\% on held-out HotpotQA under the
+refitted veto.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Sensitivity/FA (\%)} \\
+\cmidrule(l){3-5}
+Domain & $n$ & Mean & Veto only & Refitted \\
+\midrule
+HotpotQA & 195 & 83.19/39.47 & 78.15/35.53 & 86.55/47.37 \\
+$\tau^2$ & 220 & 36.45/22.12 & 31.78/18.58 & 48.60/29.20 \\
+BFCL & 200 & 21.33/4.80 & 18.67/2.40 & 30.67/15.20 \\
+\bottomrule
+\end{tabular}
+\caption{Cross-domain calibration transfer. Veto only retains the mean cutoff.}
+\label{tab:veto-transfer}
+\end{table}
 
 \subsection{Policy-gated growth on GSM8K}
 \label{app:gsm-growth}
@@ -833,10 +866,11 @@ overlap. Two proposals split adjustments by visible case type or office.
 Each preserves the parent's mass and both sibling routes, and
 restricts retrieval to the resulting child.
 The model weights stay fixed. Greedy decoding and the 512-token
-input cap apply to all arms. In this one-edit setting, a flat
-selector with the same case-type filter would retrieve the same
-examples. The test measures the proposed routing distinction
-under the tree's edit rules.
+input cap apply to all arms. A flat selector using the same visible
+case-type filter, bank and ranker retrieves the same ordered examples
+on all 240 confirmation questions in each seed. This deterministic
+control measures what the split changes: case-type routing under
+the tree's edit rules.
 
 The 72-case selection fold ranks eligible edits by adjustment gain.
 For each existing family, the absolute floor is the lowest
@@ -851,23 +885,22 @@ and preserving the family mix.
 
 Selection-fold adjustment differences are $+23.61$ points for case type and $0.00$ points for office. We select case type. The frozen balance and invoice floors are 80.0\% and 25.0\%. On the gate fold the adjustment lower bound is $+32.29$ points. The gate approved the edit.
 
-On confirmation the adjustment contrast is $+33.75$ points (95\% CI $[+27.71, +40.42]$). The overall contrast is $+22.50$ points (95\% CI $[+18.47, +26.94]$). Both existing families preserve every paired outcome and meet the frozen floors. Exact match is 96.7\% on balance and 89.2\% on invoice. Adjustment accuracy improves in every seed and both pooled lower endpoints are positive. The fixed and edited prompts differ on 102/93/93 of the 160 adjustment questions by seed. The parse rates are 75.6\% and 89.4\%, respectively. Among 279 adjustment pairs with both answers parseable, the fixed and split policies give 111 and 195 exact matches.
+On confirmation the adjustment contrast is $+33.75$ points (95\% CI $[+27.71, +40.42]$). The overall contrast is $+22.50$ points (95\% CI $[+18.47, +26.94]$). Both existing families preserve every paired outcome and meet the frozen floors. Exact match is 96.7\% on balance and 89.2\% on invoice. Adjustment accuracy improves in every seed and both pooled lower endpoints are positive. The fixed and edited prompts differ on 102/93/93 of the 160 adjustment questions by seed. The parse rates are 75.6\% and 89.4\%, respectively. Among 279 adjustment pairs with both answers parseable, the fixed and split policies give 111 and 195 exact matches. Over all 480 adjustment pairs, 210 change from incorrect to correct and 48 change in the opposite direction. Case-type differences are positive for both adjustment types in each seed. Dropping any one confirmation block leaves the target effect between $+32.02$ and $+34.87$ points. These checks reuse the confirmation cohort.
 
 \begin{table}[!htb]
 \centering
 \footnotesize
-\begin{tabular}{@{}rrrr@{}}
+\begin{tabular}{@{}rrrrrr@{}}
 \toprule
-Seed & Fixed & Split & $\Delta$ (points) \\
+Seed & Fixed & Split & Wins & Losses & $\Delta$ (points) \\
 \midrule
-13 & 42 & 94 & $+32.50$ \\
-29 & 39 & 104 & $+40.62$ \\
-47 & 47 & 92 & $+28.12$ \\
-
+13 & 42 & 94 & 68 & 16 & $+32.50$ \\
+29 & 39 & 104 & 77 & 12 & $+40.62$ \\
+47 & 47 & 92 & 65 & 20 & $+28.12$ \\
 \bottomrule
 \end{tabular}
-\caption{Exact adjustment matches per 160 held-out ledger
-questions under the same two-example budget.}
+\caption{Paired exact matches on 160 adjustment questions per seed.
+Wins and losses count changes in correctness after the split.}
 \label{tab:ledger-growth}
 \end{table}
 % END LEDGER GROWTH

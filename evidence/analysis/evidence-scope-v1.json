@@ -17,6 +17,7 @@
     "result": "evidence/analysis/evaluation-portfolio-v1.json"
   },
   "gates_veto_isolation": {
+    "domain_transfer": "evidence/analysis/gates-veto-domain-transfer-v1.json",
     "result": "evidence/analysis/gates-veto-ablation-v1.json"
   },
   "gpt_repeat_pilot": {
@@ -51,6 +52,7 @@
   },
   "ledger_policy_growth": {
     "confirmation": "evidence/analysis/ledger-growth-v3-confirm-result.json",
+    "confirmation_sensitivity": "evidence/analysis/ledger-growth-v3-confirm-sensitivity.json",
     "decision": "evidence/analysis/ledger-growth-v3-plan.json",
     "edit_accepted": true,
     "evidence_tier": "controlled_generated_workflow_frozen_35b_demonstration_policy",

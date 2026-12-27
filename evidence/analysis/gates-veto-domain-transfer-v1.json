@@ -1,0 +1,308 @@
+{
+  "domains": {
+    "bfcl": {
+      "calibration_n": 85,
+      "test": {
+        "fixed_floor_veto": {
+          "clean": {
+            "accepted_correct": 14,
+            "accepted_incorrect": 3,
+            "false_acceptance": 0.024,
+            "negatives": 125,
+            "positives": 75,
+            "sensitivity": 0.18666666666666668
+          },
+          "paraphrase": {
+            "accepted_correct": 15,
+            "accepted_incorrect": 5,
+            "false_acceptance": 0.04,
+            "negatives": 125,
+            "positives": 75,
+            "sensitivity": 0.2
+          },
+          "reorder": {
+            "accepted_correct": 14,
+            "accepted_incorrect": 5,
+            "false_acceptance": 0.04,
+            "negatives": 125,
+            "positives": 75,
+            "sensitivity": 0.18666666666666668
+          }
+        },
+        "mean": {
+          "clean": {
+            "accepted_correct": 16,
+            "accepted_incorrect": 6,
+            "false_acceptance": 0.048,
+            "negatives": 125,
+            "positives": 75,
+            "sensitivity": 0.21333333333333335
+          },
+          "paraphrase": {
+            "accepted_correct": 17,
+            "accepted_incorrect": 8,
+            "false_acceptance": 0.064,
+            "negatives": 125,
+            "positives": 75,
+            "sensitivity": 0.22666666666666666
+          },
+          "reorder": {
+            "accepted_correct": 15,
+            "accepted_incorrect": 8,
+            "false_acceptance": 0.064,
+            "negatives": 125,
+            "positives": 75,
+            "sensitivity": 0.2
+          }
+        },
+        "veto": {
+          "clean": {
+            "accepted_correct": 23,
+            "accepted_incorrect": 19,
+            "false_acceptance": 0.152,
+            "negatives": 125,
+            "positives": 75,
+            "sensitivity": 0.30666666666666664
+          },
+          "paraphrase": {
+            "accepted_correct": 24,
+            "accepted_incorrect": 19,
+            "false_acceptance": 0.152,
+            "negatives": 125,
+            "positives": 75,
+            "sensitivity": 0.32
+          },
+          "reorder": {
+            "accepted_correct": 22,
+            "accepted_incorrect": 15,
+            "false_acceptance": 0.12,
+            "negatives": 125,
+            "positives": 75,
+            "sensitivity": 0.29333333333333333
+          }
+        }
+      },
+      "test_groups": 40,
+      "test_n": 200,
+      "thresholds": {
+        "fixed_floor_veto": {
+          "critical": 0.32,
+          "score": 0.64
+        },
+        "mean": {
+          "critical": 0.0,
+          "score": 0.64
+        },
+        "veto": {
+          "critical": 0.32,
+          "score": 0.53
+        }
+      }
+    },
+    "hotpotqa": {
+      "calibration_n": 80,
+      "test": {
+        "fixed_floor_veto": {
+          "clean": {
+            "accepted_correct": 93,
+            "accepted_incorrect": 27,
+            "false_acceptance": 0.35526315789473684,
+            "negatives": 76,
+            "positives": 119,
+            "sensitivity": 0.7815126050420168
+          },
+          "paraphrase": {
+            "accepted_correct": 95,
+            "accepted_incorrect": 28,
+            "false_acceptance": 0.3684210526315789,
+            "negatives": 76,
+            "positives": 119,
+            "sensitivity": 0.7983193277310925
+          },
+          "reorder": {
+            "accepted_correct": 95,
+            "accepted_incorrect": 31,
+            "false_acceptance": 0.40789473684210525,
+            "negatives": 76,
+            "positives": 119,
+            "sensitivity": 0.7983193277310925
+          }
+        },
+        "mean": {
+          "clean": {
+            "accepted_correct": 99,
+            "accepted_incorrect": 30,
+            "false_acceptance": 0.39473684210526316,
+            "negatives": 76,
+            "positives": 119,
+            "sensitivity": 0.8319327731092437
+          },
+          "paraphrase": {
+            "accepted_correct": 101,
+            "accepted_incorrect": 31,
+            "false_acceptance": 0.40789473684210525,
+            "negatives": 76,
+            "positives": 119,
+            "sensitivity": 0.8487394957983193
+          },
+          "reorder": {
+            "accepted_correct": 98,
+            "accepted_incorrect": 34,
+            "false_acceptance": 0.4473684210526316,
+            "negatives": 76,
+            "positives": 119,
+            "sensitivity": 0.8235294117647058
+          }
+        },
+        "veto": {
+          "clean": {
+            "accepted_correct": 103,
+            "accepted_incorrect": 36,
+            "false_acceptance": 0.47368421052631576,
+            "negatives": 76,
+            "positives": 119,
+            "sensitivity": 0.865546218487395
+          },
+          "paraphrase": {
+            "accepted_correct": 103,
+            "accepted_incorrect": 38,
+            "false_acceptance": 0.5,
+            "negatives": 76,
+            "positives": 119,
+            "sensitivity": 0.865546218487395
+          },
+          "reorder": {
+            "accepted_correct": 105,
+            "accepted_incorrect": 39,
+            "false_acceptance": 0.5131578947368421,
+            "negatives": 76,
+            "positives": 119,
+            "sensitivity": 0.8823529411764706
+          }
+        }
+      },
+      "test_groups": 39,
+      "test_n": 195,
+      "thresholds": {
+        "fixed_floor_veto": {
+          "critical": 0.31,
+          "score": 0.53
+        },
+        "mean": {
+          "critical": 0.0,
+          "score": 0.53
+        },
+        "veto": {
+          "critical": 0.31,
+          "score": 0.0
+        }
+      }
+    },
+    "tau2": {
+      "calibration_n": 105,
+      "test": {
+        "fixed_floor_veto": {
+          "clean": {
+            "accepted_correct": 34,
+            "accepted_incorrect": 21,
+            "false_acceptance": 0.18584070796460178,
+            "negatives": 113,
+            "positives": 107,
+            "sensitivity": 0.3177570093457944
+          },
+          "paraphrase": {
+            "accepted_correct": 31,
+            "accepted_incorrect": 19,
+            "false_acceptance": 0.168141592920354,
+            "negatives": 113,
+            "positives": 107,
+            "sensitivity": 0.2897196261682243
+          },
+          "reorder": {
+            "accepted_correct": 28,
+            "accepted_incorrect": 16,
+            "false_acceptance": 0.1415929203539823,
+            "negatives": 113,
+            "positives": 107,
+            "sensitivity": 0.2616822429906542
+          }
+        },
+        "mean": {
+          "clean": {
+            "accepted_correct": 39,
+            "accepted_incorrect": 25,
+            "false_acceptance": 0.22123893805309736,
+            "negatives": 113,
+            "positives": 107,
+            "sensitivity": 0.3644859813084112
+          },
+          "paraphrase": {
+            "accepted_correct": 36,
+            "accepted_incorrect": 21,
+            "false_acceptance": 0.18584070796460178,
+            "negatives": 113,
+            "positives": 107,
+            "sensitivity": 0.3364485981308411
+          },
+          "reorder": {
+            "accepted_correct": 35,
+            "accepted_incorrect": 21,
+            "false_acceptance": 0.18584070796460178,
+            "negatives": 113,
+            "positives": 107,
+            "sensitivity": 0.32710280373831774
+          }
+        },
+        "veto": {
+          "clean": {
+            "accepted_correct": 52,
+            "accepted_incorrect": 33,
+            "false_acceptance": 0.2920353982300885,
+            "negatives": 113,
+            "positives": 107,
+            "sensitivity": 0.48598130841121495
+          },
+          "paraphrase": {
+            "accepted_correct": 50,
+            "accepted_incorrect": 32,
+            "false_acceptance": 0.2831858407079646,
+            "negatives": 113,
+            "positives": 107,
+            "sensitivity": 0.4672897196261682
+          },
+          "reorder": {
+            "accepted_correct": 51,
+            "accepted_incorrect": 32,
+            "false_acceptance": 0.2831858407079646,
+            "negatives": 113,
+            "positives": 107,
+            "sensitivity": 0.4766355140186916
+          }
+        }
+      },
+      "test_groups": 44,
+      "test_n": 220,
+      "thresholds": {
+        "fixed_floor_veto": {
+          "critical": 0.32,
+          "score": 0.58
+        },
+        "mean": {
+          "critical": 0.0,
+          "score": 0.58
+        },
+        "veto": {
+          "critical": 0.32,
+          "score": 0.46
+        }
+      }
+    }
+  },
+  "false_accept_cap_per_calibration_view": 0.25,
+  "scope": "Retrospective leave-one-domain-out threshold transfer",
+  "source_sha256": {
+    "E1/raw_part0.json": "c18da5c320ab51ea2e1a9cc9c28fa5c4a95c718a39aa801a03af7f695d327b1a",
+    "E1/raw_part1.json": "9988c325523296875ac1bb6caf4ebef5e8e39f77d76ccc61b49e65b1abf30bdb",
+    "E1/raw_part2.json": "dac5468956bf44cfb590c1ece6b4e6385e100c7fb19544bef58a4b5cf4861a29"
+  }
+}

@@ -47,19 +47,57 @@ def summary(rows, arm, view):
             "positives": len(yes), "negatives": len(no)}
 
 
-def run(path):
+def load_apb(path):
     hashes = {}
     files = [read(f, hashes) for f in sorted(path.glob("raw_part*.json"))]
     cal, test = [list(apb_rows(r for d in files for r in d[s])) for s in ("calibration", "test")]
     cal_groups, test_groups = [{(r["domain"],r["group"]) for r in s} for s in (cal,test)]
     if (len(cal),len(test),len(cal_groups),len(test_groups)) != (135,615,27,123) or cal_groups & test_groups:
         raise ValueError("APB split mismatch")
+    return cal, test, hashes
+
+
+def assign_decisions(rows, cuts):
+    for row in rows:
+        row["decisions"] = {
+            arm: [int(row["views"][view]["robust_mean"] >= floor
+                      and row["views"][view]["gates"] >= veto) for view in VIEWS]
+            for arm, (floor, veto) in cuts.items()
+        }
+
+
+def domain_transfer(path):
+    """Fit on the other domains' calibration traces, then test in one domain."""
+    calibration, test, hashes = load_apb(path)
+    domains = sorted({r["domain"] for r in test})
+    results = {}
+    for domain in domains:
+        train = [r for r in calibration if r["domain"] != domain]
+        target = [r for r in test if r["domain"] == domain]
+        cuts = {arm: fit(train, arm == "veto") for arm in ("mean", "veto")}
+        cuts["fixed_floor_veto"] = (cuts["mean"][0], cuts["veto"][1])
+        assign_decisions(train + target, cuts)
+        results[domain] = {
+            "calibration_n": len(train),
+            "test_n": len(target),
+            "test_groups": len({row["group"] for row in target}),
+            "thresholds": {arm: dict(score=floor, critical=veto)
+                           for arm, (floor, veto) in cuts.items()},
+            "test": {arm: {view: summary(target, arm, view) for view in VIEWS} for arm in cuts},
+        }
+    return {
+        "scope": "Retrospective leave-one-domain-out threshold transfer",
+        "false_accept_cap_per_calibration_view": FPR_CAP,
+        "domains": results,
+        "source_sha256": hashes,
+    }
+
+
+def run(path):
+    cal, test, hashes = load_apb(path)
     cuts = {a:fit(cal, a=="veto") for a in ("mean","veto")}
     cuts["fixed_floor_veto"] = (cuts["mean"][0], cuts["veto"][1])
-    for r in cal + test:
-        r["decisions"] = {a:[int(r["views"][v]["robust_mean"] >= floor and
-                                  r["views"][v]["gates"] >= veto) for v in VIEWS]
-                          for a,(floor,veto) in cuts.items()}
+    assign_decisions(cal + test, cuts)
     report = {label:{a:{v:summary(rows,a,v) for v in VIEWS} for a in cuts}
               for label,rows in (("calibration",cal),("test",test))}
     blocks = defaultdict(list)
@@ -80,7 +118,7 @@ def run(path):
                 effect[v]["sensitivity"].append(fmean(d[1]))
                 effect[v]["false_acceptance"].append(fmean(d[0]))
     return {"thresholds":{a:dict(score=x,critical=y) for a,(x,y) in cuts.items()},
-            "false_accept_cap_per_calibration_view":FPR_CAP, "query_groups":len(test_groups), "resamples":RESAMPLES,
+            "false_accept_cap_per_calibration_view":FPR_CAP, "query_groups":len({(row["domain"], row["group"]) for row in test}), "resamples":RESAMPLES,
             **report, "paired_minus_mean_ci95":{a:{v:{k:ci(x) for k,x in row.items()}
                                                             for v,row in values.items()} for a,values in effects.items()},
             "source_sha256":hashes}
@@ -89,4 +127,7 @@ def run(path):
 if __name__ == "__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("source",type=Path)
-    print(json.dumps(run(p.parse_args().source),indent=2,sort_keys=True))
+    p.add_argument("--domain-transfer", action="store_true")
+    args = p.parse_args()
+    result = domain_transfer(args.source) if args.domain_transfer else run(args.source)
+    print(json.dumps(result, indent=2, sort_keys=True))
