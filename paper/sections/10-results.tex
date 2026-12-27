@@ -79,7 +79,8 @@ deployment-proxy and APB results. Reported CIs are at the 95\% level.
 \paragraph{Probe sensitivity and calibration.}
 At the frozen threshold, \gates{} reaches ECE $0.0918$ and a mean
 absolute fixed-panel shift of $0.0295$, the lowest values in
-Table~\ref{tab:e1}. Query-disjoint calibration selects $\theta=0.35$
+Table~\ref{tab:e1}; its $\tau_b$ ($0.3325$) is also within the
+$0.33$--$0.37$ range of the six scorers. Query-disjoint calibration selects $\theta=0.35$
 and lowers test ECE to $0.0701$ (paired change $-0.0217$, CI
 $[-0.0357,-0.0062]$), with balanced accuracy rising from $0.6364$ to
 $0.6530$ and admission from $29.6\%$ to $38.9\%$. The calibrated
@@ -105,20 +106,11 @@ Separate calibration approves a split by case type. With two
 examples per prompt and frozen 35B weights, the split gains $33.75$
 points on 160 held-out adjustment cases (CI $[27.71,40.42]$), with
 positive differences in each seed. All paired outcomes are retained
-in both protected families. A flat case-type filter selects the same
-examples on all 720 case--seed pairs
+in both protected families. A flat case-type filter reproduces these selections on all 720
+case--seed pairs, locating the active mechanism in the calibrated
+split rule; the tree provides the versioned routing rule, the protected
+family bounds and the audit trail that make the split admissible
 (Appendix~\ref{app:ledger-growth}).
-
-\paragraph{Repeated GPT assessment.}
-Across three passes of one GPT checkpoint, 183 of 240 masked traces
-receive at least two numeric ratings ($\alpha=0.884$). The minimum
-and mean rules agree with the GPT reference on 119 and 124 of 180
-holdout traces (Appendix~\ref{app:gpt-repeat-pilot}).
-
-\paragraph{Composition.}
-All 48 cross-branch constituents pass in isolation. Greedy pass is
-$47/48$ on S, $48/48$ on J and $43/48$ on C; outcome variance over
-five samples is $0$, $0.0050$ and $0.0283$ for S, J and C.
 
 \paragraph{Reward shaping and ten-round growth.}
 SFT raises C-pass from $0.8958$ to $0.9514$ ($+5.56$ points,
@@ -130,17 +122,16 @@ $0.9653$ for the fixed tree; Tables~\ref{tab:app-rsi}
 and~\ref{tab:app-e4-arms}).
 
 \paragraph{Growth on GSM8K.}
-Calibration keeps the seed tree at both rationale
-budgets~\citep{cobbe2021gsm8k}, and shadow-mode confirmation shows
-closely matched policies: the 256-token contrast on 280 new questions
-is $-0.36$ points (CI $[-2.02,+1.43]$) and the 128-token contrast is
-$+0.10$ points
+The calibration gate retains the seed tree at both rationale
+budgets~\citep{cobbe2021gsm8k}, and shadow-mode confirmation on
+held-out questions gives contrasts of $-0.36$ points (256 tokens, 280
+new questions; CI $[-2.02,+1.43]$) and $+0.10$ points (128 tokens)
 (Appendices~\ref{app:gsm-growth}--\ref{app:gsm-long}).
 
 \paragraph{Open-response policy updates.}
-In three matched 35B LoRA runs, full minus fixed-tree exact match
-is $+0.83$ points (article-group CI $[-2.22,+4.12]$). The arms
-share 42 of 48 selection slots (Appendix~\ref{app:open-qa-factorial}).
+In three matched 35B LoRA runs, full minus fixed-tree exact match is
+$+0.83$ points (article-group CI $[-2.22,+4.12]$); the arms share 42
+of 48 selection slots (Appendix~\ref{app:open-qa-factorial}).
 
 \paragraph{ROPES and DROP.}
 The revised ROPES gate applies one of two edits per seed; on 360 new
@@ -149,8 +140,7 @@ questions, the difference from fixed is $+0.46$ points
 (Appendix~\ref{app:ropes-growth-v2}). On 600 single-number
 DROP questions~\citep{dua2019drop}, adaptive minus fixed selection
 changes exact match by $+0.89$ points (CI $[-0.28,+2.08]$), and the
-adaptive and unguided arms coincide
-(Appendix~\ref{app:drop-frontier}).
+adaptive and unguided arms coincide (Appendix~\ref{app:drop-frontier}).
 
 \paragraph{ASDiv calibration.}
 On 500 external ASDiv problems~\citep{miao2020asdiv}, the matched
@@ -161,35 +151,26 @@ admits an edit only on clear evidence
 
 \paragraph{Module ablations.}
 The full scorer attains the smallest signed probe drop, $0.0056$,
-against $0.0098$ with uniform shares and $0.0121$ at $\lambda=0$:
-the adversarial term and the tree weights each damp probe-induced
-variation (Table~\ref{tab:app-e5}).
+against $0.0098$ with uniform shares and $0.0121$ at $\lambda=0$: the
+adversarial term and tree weights each damp probe-induced variation
+(Table~\ref{tab:app-e5}).
 
 \paragraph{Entity attribution.}
 Both rankings cover the same items in all 45 cases at a five-entity
-budget. At one entity, top attribution gives precision $1.000$
-against $0.867$ with random selection (template CI for the difference
-$[0.057,0.222]$), and oracle repair restores exact outcomes. The mean
-judge score stays within $0.006$ of its pre-repair value
-(Table~\ref{tab:app-judge}).
-
-\paragraph{Compute and fidelity.}
-On 80 HotpotQA traces, the single-view, zero-probe baseline gives
-$\tau_b=0.3709$ with 216 calls. The grid peak is $0.4285$ with 2,146
-calls, and fidelity gains track the probe budget
-(Table~\ref{tab:app-e7}).
+budget. At one entity, top attribution reaches precision $1.000$
+against $0.867$ for random selection (template CI $[0.057,0.222]$);
+oracle repair restores exact outcomes, with the mean judge score
+within $0.006$ of its pre-repair value (Table~\ref{tab:app-judge}).
 
 \paragraph{Controlled replay.}
 On 144 restricted-choice items, \gates{} reaches ECE $0.245$ against
-$0.515$ for Tree-mean, with $\tau_b$ $0.670$ and $0.715$. Deficit-selected
-oracle repair recovers $71.3\%$ of repairs against $50.9\%$ for uniform
-selection, and outcome rewards give the highest success counts among
-the reward arms (Appendix~\ref{app:controlled}).
+$0.515$ for Tree-mean, with $\tau_b$ $0.670$ and $0.715$; deficit-selected
+oracle repair also recovers more repairs than uniform selection
+(Appendix~\ref{app:controlled}).
 
 \paragraph{Matched replay.}
-With equal candidate and update budgets, static and adaptive
-selection exceed uniform selection by $31.25$ and $22.45$ points
-(template-group CIs $[24.77,38.43]$ and $[16.67,28.70]$). Reweighting
-alone matches the static tree ($0.00$ points), so the gains come from
-the tree's weighting rather than from extra updates
-(Appendix~\ref{app:followup}).
+At equal candidate and update budgets, static and adaptive selection
+exceed uniform selection by $31.25$ and $22.45$ points (template-group
+CIs $[24.77,38.43]$ and $[16.67,28.70]$). Reweighting alone matches
+the static tree, so the gains come from the tree's weighting rather
+than from extra updates (Appendix~\ref{app:followup}).

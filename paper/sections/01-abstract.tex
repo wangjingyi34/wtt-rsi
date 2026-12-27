@@ -2,16 +2,17 @@ Tool-using agents need evaluation criteria that stay comparable across
 policy updates. We present \method{}, a framework for measuring recursive
 self-improvement (RSI). A versioned world-task decision tree assigns
 criteria to isolated, joint and cross-branch tasks. The \gates{} scorer
-combines rubric judgments, budgeted perturbations and subtree vetoes.
-We derive a stability bound that depends on the distance to the veto
+combines rubric judgments, budgeted perturbations and subtree vetoes. We
+derive a stability bound that depends on the distance to the veto
 threshold and give exact credit identities for trajectory segments. An
-independent calibration panel tests target gain and retention before a
-tree edit is applied. On 615 AgentProcessBench traces, paraphrasing or
-reordering changes admission for $7.3\%$ of traces under the \gates{}
+independent calibration panel admits a tree edit only when target gain
+and retention clear pre-registered bounds; otherwise the current tree is
+retained. On 615 AgentProcessBench traces, paraphrasing or reordering
+changes admission for $7.3\%$ of traces under the \gates{}
 critical-subtree rule, against $8.3\%$ for an ungated robust mean and
 $15.0\%$ for path-weighted mean scoring. Tree-guided selection outperforms
 uniform sampling in inventory replay. In a controlled ledger workflow
 with frozen model weights, a calibrated split raises held-out adjustment
 accuracy by $33.75$ percentage points and preserves every paired outcome
-on two existing families. The results trace how a policy, its curriculum and its
-measurement improve in step.
+on two existing families. The protocol records each score, edit and
+outcome against the tree version that produced it.

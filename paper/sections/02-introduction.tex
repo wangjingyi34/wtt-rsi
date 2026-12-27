@@ -17,9 +17,11 @@ query-disjoint calibration lowers expected calibration error from
 $0.0918$ to $0.0701$, calibrated splitting raises adjustment accuracy
 by $33.75$ points in a controlled ledger workflow while keeping every
 protected outcome intact, and tree-guided selection beats uniform
-sampling in inventory replay. Because criteria, curriculum and
-evaluation share one tree, each round leaves an inspectable record of
-what was measured and why.
+sampling in inventory replay. The panel also decides when growth is
+applied, admitting the ledger split and retaining the seed tree on
+arithmetic and reading-comprehension updates.
+Because criteria, curriculum and evaluation share one tree, each round
+leaves an inspectable record of what was measured and why.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -29,7 +31,8 @@ curriculum priorities. Ancestry defines the three task classes.
 \item \textbf{GATES process scoring.} The scorer combines conservative rubric
 evidence with budgeted probes, assigns segment credit and vetoes critical
 subtrees. We derive a stability bound and test admission on paired rewrites.
-\item \textbf{RSI capability evaluation.} We track isolated, joint and
-cross-branch outcomes across policy updates, calibrate edits on target
-gain and retention, and evaluate the resulting policy on a fixed holdout.
+\item \textbf{Calibrated RSI evaluation.} We track isolated, joint and
+cross-branch outcomes across policy updates, admit edits only when
+target gain and retention clear an independent panel, and evaluate the
+resulting policy on a fixed holdout.
 \end{itemize}

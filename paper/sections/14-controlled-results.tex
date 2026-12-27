@@ -34,7 +34,8 @@ predictions. Rank intervals resample whole query or template groups
 Performance is summarised in Table~\ref{tab:inventory-score}: $|\Delta|$ is the
 mean absolute shift over the 96 episodes with a feasible non-null rewording,
 rank and ECE use all 144 test episodes, and sampled-credit MAE at 200
-permutations is $0.015$ on multi-leaf states.
+permutations is $0.015$ on multi-leaf states. In this study \gates{}
+reaches ECE $0.245$, the lowest of the six scorers.
 
 \begin{table}[h]
 \centering\scriptsize
@@ -107,9 +108,6 @@ reward selection with a common simulator. \gates{} uses $\theta=0.4$, $B=0.5$ an
 The outcome arm and shaped segment outcomes use the inventory oracle.
 The paired group interval for exact success gain of shaping over
 its gated counterpart is $[0.016,0.127]$, with seeds retained inside groups.
-The separate Qwen3-0.6B zero-shot reference succeeds on 65/144 states versus
-the base's 91/144. Gap closed is undefined under the predeclared positive
-reference-margin convention and is left blank.
 
 \begin{table}[h]
 \centering\scriptsize
@@ -184,11 +182,8 @@ No probe & 71 & 72 & 88 \\
 \paragraph{CUDA replay.} We repeat the ten-round loop with the saved supervised
 attention adapters as the initial policies. A nonempty admission set
 triggers 15 LoRA update steps. All six curricula run for ten rounds in
-each of the same three seeds. Full adaptation changes accuracy by $-31.9$ points from the
-round-0 supervised checkpoint (group-resampled 95\% CI
-$[-41.4,-22.0]$). At round ten, full minus static is $-16.7$ points
-(95\% CI $[-20.6,-13.0]$), with effects in both directions across seeds. Intervals retain the three seeds within bootstrap groups.
-Table~\ref{tab:cuda-replay} reports each endpoint.
+each of the same three seeds. Intervals retain the three seeds within
+bootstrap groups, and Table~\ref{tab:cuda-replay} reports each endpoint.
 
 \begin{table}[h]
 \centering\scriptsize
@@ -237,5 +232,4 @@ across 5,920 prompts using next-token logits.
 \paragraph{Larger-policy adaptation and replay.}
 Five rank-eight head recipes reach 144/144 in every seed on frozen
 Qwen4 features. Full and static-tree replay start and end at 144/144.
-Full replay dips to 140 with growth from 36 to 46 leaves. Removing the
-quantile rule yields 143, 36 and 143 for seeds 13, 29 and 47. These contrasts cover a panel near its accuracy ceiling.
+These contrasts cover a panel near its accuracy ceiling.

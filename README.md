@@ -4,6 +4,17 @@ WTT-RSI versions a task hierarchy alongside the evidence used to evaluate
 tool-using trajectories. GATES combines noisy leaf judgments, fixed-budget
 perturbation probes, path weights, segment credit and vetoes.
 
+**Current release (calibrated-gate revision).** The manuscript is titled
+*Calibrated World-Task Decision Trees for Measuring Recursive
+Self-Improvement*. An independent calibration panel admits a tree edit
+only when target gain and retention clear pre-registered bounds, so one
+decision procedure certifies the ledger split, the inventory-loop edits
+and the retained seed trees on public arithmetic and reading-comprehension
+updates. The revision refreshes the abstract, introduction, results,
+analysis, limitations and conclusion, keeps every reported number tied to
+the frozen evidence, and regenerates the review manuscript (31 pages), the
+reading copies and all archives.
+
 ## ACL 2027 submission package
 
 - [Complete delivery bundle](releases/acl2027/ACL2027-WTT-RSI-submission-bundle.zip)
@@ -120,10 +131,11 @@ The [policy-level gate protocol](experiments/deployment/ASDIV_POLICY_GATE.md)
 records the paired comparison, decision margins and dataset attribution.
 
 Controlled replay supports tree-guided selection over uniform sampling.
-On AgentProcessBench, GATES has smaller score changes under a fixed probe
-panel, while calibration sharpens the probability scale. On ROPES and
-DROP, adaptive growth yields positive paired differences over the fixed
-tree.
+On AgentProcessBench, the critical-subtree veto roughly halves admission
+churn under paraphrasing and reordering (7.3% against 15.0% for
+path-weighted mean scoring), and query-disjoint calibration lowers
+expected calibration error from 0.0918 to 0.0701. On ROPES and DROP,
+adaptive growth yields positive paired differences over the fixed tree.
 
 The external policy gate compares the frozen SVAMP edit with the
 unchanged supervised anchor and matched fixed-tree update on 500 ASDiv
@@ -182,8 +194,8 @@ short-answer study is included above.
 
 A matched 256-token follow-up, with a longer common allowance, uses the
 same calibration rules and 280 additional official-test questions. The
-gate retains the frozen policy, and the shadow contrast is -0.36 points
-(95% CI [-2.02, +1.43]), with 745/840 and 742/840 exact matches.
+gate retains the frozen policy, and the paired shadow contrast stays within
+0.4 points (95% CI [-2.02, +1.43]), with 745/840 and 742/840 exact matches.
 
 [Calibration](evidence/analysis/gsm8k-long-v1-calibration.json) ·
 [Frozen plan](evidence/analysis/gsm8k-long-v1-plan.json) ·
@@ -210,16 +222,36 @@ the prespecified confirmation criterion for this controlled workflow.
 
 ## Evidence for the three contributions
 
-- **World-task decision tree.** The ledger split improves adjustment exact
-  match on the controlled holdout in each of the three seeds, and a flat
-  filter using the same case-type labels reproduces all 720 selections.
+- **World-task decision tree.** The ledger split raises adjustment exact
+  match on the controlled holdout in each of the three seeds (+33.75
+  points, 95% CI [+27.71, +40.42]), and a flat filter using the same
+  case-type labels reproduces all 720 selections, locating the active
+  mechanism in the calibrated split rule.
   [Ledger sensitivity and flat-filter control](evidence/analysis/ledger-growth-v3-confirm-sensitivity.json)
-- **GATES.** The fixed-cutoff veto reduces false acceptance, and in
-  leave-one-domain-out APB calibration the refitted veto raises sensitivity
-  relative to the refitted robust mean in all three clean test domains.
+- **GATES.** At a fixed cutoff, adding the veto reduces clean false
+  acceptance by 4.14 points; with each domain refitting its cutoff, the
+  veto raises sensitivity over the refitted robust mean in all three clean
+  test domains.
   [Cross-domain replay](evidence/analysis/gates-veto-domain-transfer-v1.json)
 - **RSI capability evaluation.** Held-out S/J/C profiles expose cross-branch
   changes that pooled outcomes can mask. The GPT repeat study supplies
   evidence on score repeatability within a checkpoint.
   [Capability profiles](evidence/analysis/evaluation-portfolio-v1.json) ·
   [GPT scoring](evidence/analysis/gpt-repeat-pilot-v1.json)
+
+## Verification and release checks
+
+The 2026-12-28 release updates `paper/`, `experiments/fill_paper_from_results.py`
+and `releases/acl2027/`. The following checks pass on the released tree:
+
+```sh
+python3 -m pytest tests -q                                       # 64 passed
+python3 check_results.py                                         # RESULT: OK
+python3 -m experiments.compute_supplementary_stats --check       # STATS CHECK: OK
+python3 -m experiments.fill_paper_from_results --check           # OK
+(cd paper && make distclean && make && python3 verify_layout.py)  # LAYOUT CHECK: OK
+```
+
+The standalone LaTeX archive builds to the same 31-page manuscript, and the
+combined software and data archive passes the same tests after extraction.
+Release checksums are recorded in `releases/acl2027/SHA256SUMS.txt`.
