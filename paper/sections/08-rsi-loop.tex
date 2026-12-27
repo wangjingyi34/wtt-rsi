@@ -4,7 +4,7 @@
 \begin{figure}[!t]
 \centering
 \includegraphics[width=0.90\columnwidth]{fig4_loop.pdf}
-\caption{A curriculum round. Discovery and admission produce the training and validation updates. The tree edits commit under the versioned constraints.}
+\caption{One curriculum round from task discovery to policy, tree and data updates. The holdout supplies the outcome measure.}
 \label{fig:rsi}
 \end{figure}
 
@@ -17,7 +17,13 @@ Admission requires
 \mathrm{AC}(\tau)=G(\tau)\,\mathbf{1}\bigl[S^{\mathrm G}(\tau)\ge q_{1-\alpha}\bigr]\,\mathbf{1}\bigl[\mathrm{nv}(\tau)\bigr],
 \label{eq:accept}
 \end{equation}
-with $q_{1-\alpha}$ computed after all round pool scores arrive and $\mathrm{nv}$ enforcing group decontamination against training and holdout together with digest non-saturation. Quantile and novelty filters control which generated tasks re-enter the curriculum~\citep{alemohammad2024selfconsuming}. Admitted S enters training, J/C enters versioned adaptive validation, and holdout is never used for training or discovery. Every row stores tree address, lineage key, score, snapshot and tree version. Algorithm~\ref{alg:rsi} states one round end to end; the deployment worker's concrete quantile index and novelty rule are in Appendix~\ref{app:e4}.
+The scored round pool defines $q_{1-\alpha}$. Novelty $\mathrm{nv}$
+checks lineage groups against training and holdout and caps repeat
+digests~\citep{alemohammad2024selfconsuming}. Admitted S tasks enter
+training, and J/C tasks enter adaptive validation. The holdout is
+reserved for outcome evaluation. Rows record the tree address,
+lineage, score and snapshot. Appendix~\ref{app:e4} specifies the
+deployment quantile and novelty rules.
 
 \begin{algorithm}[!t]
 \caption{Reference self-growing RSI round}
@@ -58,12 +64,19 @@ w_v\leftarrow \tilde w_v \Big/ \sum_{u\in\mathrm{ch}(p)}\tilde w_u,
 r(\tau)=S^{\mathrm G}(\tau)+G(\tau)\kappa\sum_{i=1}^{m}\varphi_i g_i.
 \label{eq:rl-reward}
 \end{equation}
-In the generic design $\bar\Delta_v$ is the mass-weighted mean leaf deficit over measured children (incomplete sibling support receives no update), keeping weights positive with sibling sum $1$ (Appendix~\ref{app:proofs}). Here $g_i\in[0,1]$ is segment outcome and $\kappa\ge0$ weights signed Shapley shaping on gate-passing traces. The reference loop checks (I1)--(I5) on $T_t^w$ and fine-tunes the policy on admitted traces with a KL-regularised clipped objective on $r(\tau)$~\citep{schulman2017ppo,shao2024deepseekmath}. All loop constants are frozen before the runs and listed in Table~\ref{tab:app-config}.
+Weight updates require full sibling support. The value
+$\bar\Delta_v$ is the mass-weighted mean leaf deficit. The update preserves positive weights and normalised
+siblings (Appendix~\ref{app:proofs}). Segment outcome $g_i\in[0,1]$
+and scale $\kappa\ge0$ define the Shapley reward term on admitted
+traces. The reference loop checks (I1)--(I5) and uses a KL-regularised
+clipped objective on $r(\tau)$~\citep{schulman2017ppo,shao2024deepseekmath}.
+Table~\ref{tab:app-config} gives the fixed loop settings.
 
 \paragraph{Validating proposed edits.}
-Structural checks enforce (I1)--(I5). In the policy-level variant, we
-train the edited and fixed-tree policies from one anchor and compare
-them on a separate calibration panel. An edit is eligible when the
-paired lower bound exceeds zero on targeted skills and the prespecified
-retention margin on existing skills. We freeze that decision before
-evaluating on new holdout questions (Appendix~\ref{app:gsm-growth}).
+Policy calibration supplements (I1)--(I5). We compare candidate
+and fixed-tree policies on a separate panel. A candidate must
+show a positive lower bound on target gain and meet the study's
+retention rule. The decision is fixed before holdout evaluation.
+GSM8K uses matched training updates
+(Appendix~\ref{app:gsm-growth}). The ledger study uses matched
+demonstration retrieval (Appendix~\ref{app:ledger-growth}).

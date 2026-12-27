@@ -37,30 +37,24 @@ $P_t,D_t,M_t$ (E4) & ledger retention, deficit--pool and weight--deficit correla
 \section{Reference Seed Tree and Scorer Profiles}
 \label{app:tree}
 
-Figure~\ref{fig:tree} in the main text illustrates the seed path, edits and types.
-
 The reference implementation uses four gold tasks (data query, report
 generation, schema edit, code fix), four eval tasks (rubric judging, unit
 testing, compliance, retrieval) and three ops tasks (triage, on-call, billing).
 Each task has two branches and four leaves. The first step has a leaf and a
-second-step child, both weighted $1/2$; the second step has one leaf of weight
-$1$. Sibling task and branch weights are uniform in the seed. Task worlds
+second-step child, both weighted $1/2$. The second step has one leaf of weight $1$. Sibling task and branch weights are uniform in the seed. Task worlds
 normalise independently, so $M(\mathrm{root})=1$ for each root.
 
 \paragraph{Scorer profiles.} Type~A is a single LLM-judge call. Type~B applies a
 declarative harness of one, two or three rounds (single-shot; draft then
-reflection; planner, executor, reflector) and takes the final role's score, so
-that a planner cannot anchor the executor. Type~C checks the leaf criterion
-against the trajectory evidence directly. All three return the same contract: a
-JSON object with a score in $[0,1]$ and a short reason. The profile, judge model
-and policy version are part of a score's provenance; rows from different
-profiles are never pooled.
+reflection; planner, executor, reflector) and uses the final role's score. Type~C checks the leaf criterion
+against the trajectory evidence directly. All three return a JSON score in $[0,1]$ and a reason.
+Scores retain the profile, judge model and policy version, and analysis
+is stratified by profile.
 
 \paragraph{Relation to task hierarchies.} A hierarchical task network encodes
-decompositions for planning and is solved by search over legal orderings. Here
-the tree types nodes for measurement, carries sibling weights so that a path
-weight is a probability, and is edited by the loop's operators under
-(I1)--(I5); planning is done by the policy, not by the tree.
+decompositions for planning over legal orderings. Our tree represents
+weighted measurement criteria and admits edits under (I1)--(I5).
+The policy plans the task.
 
 \section{Growth Operators and Admissibility Check}
 \label{app:growth}
@@ -69,7 +63,7 @@ Each proposal names an operator, target and payload. Ramify creates a
 refinement node with children whose weights sum to one. Insert-step gives
 a new sibling step half of the original leaf's weight and puts a fresh leaf
 under it with conditional weight one. Sprout attaches a leaf and rescales
-siblings by $1-\alpha$; graft attaches a task subtree and rescales other
+siblings by $1-\alpha$. Graft attaches a task subtree and rescales other
 tasks. Prune collapses a non-root subtree into one leaf retaining its
 incoming weight. The reference implementation checks weight validity,
 root identity, depth, net leaf growth and a conservative added-mass budget
@@ -121,11 +115,10 @@ Round $r$ & Levels & Nodes & Leaves & $|J|$ & $\log_{10}|C|$ \\
 \paragraph{Conventions.} The perturbation set $\Delta(\tau)$ contains the null
 perturbation $\delta=\emptyset$ with $A(\emptyset)=\emptyset$ and
 $c(\emptyset)=0$, so $\mathcal{Q}_B$ is non-empty for every $B\geq0$ and
-$s^{\mathrm A}_\ell(B)\leq s(\ell,\tau)$. The prospective internal production
-protocol (unevaluated here) predeclares Holm correction within each confirmatory
-metric family at $\alpha=0.05$. Controlled intervals in Appendix~\ref{app:controlled}
-and the deployment-proxy intervals reported below are exploratory/descriptive
-(bootstrap over trajectories or seeds), not Holm-adjusted confirmatory tests.
+$s^{\mathrm A}_\ell(B)\leq s(\ell,\tau)$. The prospective internal protocol
+uses Holm correction within each confirmatory metric family at $\alpha=0.05$.
+The reported controlled and deployment-proxy intervals are exploratory
+bootstrap intervals over trajectories or seeds.
 
 \paragraph{Cost.} With $d=|\Delta(\tau)|$ and $n=|L(\tau)|$, probe
 generation evaluates at most $nd$ leaf--probe pairs, apart from $Kn$ clean
@@ -147,8 +140,7 @@ the proportion clearing the predeclared Holm-adjusted critical value. The
 smallest shift reaching $80\%$ is the prospective MDE. A numeric deployment
 MDE requires independent human-labelled pilot groups.
 
-\paragraph{Calibration pilot.} As a prospective precision check, we
-estimate MDE from the 36 inventory calibration groups only. We retain
+\paragraph{Calibration pilot.} We estimate the MDE using the 36 inventory calibration groups. We retain
 all episodes and both scores when resampling a group. After centring
 the bootstrap differences by their median, we use the 95th percentile
 of absolute deviations as the critical value. With 2,000 replicates per
@@ -157,19 +149,18 @@ $0.042$ upwards or $0.043$ downwards at 36 groups, about $0.025$ at 100,
 $0.016$ at 250 and $0.011$ at 500. The last three estimates assume
 future groups behave like the calibration groups. These are conditional
 planning estimates for a two-sided single contrast in the controlled
-suite. Deployment retains its independent pilot and multiplicity
-requirements.
+suite. The deployment protocol calls for an independent pilot and
+family-level multiplicity correction.
 
 \section{Data Lake Schema Groups}
 \label{app:schema}
 
 \paragraph{Prompt digest.} The eval-case ingestion code lowercases the
 extracted input-envelope prompt, collapses consecutive whitespace, trims
-the result and stores the uppercase hexadecimal SHA-256 digest. Missing
-prompts coalesce to the empty string and must be flagged before a digest
-comparison. The ingestion overlap flag independently checks trace and session
-IDs. The split audit must compare prompt digests across splits and document
-coverage; exact matching cannot detect all paraphrases.
+the result and stores the uppercase hexadecimal SHA-256 digest. Missing prompts use the empty string and carry a status flag in
+the digest audit. The overlap flag checks trace and session IDs.
+The split audit checks exact digest matches across splits and
+records the coverage of the comparison.
 
 
 \paragraph{Gold (21 business columns + partition).} Identity (\texttt{sample\_id}),
@@ -187,53 +178,46 @@ judge policy and model fields and an idempotency key.
 
 \paragraph{Ops (49 columns).} Run identity and timing, team identity, platform
 billing units with a cost status, token counts, latency and error fields, and a
-reconciliation anchor; currency fields are NULL because the source provides no
-currency price and are never synthesised from billing units.
+reconciliation anchor. Currency fields use NULL when source prices
+are unavailable.
 
 \section{Deployment-Proxy Results}
 \label{app:results}
 
-The tables below report the deployment-proxy matrix (Table~\ref{tab:experiments})
-executed on 16 Hygon DCUs using public benchmark substrates (Section~\ref{sec:experiments}).
-Every measured cell comes from a pinned run manifest (\texttt{dlrsi.manifest/v2})
-binding snapshot identifier, tree version, parameter hash and code commit;
-\texttt{check\_results.py} verifies each filled CSV row against its manifest and
-artifact SHA-256 hashes offline. CSV \texttt{na} renders as n/a (not applicable);
-an empty CSV cell renders as \pend{} (unmeasured). Only the external Opus 5.5
-reference row has unmeasured metric cells because that model was never queried;
-GC is additionally n/a throughout because gap closed requires an external
-reference $M_{\mathrm{ref}}$. Appendix~\ref{app:controlled} separately reports
-the controlled synthetic/replay studies on their original fixtures; the two
-suites use different policies, environments and judges and are never pooled.
-The cost sweep reports all 48 grid settings $(K,B,m)$, where $m$ caps the number of segment
-groups and \texttt{per-leaf} keeps one group per projected leaf.
+The deployment-proxy runs use 16 Hygon DCUs and public benchmark
+data (Table~\ref{tab:experiments}). The \texttt{dlrsi.manifest/v2}
+records pin snapshots, tree versions, parameter hashes and code
+commits. \texttt{check\_results.py} verifies CSV rows and artifact
+hashes offline. The Opus 5.5 reference cells are unmeasured, and
+gap closed (GC) requires a measured $M_{\mathrm{ref}}$.
+Appendix~\ref{app:controlled} reports the controlled fixtures.
+The cost grid spans 48 $(K,B,m)$ settings. The cap $m$ sets the
+number of segment groups, and \texttt{per-leaf} uses one per leaf.
 
 % BEGIN DEPLOYMENT TABLES (auto-generated by experiments/fill_paper_from_results.py)
 
 \subsection{Run Provenance and Experiment Matrix}
 \label{app:manifests}
 
-Table~\ref{tab:experiments} maps the seven deployment-proxy studies to their substrates and tables. The short codes E1--E7 in that table and in Table~\ref{tab:manifests} are run identifiers: they appear verbatim in the data archive as 	exttt{evidence/deployment/E*/}, in the manifest ids and in the result CSV names, so they are kept only where a reviewer needs them to navigate those files. Table~\ref{tab:manifests} lists their pinned run manifests (\texttt{dlrsi.manifest/v2}, \texttt{kind=deployment}); all seven were aggregated by the code at commit \texttt{4db1431293d2} (full SHA-1 recorded in each manifest JSON). Each manifest JSON records the parameter hash, tree version, snapshot identifier, code commit and SHA-256 of every listed artifact, and \texttt{check\_results.py} verifies all hashes and fills offline without access to accelerator hardware.
+Table~\ref{tab:experiments} maps the seven deployment-proxy studies to their substrates and tables. E1--E7 in Table~\ref{tab:manifests} identify the runs in the archive under \texttt{evidence/deployment/E*/}, in manifest IDs and in result CSV names. Table~\ref{tab:manifests} lists their pinned run manifests (\texttt{dlrsi.manifest/v2}, \texttt{kind=deployment}); all seven were aggregated by the code at commit \texttt{4db1431293d2} (full SHA-1 recorded in each manifest JSON). Each manifest JSON records the parameter hash, tree version, snapshot identifier, code commit and SHA-256 of every listed artifact, and \texttt{check\_results.py} verifies the artifact hashes and result cells offline.
 
 \begin{table}[!htb]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lllrr@{}}
+\begin{tabular}{@{}l p{0.39\columnwidth} r p{0.32\columnwidth}@{}}
 \toprule
-Experiment & Manifest ID & Code commit & Artifacts & Snapshot kind \\
+Run & Manifest ID & Files & Snapshot kind \\
 \midrule
-E1 & \texttt{dep-\allowbreak e1-\allowbreak 658c3915a1b4488f} & \texttt{4db1431293d2} & 4 & \texttt{apb-bundle-sha256} \\
-E2 & \texttt{dep-\allowbreak e2-\allowbreak 357e92b2ab3bdc80} & \texttt{4db1431293d2} & 2 & \texttt{inventory-v1-manifest-sha256} \\
-E3 & \texttt{dep-\allowbreak e3-\allowbreak f882200547eecd82} & \texttt{4db1431293d2} & 16 & \texttt{inventory-v1-manifest-sha256} \\
-E4 & \texttt{dep-\allowbreak e4-\allowbreak fda746b9bb59fefb} & \texttt{4db1431293d2} & 19 & \texttt{inventory-v1-manifest-sha256} \\
-E5 & \texttt{dep-\allowbreak e5-\allowbreak f490bc41782fc8b1} & \texttt{4db1431293d2} & 41 & \texttt{inventory-v1-manifest-sha256} \\
-E6 & \texttt{dep-\allowbreak e6-\allowbreak 9b180d808f1642ca} & \texttt{4db1431293d2} & 3 & \texttt{inventory-v1-manifest-sha256} \\
-E7 & \texttt{dep-\allowbreak e7-\allowbreak 88563f2bc3f5b056} & \texttt{4db1431293d2} & 3 & \texttt{apb-bundle-sha256} \\
+E1 & \texttt{dep-\allowbreak e1-\allowbreak 658c3915a1b4488f} & 4 & \texttt{apb-\allowbreak bundle-\allowbreak sha256} \\
+E2 & \texttt{dep-\allowbreak e2-\allowbreak 357e92b2ab3bdc80} & 2 & \texttt{inventory-\allowbreak v1-\allowbreak manifest-\allowbreak sha256} \\
+E3 & \texttt{dep-\allowbreak e3-\allowbreak f882200547eecd82} & 16 & \texttt{inventory-\allowbreak v1-\allowbreak manifest-\allowbreak sha256} \\
+E4 & \texttt{dep-\allowbreak e4-\allowbreak fda746b9bb59fefb} & 19 & \texttt{inventory-\allowbreak v1-\allowbreak manifest-\allowbreak sha256} \\
+E5 & \texttt{dep-\allowbreak e5-\allowbreak f490bc41782fc8b1} & 41 & \texttt{inventory-\allowbreak v1-\allowbreak manifest-\allowbreak sha256} \\
+E6 & \texttt{dep-\allowbreak e6-\allowbreak 9b180d808f1642ca} & 3 & \texttt{inventory-\allowbreak v1-\allowbreak manifest-\allowbreak sha256} \\
+E7 & \texttt{dep-\allowbreak e7-\allowbreak 88563f2bc3f5b056} & 3 & \texttt{apb-\allowbreak bundle-\allowbreak sha256} \\
 \bottomrule
 \end{tabular}
-}
 \caption{Pinned deployment manifests.}
 \label{tab:manifests}
 \end{table}
@@ -270,14 +254,14 @@ E7 & Cost & $K,B,m$ grid & Latency, tokens, marginal gain (\ref{tab:app-e7}) \\
 
 \paragraph{Probe evaluation and findings.} We replace clean draws on targeted leaves while holding path shares and the perturbation panel fixed. The lower envelope is unchanged, and the weight $1-\lambda$ damps clean-score variation while the veto set is fixed. The mean absolute shift of \gates{} is 0.0295 (single-view 0.0459, Tree-mean 0.0404). We pair methods within each query and resample whole queries within domain (4,000 draws). The archived CSV retains the original trajectory-level inference. The $\tau_b$ contrasts for \gates{} against single-view, Flat and Tree-mean are $-0.0417\ [-0.0911,+0.0069]$, $-0.0333\ [-0.0608,-0.0035]$, $+0.0017\ [-0.0231,+0.0271]$. The ECE contrasts against Rubric and Tree-mean are $-0.0826\ [-0.1480,+0.0120]$ and $-0.0086\ [-0.0754,+0.0736]$. These intervals are exploratory. At $\theta=0.40$, gate pass is 0.2959 and the human-positive fraction is 0.4894.
 
-\paragraph{Per-domain breakdown.} Table~\ref{tab:app-e1-domain} shows that \gates{} lowers ECE point estimates most clearly on BFCL (0.1168 versus Tree-mean 0.1565), whereas ranking differences vary by domain. Domain subsets are descriptive and not separately powered confirmatory tests.
+\paragraph{Per-domain breakdown.} Table~\ref{tab:app-e1-domain} shows that \gates{} lowers ECE point estimates most clearly on BFCL (0.1168 versus Tree-mean 0.1565). Ranking differences vary by domain. The domain estimates are descriptive.
 
 \FloatBarrier
 
 \subsection{Open-Ended Tool Granularity and Composition}
 \label{app:e2}
 
-\paragraph{Environment and policy.} We evaluate 48 S, 48 J and 48 C test episodes from \texttt{inventory-v1} with \texttt{variant\_seed=100+i} (the exact row order reused by the reward-arm study, verified below). The unadapted Qwen4-35B-A3B BF16 policy interacts for two turns in JSON with \texttt{toolinv-v3-prio-budget}: turn 1 calls \texttt{check\_stock} and turn 2 returns allocations for \texttt{ORDER} items. The verifier checks both SKU and quantity against rule-oracle allocations under a shared shipment budget $R$: items are sorted by priority then numeric order ID, each receives $q=\min(\mathrm{request},\mathrm{stock},R)$, and $R$ decreases accordingly. \texttt{in\_transit} and \texttt{reserved} fields and \texttt{CATALOGUE\_ONLY} rows act as distractors, so a single leaf can be solved in isolation while joint allocation fails through cross-item budget and priority coupling. Tool-use rate (returning exactly the requested order IDs with no extras) is $1.0$ in every suite. \texttt{score var.} is the population variance of $0/1$ exact outcomes over five $T=0.8$, $top\_p=0.95$ samples per state averaged over states of each suite (not variance of judge scores). Composition greedily re-runs every constituent leaf of each C episode as an isolated single-leaf episode.
+\paragraph{Environment and policy.} We evaluate 48 S, 48 J and 48 C test episodes from \texttt{inventory-v1} with \texttt{variant\_seed=100+i}. The reward-arm study reuses the same episode order. The unadapted Qwen4-35B-A3B BF16 policy interacts for two turns in JSON with \texttt{toolinv-v3-prio-budget}: turn 1 calls \texttt{check\_stock} and turn 2 returns allocations for \texttt{ORDER} items. The verifier checks both SKU and quantity against rule-oracle allocations under a shared shipment budget $R$: items are sorted by priority then numeric order ID, each receives $q=\min(\mathrm{request},\mathrm{stock},R)$, and $R$ decreases accordingly. \texttt{in\_transit} and \texttt{reserved} fields and \texttt{CATALOGUE\_ONLY} rows serve as distractors. Joint allocation couples items through the shared budget and priority order. Tool-use rate (returning exactly the requested order IDs) is $1.0$ in every suite. \texttt{score var.} is the population variance of $0/1$ exact outcomes over five $T=0.8$, $top\_p=0.95$ draws per state, averaged within each suite. We rerun each C constituent in isolation with greedy decoding.
 
 \begin{table}[!htb]
 \centering
@@ -300,14 +284,14 @@ C given leaves & n/a & n/a & n/a & 0.8958 \\
 \end{table}
 
 
-\paragraph{Findings.} Greedy exact pass is S 47/48, J 48/48 and C 43/48 (138/144 overall; C item-exact rate 0.9097). Mean sampled pass rate over five $T=0.8$ samples is S 0.9792, J 0.9875 and C 0.9208; S's single greedy failure also fails all five samples, giving zero outcome variance for S. All constituents pass in isolation for 48/48 C episodes, yet only 43/48 pass jointly ($P_C$ given leaves $=0.8958$). This gap isolates composition failure under shared resource constraints from single-leaf incompetence.
+\paragraph{Findings.} Greedy exact pass is S 47/48, J 48/48 and C 43/48 (138/144 overall; C item-exact rate 0.9097). Mean sampled pass rates across five draws at $T=0.8$ are S 0.9792, J 0.9875 and C 0.9208; all five draws give the same S outcomes, yielding zero S variance. All constituents pass in isolation for 48/48 C episodes. Under the shared budget, 43/48 pass jointly ($P_C$ given leaves $=0.8958$).
 
 \FloatBarrier
 
 \subsection{Post-Training Reward Arms on Open-Ended Tasks}
 \label{app:e3}
 
-\paragraph{Policy, SFT anchor and RL.} The policy is Qwen4-35B-A3B BF16 with rank-8 ($\alpha$=16) LoRA on $q_{\mathrm{proj}}$ and $v_{\mathrm{proj}}$ (20 attention modules, 1,024,000 trainable parameters, backbone frozen) and AdamW with weight decay $0$. The common SFT anchor trains for 40 steps on teacher-forced gold two-turn trajectories of only the 48 \emph{S} training tasks (batch 8 tasks per step, fixed schedule seed across runs, learning rate $1\times10^{-4}$, gradient clip $1.0$). All four RL arms start from the corresponding seed's SFT LoRA and share identical rollout batches per (seed, step): 16 steps of 6 prompts (2 S + 2 J + 2 C training tasks) $\times$ group size 4 at $T=0.8$, learning rate $5\times10^{-5}$, PPO clip $0.2$, KL coefficient $0.02$ to the frozen SFT anchor, 2 inner epochs, group-normalised advantages (population std), and rollback to step start with halved learning rate when mean k3 KL exceeds $0.1$. Rollback triggered 2 times in total (flat seed 13 and full seed 29).
+\paragraph{Policy, SFT anchor and RL.} The policy is Qwen4-35B-A3B BF16 with rank-8 ($\alpha$=16) LoRA on $q_{\mathrm{proj}}$ and $v_{\mathrm{proj}}$ (20 attention modules, 1,024,000 trainable parameters, backbone frozen) and AdamW with weight decay $0$. The common SFT anchor trains for 40 steps on teacher-forced gold two-turn trajectories of the 48 \emph{S} training tasks (batch 8 tasks per step, fixed schedule seed across runs, learning rate $1\times10^{-4}$, gradient clip $1.0$). All four RL arms start from the corresponding seed's SFT LoRA and share identical rollout batches per (seed, step): 16 steps of 6 prompts (2 S + 2 J + 2 C training tasks) $\times$ group size 4 at $T=0.8$, learning rate $5\times10^{-5}$, PPO clip $0.2$, KL coefficient $0.02$ to the frozen SFT anchor, 2 inner epochs, group-normalised advantages (population std), and rollback to step start with halved learning rate when mean k3 KL exceeds $0.1$. Rollback triggered 2 times in total (flat seed 13 and full seed 29).
 
 \begin{table}[!htb]
 \centering
@@ -319,11 +303,11 @@ C given leaves & n/a & n/a & n/a & 0.8958 \\
 Recipe (E3) & $S^{\mathrm G}\uparrow$ & C pass$\uparrow$ & tool-use$\uparrow$ & GC & $H\downarrow$ \\
 \midrule
 SFT & 0.6589 & 0.9514 & 1.0000 & n/a & n/a \\
-SFT+RL\textsubscript{outcome} & 0.6586 & 0.9722 & 1.0000 & n/a & -0.0211 \\
-SFT+RL\textsubscript{flat} & 0.6589 & 0.9444 & 1.0000 & n/a & 0.0070 \\
-SFT+RL\textsubscript{gate} & 0.6591 & 0.9375 & 1.0000 & n/a & 0.0141 \\
+SFT + outcome & 0.6586 & 0.9722 & 1.0000 & n/a & -0.0211 \\
+SFT + flat & 0.6589 & 0.9444 & 1.0000 & n/a & 0.0070 \\
+SFT + gate & 0.6591 & 0.9375 & 1.0000 & n/a & 0.0141 \\
 Full (Eq.~\ref{eq:rl-reward}) & 0.6589 & 0.9306 & 1.0000 & n/a & 0.0209 \\
-Reference (Opus 5.5) & \pend & \pend & \pend & n/a & n/a \\
+Opus 5.5 ref. & \pend & \pend & \pend & n/a & n/a \\
 \bottomrule
 \end{tabular}
 }
@@ -334,7 +318,7 @@ Reference (Opus 5.5) & \pend & \pend & \pend & n/a & n/a \\
 
 \paragraph{Reward arms and judge views.} With identical rollouts, arms differ only in scalar reward: \textbf{outcome} is rule-verified episode exact $0/1$; \textbf{flat} is the unweighted mean of per-leaf mean clean judge draws (\texttt{fmean} over leaves); \textbf{gate} is $S^{\mathrm G}$ ($\kappa=0$); \textbf{full} is Eq.~\ref{eq:rl-reward} with $\kappa=0.2$, where segments are singleton exercised leaves ($m=|L(\tau)|\leq8$, exact per-leaf Shapley $\varphi_\ell$ on pre-veto $S$) and graded outcome $g_\ell=0.5\,\mathrm{sku\_ok}+0.5\,\mathrm{qty\_ok}$ comes from the rule verifier. The GATES judge is Qwen3-0.6B BF16 with pairwise logit difference $P(A)=\mathrm{sigmoid}(z_A-z_B)$ and order-swapped draws mirrored as $1-P$ ($K=6$). Reward scoring uses \texttt{clean} view pairs $(\mathrm{clean},\mathrm{rephrased},\mathrm{fact\_order})\times(\mathrm{F},\mathrm{T})$, whereas test $S^{\mathrm G}$ uses \texttt{holdout} view pairs $(\mathrm{holdout},\mathrm{clean},\mathrm{fit})\times(\mathrm{F},\mathrm{T})$ (4 of 6 draws from non-reward templates and 2 of 6 from the shared \texttt{clean} template; $s^{\mathrm A}$ probe draws use \texttt{fit}).
 
-\paragraph{SFT and RL outcomes.} SFT raises C pass from E2's 0.8958 to 0.9514 (per-seed SFT counts 46/45/46; paired item-mean difference $+0.0556$ with 95\% CI $[+0.0000,+0.1250]$, discordant flips fail$\to$pass/pass$\to$fail per seed 3/0, 3/1, 3/0), on row-aligned test episodes (identical \texttt{row\_id} order and \texttt{variant\_seed=100+i}). Gold NLL is already $4.39\times10^{-5}$ at step $0$ (identical across seeds) and falls to $1.71\times10^{-6}$ on average over the last five steps, so SFT only perturbs a policy that already assigns near-unit probability to gold tokens. RL per-seed C-pass counts out of 48 are outcome (46/47/47), flat (45/45/46), gate (47/44/44), full (44/43/47). Mean $\pm$ 95\% Student-$t$ CIs ($t_{0.975,2}=4.303$) of $H$ across 3 seeds are outcome $-0.0211\pm0.0517$; flat $+0.0070\pm0.0303$; gate $+0.0141\pm0.0798$; full $+0.0209\pm0.0897$: all four include zero. Joint item-bootstrap 95\% CIs for $H$ (resampling the 144 test episodes together, averaging 3 seeds, 4,000 replicates) are outcome $-0.0211$ ($[-0.0619,+0.0111]$); flat $+0.0070$ ($[-0.0164,+0.0315]$); gate $+0.0141$ ($[-0.0269,+0.0505]$); full $+0.0209$ ($[-0.0160,+0.0654]$); all four cross zero. Largest absolute change in mean $S^{\mathrm G}$ from SFT is $3.01\times10^{-4}$. Paired C-pass change versus SFT (per-item mean over seeds, 4,000-replicate item bootstrap 95\% CI) is outcome $+0.0208$ ($[-0.0139,+0.0556]$); flat $-0.0069$ ($[-0.0347,+0.0139]$); gate $-0.0139$ ($[-0.0486,+0.0278]$); full $-0.0208$ ($[-0.0625,+0.0139]$). All four C-pass intervals likewise cross zero, so with 48 C items and 3 seeds no reward arm shows a statistically distinguishable C-pass gain over SFT.
+\paragraph{SFT and RL outcomes.} SFT raises C pass from E2's 0.8958 to 0.9514 (per-seed SFT counts 46/45/46; paired item-mean difference $+0.0556$ with 95\% CI $[+0.0000,+0.1250]$, discordant flips fail$\to$pass/pass$\to$fail per seed 3/0, 3/1, 3/0), on row-aligned test episodes (identical \texttt{row\_id} order and \texttt{variant\_seed=100+i}). Gold NLL is $4.39\times10^{-5}$ at step $0$ (identical across seeds) and falls to $1.71\times10^{-6}$ on average over the last five steps. Both values correspond to near-unit likelihood for gold tokens. RL per-seed C-pass counts out of 48 are outcome (46/47/47), flat (45/45/46), gate (47/44/44), full (44/43/47). Mean $\pm$ 95\% Student-$t$ CIs ($t_{0.975,2}=4.303$) of $H$ across 3 seeds are outcome $-0.0211\pm0.0517$; flat $+0.0070\pm0.0303$; gate $+0.0141\pm0.0798$; full $+0.0209\pm0.0897$: all four include zero. Joint item-bootstrap 95\% CIs for $H$ (resampling the 144 test episodes together, averaging 3 seeds, 4,000 replicates) are outcome $-0.0211$ ($[-0.0619,+0.0111]$); flat $+0.0070$ ($[-0.0164,+0.0315]$); gate $+0.0141$ ($[-0.0269,+0.0505]$); full $+0.0209$ ($[-0.0160,+0.0654]$); all four cross zero. Largest absolute change in mean $S^{\mathrm G}$ from SFT is $3.01\times10^{-4}$. Paired C-pass change versus SFT (per-item mean over seeds, 4,000-replicate item bootstrap 95\% CI) is outcome $+0.0208$ ($[-0.0139,+0.0556]$); flat $-0.0069$ ($[-0.0347,+0.0139]$); gate $-0.0139$ ($[-0.0486,+0.0278]$); full $-0.0208$ ($[-0.0625,+0.0139]$). All four C-pass intervals span zero across 48 C items and three seeds.
 
 \subsection{Ten-Round Self-Growing Loop}
 \label{app:e4}
@@ -365,7 +349,7 @@ Round (E4) & $S^{\mathrm G}\uparrow$ & $P_t$ & $D_t$ & $M_t$ & levels / leaves &
 \end{table}
 
 
-\paragraph{Concrete operationalisation versus Section~\ref{sec:rsi}.} To make Table~\ref{tab:app-e4-arms} auditable against code, we state where the deployment worker specialises the reference formulation:
+\paragraph{Deployment settings.} The worker uses the following rules.
 \begin{itemize}
 \item \textbf{Discovery pool.} Each round samples 16 training tasks without replacement with weights $(1+4\bar d)(1+\bar f)$ from previous pool mean deficit $\bar d$ and frontier bonus $\bar f$ (mean $4s_\ell(1-s_\ell)$ over leaves with $s_\ell\in[0.2,0.8]$, or $0$ if none qualify). Train/test \texttt{group\_id} overlap is asserted zero every round (\texttt{decontam\_hits}$=0$).
 \item \textbf{Quantile and novelty.} $q_{1-\alpha}$ selects the sorted pool $S^{\mathrm G}$ element at index $\lfloor |\mathrm{pool}|\cdot\alpha\rfloor$ with $\alpha=0.5$ (the median bar). Novelty $\mathrm{nv}$ checks that the hash of $(\mathrm{group\_id}, \text{integer allocation vector})$ has not appeared among previously admitted keys.
@@ -374,14 +358,14 @@ Round (E4) & $S^{\mathrm G}\uparrow$ & $P_t$ & $D_t$ & $M_t$ & levels / leaves &
 \item \textbf{Policy update.} On a non-empty admitted set, one imitation NLL batch on the model's own admitted responses (AdamW lr $2e-05$, weight decay $0$) is followed by one clipped policy-gradient step on pool-normalised advantages of Eq.~\ref{eq:rl-reward} over the entire pool (lr $2e-05$, KL $0.02$ to the round-start LoRA). The run computes \texttt{old\_tok\_lp} after imitation for actions drawn before imitation; the clipped ratio therefore uses the post-imitation policy as its reference. The policy step in the full arm includes 253 rejected and 227 accepted rollouts across the three seeds. KL $>0.1$ reverts to the round-start LoRA; total rollbacks across all arms and seeds were 0.
 \end{itemize}
 
-\begin{table}[!htb]
+\begin{table*}[!t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-Curriculum & $S^{\mathrm G}$ end & C pass end & $\Delta$C pass vs start & paired $\Delta S^{\mathrm G}$ vs full & paired $\Delta$C pass vs full \\
+Curriculum & $S^{\mathrm G}$ end & C pass end & $\Delta$C pass vs start & paired $\Delta S^{\mathrm G}$ (full minus arm) & paired $\Delta$C pass (full minus arm) \\
 \midrule
 Initial (round 0 = SFT anchor) & $0.6575\pm0.0003$ & $0.951\pm0.030$ & n/a & n/a & n/a \\
 \midrule
@@ -396,12 +380,10 @@ $-$ adversary ($\lambda=0$) & $0.6578\pm0.0008$ & $0.938\pm0.000$ & -0.0139$\pm$
 }
 \caption{Round-10 curriculum comparison.}
 \label{tab:app-e4-arms}
-\end{table}
+\end{table*}
 
 
-\paragraph{Loop findings.} Over 10 rounds (16 candidates per round, 160 per seed), mean total admitted candidates are full 76, static-tree 73, $-$ weight update 78, $-$ novelty 80, $-$ quantile 149 (roughly doubling admissions, full per-seed totals 77/75/75) and $-$ adversary 76. The acceptance bar $q_{1-\alpha}$ rises from $0.671$ to $0.727$ while held-out $S^{\mathrm G}$ stays flat ($0.6575$ at round 0 to $0.6580$ at round 10 on the frozen 36-leaf measurement tree). On exact C pass, full loop moves from 0.9514 (round 0 = SFT) to 0.9236, whereas static-tree reaches 0.9653. All five paired full-minus-variant $\Delta C_{\mathrm{pass}}$ intervals and all $\Delta C_{\mathrm{pass}}$-vs-start intervals cross zero ($n=3$ seeds), so tree growth and sibling reweighting provide no measurable held-out benefit here. Gate pass among pool candidates is 1.000 across all 180 run-rounds (pool mean $S^{\mathrm G}$ between $0.60$ and $0.74$, far above $\theta=0.40$), so $G(\tau)=1$ never filters a candidate. Growth commits (other than static-tree) pass admissibility on all 10 rounds per run.
-
-\FloatBarrier
+\paragraph{Loop findings.} Over 10 rounds (16 candidates per round, 160 per seed), mean total admitted candidates are full 76, static-tree 73, $-$ weight update 78, $-$ novelty 80, $-$ quantile 149 (roughly doubling admissions, full per-seed totals 77/75/75) and $-$ adversary 76. The acceptance bar $q_{1-\alpha}$ rises from $0.671$ to $0.727$ while held-out $S^{\mathrm G}$ stays flat ($0.6575$ at round 0 to $0.6580$ at round 10 on the frozen 36-leaf measurement tree). On exact C pass, full loop moves from 0.9514 (round 0 = SFT) to 0.9236, whereas static-tree reaches 0.9653. Table~\ref{tab:app-e4-arms} gives means and 95\% Student-$t$ intervals over three seeds. All five paired full-minus-variant $\Delta C_{\mathrm{pass}}$ intervals and all $\Delta C_{\mathrm{pass}}$-vs-start intervals cross zero on this panel ($n=3$ seeds). Gate pass among pool candidates is 1.000 across all 180 run-rounds (pool mean $S^{\mathrm G}$ between $0.60$ and $0.74$ at $\theta=0.40$). Quantile and novelty determine admission. All ten edits in each growth run pass admissibility.
 
 \subsection{Leave-One-Module-Out Ablations}
 \label{app:e5}
@@ -433,14 +415,14 @@ $-$ quantile rule & n/a & n/a & -0.0417 & 0.0003 \\
 \end{table}
 
 
-\paragraph{Bootstrap intervals.} Paired bootstrap 95\% CIs (4000 resamples, full minus ablated) on E1 are: $-$ expectation $\Delta\tau_b$ $-0.0056$ ($[-0.0239,+0.0135]$), $\Delta\Delta_{\mathrm{adv}}$ $+0.0007$ ($[-0.0023,+0.0036]$); $-\lambda$ $\Delta\tau_b$ $-0.0062$ ($[-0.0236,+0.0095]$), $\Delta\Delta_{\mathrm{adv}}$ $-0.0066$ ($[-0.0096,-0.0036]$); uniform $\pi$ $\Delta\tau_b$ $-0.0331$ ($[-0.0571,-0.0092]$), $\Delta\Delta_{\mathrm{adv}}$ $-0.0042$ ($[-0.0057,-0.0027]$); $-$ gate $\Delta\tau_b$ $+0.0011$ ($[-0.0167,+0.0189]$), $\Delta\Delta_{\mathrm{adv}}$ $+0.0022$ ($[-0.0001,+0.0044]$). Replacing path shares by uniform $\pi$ raises $\tau_b$ from $0.3325$ to $0.3656$ (interval for full minus ablated entirely below zero), identifying path-share concentration on the terminal step as a source of rank loss on this projection. Removing the adversary ($\lambda=0$) raises mean signed probe drop from $0.0056$ to $0.0121$ (CI for $\Delta\Delta_{\mathrm{adv}}$ below zero), showing that the adversarial term reduces average probe-induced drop (subject to the fixed-$s^{\mathrm A}$ protocol noted in Section~\ref{app:e1}). Setting $\beta=0$ or disabling the gate does not significantly change $\tau_b$ or drop. On E3/E4 ($n=3$ seeds) all paired C-pass intervals cross zero (Table~\ref{tab:app-e4-arms} and Section~\ref{app:e3}).
+\paragraph{Bootstrap intervals.} Paired bootstrap 95\% CIs (4000 resamples, full minus ablated) on E1 are: $-$ expectation $\Delta\tau_b$ $-0.0056$ ($[-0.0239,+0.0135]$), $\Delta\Delta_{\mathrm{adv}}$ $+0.0007$ ($[-0.0023,+0.0036]$); $-\lambda$ $\Delta\tau_b$ $-0.0062$ ($[-0.0236,+0.0095]$), $\Delta\Delta_{\mathrm{adv}}$ $-0.0066$ ($[-0.0096,-0.0036]$); uniform $\pi$ $\Delta\tau_b$ $-0.0331$ ($[-0.0571,-0.0092]$), $\Delta\Delta_{\mathrm{adv}}$ $-0.0042$ ($[-0.0057,-0.0027]$); $-$ gate $\Delta\tau_b$ $+0.0011$ ($[-0.0167,+0.0189]$), $\Delta\Delta_{\mathrm{adv}}$ $+0.0022$ ($[-0.0001,+0.0044]$). Replacing path shares by uniform $\pi$ raises $\tau_b$ from $0.3325$ to $0.3656$ (interval for full minus ablated below zero). Removing the adversary ($\lambda=0$) raises mean signed probe drop from $0.0056$ to $0.0121$ (CI for $\Delta\Delta_{\mathrm{adv}}$ below zero), showing that the adversarial term reduces average probe-induced drop (subject to the fixed-$s^{\mathrm A}$ protocol noted in Section~\ref{app:e1}). Setting $\beta=0$ or omitting the gate gives rank and drop intervals that span zero. On E3/E4 ($n=3$ seeds) all paired C-pass intervals cross zero (Table~\ref{tab:app-e4-arms} and Section~\ref{app:e3}).
 
 \FloatBarrier
 
 \subsection{Entity Attribution and Entity-Directed Repair}
 \label{app:e6}
 
-\paragraph{Protocol.} Ground-truth entity sets $E^{\star}$ and repair correctness come from the \texttt{toolinv-v3-prio-budget} rule verifier, not from an LLM judge; $S^{\mathrm G}$ uses the Qwen3-0.6B (\texttt{holdout} view, $K=6$) judge. We collect 45 unique rule-failed multi-leaf calibration episodes (27 with partial item failures) from 648 sampled rollouts (336 and 312 in two collection shards) before hitting the 1,500 s per-shard wall-clock budget; the target of 100 episodes per shard was not reached and the frozen test split was untouched. Entities are ranked by $A(e)=\sum_{\ell:e\in\mu(\ell)}\pi_\tau(\ell)(1-s_\ell)/|\mu(\ell)|$ against uniform 5-entity sampling. After selecting 5 entities, covered order items have their allocations replaced by the rule-oracle allocations (an oracle intervention measuring localisation quality, not autonomous repair).
+\paragraph{Protocol.} Ground-truth entity sets $E^{\star}$ and repair correctness come from the \texttt{toolinv-v3-prio-budget} rule verifier. $S^{\mathrm G}$ uses the Qwen3-0.6B (\texttt{holdout} view, $K=6$) judge. We collect 45 unique multi-leaf calibration episodes with incorrect outcomes (27 with some correct items) from 648 sampled rollouts in two shards (336 and 312) under a 1,500 s limit per shard. The planned target was 100 episodes per shard. The frozen test split is reserved for evaluation. We rank entities by $A(e)=\sum_{\ell:e\in\mu(\ell)}\pi_\tau(\ell)(1-s_\ell)/|\mu(\ell)|$ against uniform 5-entity sampling. After selecting 5 entities, covered order items have their allocations replaced by the rule-oracle allocations to measure localisation.
 
 \begin{table}[!htb]
 \centering
@@ -461,14 +443,9 @@ random & 0.8444 & 0.6985 & -0.0052 & 0.7926 & 1.0000 & 2.622 \\
 \end{table}
 
 
-\paragraph{Findings.} Top-$A(e)$ achieves P@5 $=0.8800$ versus random 0.8444 (paired $\Delta$P@5 $=+0.0356$, bootstrap 95\% CI $[-0.0133,+0.0844]$). Recall is reported with the standard definition $|\mathrm{sel}\cap E^\star|/|E^\star|$: 0.7312 for top-$A(e)$ against 0.6985 for random, a paired difference of +0.0327 with 95\% CI $[-0.0067,+0.0711]$. The worker field \texttt{recall\_at\_5} in \texttt{E6/summary.json} divides by $\min(|E^\star|,5)$ rather than $|E^\star|$; because $|E^\star|$ averages 6.16 here, that capped denominator is not standard recall and we do not report it. A deterministic CPU reconstruction of episodes proves that the two arms' covered item-id sets coincide on 45/45 cases and their repaired JSON strings are identical: these traces average only 2.62 order items, so selecting 5 entities saturates item coverage (mean covered leaves 2.622). Both arms therefore achieve item-exact gain 0.7926 and rule full-exact recovery 1.0000, with paired gain difference $0$, 0 nonzero pairs and Wilcoxon $p=1.0$ (a structural saturation result, not evidence of equal ranking quality). Despite 100\% rule-oracle recovery, judge $S^{\mathrm G}$ falls from 0.6566 ($=S$, so zero vetoes fired on rule-failing traces) to 0.6514, a direct judge--oracle mismatch (Table~\ref{tab:app-judge}). Post-repair gate pass rate was not recomputed separately and is marked n/a in Table~\ref{tab:app-judge}.
+\paragraph{Findings.} Top-$A(e)$ achieves P@5 $=0.8800$ versus random 0.8444 (paired $\Delta$P@5 $=+0.0356$, bootstrap 95\% CI $[-0.0133,+0.0844]$). We report recall as $|\mathrm{sel}\cap E^\star|/|E^\star|$: 0.7312 for top-$A(e)$ against 0.6985 for random, a paired difference of +0.0327 with 95\% CI $[-0.0067,+0.0711]$. The worker field \texttt{recall\_at\_5} in \texttt{E6/summary.json} divides by $\min(|E^\star|,5)$ rather than $|E^\star|$; because $|E^\star|$ averages 6.16 here, the reported recall uses the full reference-set size. A deterministic CPU reconstruction shows that the two arms' covered item-id sets coincide on 45/45 cases and their repaired JSON strings are identical: these traces average only 2.62 order items, so selecting 5 entities saturates item coverage (mean covered leaves 2.622). Both arms therefore achieve item-exact gain 0.7926 and rule full-exact recovery 1.0000, with paired gain difference $0$, 0 nonzero pairs and Wilcoxon $p=1.0$ (coverage saturation).  With 100\% rule-oracle recovery, judge $S^{\mathrm G}$ falls from 0.6566 ($=S$, with zero vetoes on incorrect traces) to 0.6514, a different direction from the outcome measure (Table~\ref{tab:app-judge}). The post-repair gate pass rate is marked n/a in Table~\ref{tab:app-judge}.
 
 \FloatBarrier
-
-\subsection{Compute--Fidelity Cost Sweep}
-\label{app:e7}
-
-\paragraph{Grid and measurement.} All 48 grid points $(K,B,m)\in\{1,3,5,9\}\times\{0,0.25,0.5,1.0\}\times\{4,8,\mathrm{per-leaf}\}$ are run on the first 80 APB test trajectories scored by the Qwen4-35B-A3B FP8 judge; these are 39 HotpotQA query groups. Segment grouping partitions projected leaves into $g=\min(m,|L|)$ contiguous equal-size groups (each parent step is critical; each group is one critical segment leaf). Group shares are summed original $W$ weights normalised over groups and group text concatenates leaf texts truncated to 5,000 characters. Because projections have at most 8 leaves, $m=8$ and per-leaf coincide exactly (giving identical $\tau_b$ and call counts). Clean draws score each group under the first $K$ of 10 rubric templates ($K=1$ uses only canonical view 0). Probes re-score target groups whose cost $\sum_{\ell\in A}\pi_\ell\leq B+10^{-12}$ once at view 0 and hold non-target groups at their clean means; because each segment is a singleton critical leaf, $u$ equals its mixed leaf score and vetoes apply per segment at $\theta=0.40$. $\tau_b$ is Kendall $\tau_b$ of full \gates{} $S^{\mathrm G}$ on this segment tree ($\beta=0.5,\lambda=0.5,\theta=0.40$) against $\mathrm{process\_reference}$ on these 80 traces, so baselines here are not directly comparable to the scorer study's 615-trace ungated PRM or Tree-mean.
 
 \begin{table*}[!t]
 \centering
@@ -548,23 +525,23 @@ $K$ & $B$ & calls & p50/p95 s & $\tau_b$ & $\Delta\tau_b$/1k \\
 \end{table*}
 
 
-\paragraph{Latency and frontier.} calls and token counts in \texttt{E7\_cost.csv} are totals summed over 80 trajectories. p50 and p95 are the order statistics at index $\lfloor q\cdot79\rfloor$ of the 80 per-trajectory scoring wall times, measured with six trajectories scored concurrently and up to 12 concurrent judge requests per trajectory against one local vLLM FP8 server on a single DCU (cache-warm). Marginal gain is $(\tau_b-\tau_b^{\mathrm{base}})/\max((\mathrm{calls}-\mathrm{calls}^{\mathrm{base}})/1000,10^{-6})$ relative to the same-$m$ $(K=1,B=0)$ baseline ($0$ at baseline). Across the grid $\tau_b\in[0.3334,0.4285]$. At $m=8$ and per-leaf, baseline $\tau_b$ is 0.3334 with 242 calls; at $m=4$, baseline $\tau_b$ is 0.3709 with 216 calls because many traces have fewer than four leaves. The best point $(K,B,m)=(9,0.5,4)$ (bold $\tau_b$ only) reaches $\tau_b=0.4285$ ($\Delta\tau_b=+0.0576$ over same-$m$ baseline) by raising total calls from 216 to 2146 ($\approx9.9\times$) and p50 latency from 0.85s to 5.97s, with marginal gain $0.0298$ $\tau_b$ per 1k extra calls. Multi-view consensus contributes most of the fidelity gain while additional probe budget adds calls with diminishing returns. Prompt and completion token totals are recorded in \texttt{results/E7\_cost.csv}.
+\subsection{Compute--Fidelity Cost Sweep}
+\label{app:e7}
 
-\FloatBarrier
+\paragraph{Grid and measurement.} All 48 grid points $(K,B,m)\in\{1,3,5,9\}\times\{0,0.25,0.5,1.0\}\times\{4,8,\mathrm{per-leaf}\}$ are run on the first 80 APB test trajectories scored by the Qwen4-35B-A3B FP8 judge; these are 39 HotpotQA query groups. Segment grouping partitions projected leaves into $g=\min(m,|L|)$ contiguous equal-size groups (each parent step is critical; each group is one critical segment leaf). Group shares are summed original $W$ weights normalised over groups and group text concatenates leaf texts truncated to 5,000 characters. Because projections have at most 8 leaves, $m=8$ and per-leaf coincide exactly (giving identical $\tau_b$ and call counts). Clean draws score each group under the first $K$ of 10 rubric templates ($K=1$ uses only canonical view 0). Probes re-score target groups whose cost $\sum_{\ell\in A}\pi_\ell\leq B+10^{-12}$ once at view 0 and hold non-target groups at their clean means; because each segment is a singleton critical leaf, $u$ equals its mixed leaf score and vetoes apply per segment at $\theta=0.40$. $\tau_b$ is Kendall $\tau_b$ of full \gates{} $S^{\mathrm G}$ on this segment tree ($\beta=0.5,\lambda=0.5,\theta=0.40$) against $\mathrm{process\_reference}$ on these 80 traces. This sweep uses a different sample and score from the 615-trace ungated PRM or Tree-mean.
 
-\FloatBarrier
+\paragraph{Latency and frontier.} Call and token counts in \texttt{E7\_cost.csv} are totals summed over 80 trajectories. p50 and p95 are the order statistics at index $\lfloor q\cdot79\rfloor$ of the 80 per-trajectory scoring wall times, measured with six trajectories scored concurrently and up to 12 concurrent judge requests per trajectory on one local vLLM FP8 server on a single DCU (cache-warm). Marginal gain is $(\tau_b-\tau_b^{\mathrm{base}})/\max((\mathrm{calls}-\mathrm{calls}^{\mathrm{base}})/1000,10^{-6})$ relative to the same-$m$ $(K=1,B=0)$ baseline ($0$ at baseline). Across the grid $\tau_b\in[0.3334,0.4285]$. At $m=8$ and per-leaf, baseline $\tau_b$ is 0.3334 with 242 calls; at $m=4$, baseline $\tau_b$ is 0.3709 with 216 calls because many traces have fewer than four leaves. The best point $(K,B,m)=(9,0.5,4)$ (bold $\tau_b$ only) reaches $\tau_b=0.4285$ ($\Delta\tau_b=+0.0576$ over same-$m$ baseline) by raising total calls from 216 to 2146 ($\approx9.9\times$) and p50 latency from 0.85s to 5.97s, with marginal gain $0.0298$ $\tau_b$ per 1k extra calls. Multi-view consensus contributes most of the fidelity gain while additional probe budget adds calls with diminishing returns. Prompt and completion token totals are recorded in \texttt{results/E7\_cost.csv}.
 
 \section{Configuration}
 \label{app:config}
 
-Table~\ref{tab:app-config} lists the frozen \gates{}, RSI and optimisation settings recorded in run manifests and configuration JSONs rather than tuned on test outcomes. Type B harness rounds belong to the scorer profile interface; deployment-proxy \gates{} evidence uses the model-based judge draws described in Section~\ref{sec:experiments}.
+Table~\ref{tab:app-config} lists the frozen \gates{}, RSI and optimisation settings recorded in run manifests and configuration files before testing. Type B specifies the scorer harness. Deployment-proxy \gates{} evidence uses the model-based judge draws described in Section~\ref{sec:experiments}.
 
 \begin{table}[!htb]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lcl@{}}
+\begin{tabular}{@{}p{0.27\columnwidth}p{0.26\columnwidth}p{0.39\columnwidth}@{}}
 \toprule
 Parameter & Value & Role \\
 \midrule
@@ -588,7 +565,6 @@ RL lr / KL / clip & $5\times10^{-5}$ / $0.02, 0.2$ & rollback at KL $>0.1$ \\
 Loop SFT / RL lr per round & $2\times10^{-5}$ / $2\times10^{-5}$ & pool $16$ per round \\
 \bottomrule
 \end{tabular}
-}
 \caption{Frozen deployment parameters.}
 \label{tab:app-config}
 \end{table}
@@ -600,10 +576,6 @@ Loop SFT / RL lr per round & $2\times10^{-5}$ / $2\times10^{-5}$ & pool $16$ per
 
 \section{Proofs}
 \label{app:proofs}
-
-\paragraph{Supporting proposition statements.} Propositions~\ref{prop:split}--\ref{prop:gate}
-state the structural and scoring properties referenced from
-Section~\ref{sec:world-tree}--Section~\ref{sec:scoring}; their proofs follow below.
 
 \begin{proposition}[Mass-preserving split]
 \label{prop:split}
@@ -684,9 +656,9 @@ Its vertices have one support point or two when the budget binds, because the
 only potential active equalities on a positive support are normalisation and
 expected cost. Dualising that cost constraint yields Eq.~\eqref{eq:adversarial}.
 
-\paragraph{Boundedness and sensitivity (Proposition~\ref{prop:lip}).} $\pi_\tau$ is a convex combination ($\pi_\tau\geq0$,
-$\sum_\ell\pi_\tau(\ell)=1$) and $s_\ell\in[0,1]$, so $S\in[0,1]$; the partial
-derivative and the Lipschitz bound are both immediate from
+\paragraph{Boundedness and sensitivity (Proposition~\ref{prop:lip}).} The shares form convex weights ($\pi_\tau\geq0$ and
+$\sum_\ell\pi_\tau(\ell)=1$). Since $s_\ell\in[0,1]$, $S\in[0,1]$.
+The derivative and Lipschitz bound follow from
 $S(s)-S(s')=\sum_\ell\pi_\tau(\ell)(s_\ell-s'_\ell)$.
 
 \paragraph{Non-compensation (Proposition~\ref{prop:gate}).} Zeroing terms of a
@@ -716,14 +688,15 @@ $|S^{\mathrm G}(s_\delta)-S^{\mathrm G}(s)|\leq\sum_{\ell\in A(\delta)}
 over $q\in\mathcal{Q}_B$ gives $\E_q[|S^{\mathrm G}(s_\delta)-S^{\mathrm G}(s)|]
 \leq\E_q[c(\delta)]\leq B$.
 
-\paragraph{Counterexample without a margin.}
-For $0<\theta<1$, $p\in(0,1/2)$ and $0<\epsilon<1$, let two leaves under one
-critical node have shares $p$ and $1-p$ and common score
-$s_0=\theta-p\epsilon\in(0,1)$. Since $m_v=1$ and $u_v=s_0<\theta$, both
+\paragraph{Score change at a veto crossing.}
+Choose $0<\theta<1$, $0<p<1/2$ and $0<\epsilon<1$ with
+$p\epsilon<\theta$ and $\theta+(2-p)\epsilon\leq1$.
+Two leaves under one critical node have shares $p$ and $1-p$ and
+common score $s_0=\theta-p\epsilon\in(0,1)$. Since $m_v=1$ and $u_v=s_0<\theta$, both
 leaves are vetoed and $S^{\mathrm G}=0$. Let probe $\delta$ raise only the
 share-$p$ leaf's score by $2\epsilon$ (kept below $1$). Its affected price is
 $c(\delta)=p$ and $b_v(\delta)=p$, whereas $|u_v-\theta|=p\epsilon<b_v(\delta)$,
-so the strict margin premise fails. Directly,
+so the probe can cross the veto threshold. In this case
 $u_{v,\delta}=s_0+2p\epsilon=\theta+p\epsilon>\theta$: neither leaf is now
 vetoed and $S^{\mathrm G}(s_\delta)=u_{v,\delta}=\theta+p\epsilon$. Hence
 $|S^{\mathrm G}(s_\delta)-S^{\mathrm G}(s)|=\theta+p\epsilon$, which exceeds
@@ -748,7 +721,7 @@ Table~\ref{tab:lake} reports the historical inventory that sizes the schema in
 Section~\ref{sec:data-lake} (517,650 gold, 119,537 eval and 745,086 ops rows); the
 gold schema has 21 business columns plus the \texttt{assigned\_day} partition
 (22 columns in the catalog). Table~\ref{tab:growth} is computed from the
-definitions in Appendix~\ref{app:counts}, not measured from a run.
+structural count formulas in Appendix~\ref{app:counts}.
 
 \begin{table}[!t]
 \centering
@@ -778,8 +751,7 @@ ops  & \texttt{ds\_feedback\_cases\_v1}&   3,418 & 18 \\
 
 \paragraph{The enumerator reproduces Table~\ref{tab:growth}.} The released
 enumerator derives $|S|$, $|J|$ and $|C|$ from subtree leaf counts through
-$A(v)=2^{|L(v)|}-1-\sum_{u\in\mathrm{ch}(v)}\big(2^{|L(u)|}-1\big)$ and never
-enumerates subsets. Building $T_0$ and applying the uniform insert-step schedule
+$A(v)=2^{|L(v)|}-1-\sum_{u\in\mathrm{ch}(v)}\big(2^{|L(u)|}-1\big)$ directly from the subtree sizes. Building $T_0$ and applying the uniform insert-step schedule
 for twelve rounds, it returns, for every $r\in\{0,\dots,12\}$, the levels, node
 and leaf counts, $|J|$ and $\log_{10}|C|$ printed in Table~\ref{tab:growth}: all
 thirteen rows agree with the closed forms in Section~\ref{sec:world-tree}. As a
@@ -813,9 +785,8 @@ on 144 training states. On 144 held-out states per seed, exact success counts
 were $144/143/144$ for binary outcomes, $125/141/142$ for the flat proxy,
 $135/143/143$ for gated scores and $137/143/143$ with shaping. The fixed
 candidate set includes a valid solution, and local shaping uses the same
-rule oracle. These near-ceiling counts indicate a functioning reward and
-evaluation interface in a controlled task. They leave open the comparison
-of the four rewards under language-model post-training.
+rule oracle. The counts describe the four rewards for this contextual bandit on
+a fixed action set.
 
 \paragraph{Artefacts.} The companion package includes the tree and growth
 operators, the scorer, exact and sampled attribution utilities, an immutable

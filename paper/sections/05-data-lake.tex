@@ -3,10 +3,9 @@
 
 The lake follows lakehouse storage--compute separation~\citep{armbrust2021lakehouse,iceberg2020} with SQL reads~\citep{trino2013} across three zones: \emph{raw} (verbatim prompts, tool I/O, generations), \emph{scored} (leaf judge draws, probe responses, Shapley credits, verifier labels) and \emph{curriculum} (admitted S/J/C tasks, tree snapshots $T_t$, admission receipts). Immutable Iceberg-style snapshots pin every score and admission to a \texttt{snapshot\_id} and \texttt{tree\_version}.
 
-A lineage key groups surface variants before splitting. Split and pool tags
-identify which records can inform discovery and which belong to fixed evaluation
-panels. The scorer records the tree version, judge and rubric view with each
-result. We retain failed traces with their leaf scores and veto masks, so
-discovery can identify the criteria that failed.
- 
-A historical seven-table inventory motivates the schema (Appendix~\ref{app:lake}). The public experiments use frozen benchmark exports identified in their run manifests. Group splits keep surface variants together; key-level deduplication is applied before freezing each cohort.
+Lineage keys keep surface variants together before splitting.
+Pool tags distinguish discovery records from fixed evaluation records.
+Each scored trace retains its judge, view, leaf scores and veto mask.
+A historical seven-table inventory informs the schema
+(Appendix~\ref{app:lake}). Public runs use deduplicated benchmark
+exports pinned in their manifests.

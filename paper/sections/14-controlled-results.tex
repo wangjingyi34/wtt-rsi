@@ -5,11 +5,10 @@
 quantity and stock for each leaf. The oracle accepts exact SKU and
 $\min(\text{request},\text{stock})$. In policy evaluation, four positions
 contain a solution and three alternatives formed by varying quantity and SKU
-in one leaf. The permutation is fixed by episode ID. The judge experiment
-instead scores the original fixture trajectories, including multi-leaf
-failures. All 432 episodes belong to exact-template groups. Source, tokenizer,
-model weights and data hashes are recorded; raw option logits and per-leaf
-judge probabilities are retained. The actor and judge inference used
+in one leaf. The permutation is fixed by episode ID. The judge scores the original fixture trajectories, including cases
+with incorrect allocations on several leaves. All 432 episodes belong
+to exact-template groups. The records contain source, tokenizer,
+weight and data hashes, plus option logits and per-leaf probabilities. The actor and judge inference used
 PyTorch 2.16.0, Transformers 4.57.6 and Apple Metal (float16).
 A fixed-capture CPU replay (PyTorch 2.9.0) reproduced the discrete deployment-proxy
 outcomes and paired intervals.
@@ -78,8 +77,8 @@ We evaluate 48 states of each S/J/C type, along with 252 matched constituent
 states. The conditional composition results are J 12/20 and C 9/14.
 Mean exercised leaf counts are 1.00/2.42/2.83, and mean categorical success
 variances are .164/.189/.189 for S/J/C.
-Varied alternatives and differing numbers of leaves preclude a causal
-comparison across types based on these proportions alone.
+These proportions describe suites that differ in both the
+alternatives and the number of exercised leaves.
 
 \paragraph{Larger policy reference.} Qwen4-35B-A3B~\citep{qwen2026qwenfour}
 in BF16 uses the compatibility tokenizer with thinking disabled.
@@ -152,9 +151,8 @@ rescale sibling weights by observed deficits. New criterion evidence
 is provided by the inventory checker. The head takes 15 imitation steps
 on admitted actions. Replay thresholds the shaped reward, admits all task
 types for imitation and uses zero deficit for unobserved children. The
-deployment design uses gated scores, separates S from J/C and skips
-incompletely observed sibling sets. The immutable test states never influence
-edits or stopping. Endpoints appear in Table~\ref{tab:llm-replay} and
+deployment design uses gated scores, separates S from J/C and updates weights when sibling sets are fully observed. The test
+states are reserved for evaluation. Endpoints appear in Table~\ref{tab:llm-replay} and
 full curves in Figure~\ref{fig:llm-empirical}. Scorer ablation yields
 $\tau_b=.709$ without dispersion, $.706$ without probes, $.670$
 under uniform weights, and $.707$ without veto. The other four
@@ -187,12 +185,10 @@ No probe & 71 & 72 & 88 \\
 \paragraph{CUDA replay.} We repeat the ten-round loop with the saved supervised
 attention adapters as the initial policies. A nonempty admission set
 triggers 15 LoRA update steps. All six curricula run for ten rounds in
-each of the same three seeds. Full adaptation loses 31.9 percentage points of accuracy from
-the round-0 supervised initialisation (group-resampled 95\% CI
-$[22.0,41.4]$ percentage points of loss).
-It averages 16.7 percentage points below the static tree at round ten (95\% CI
-$[13.0,20.6]$ percentage points of loss), with seed-specific effects in both
-directions. Intervals retain the three seeds within bootstrap groups.
+each of the same three seeds. Full adaptation changes accuracy by $-31.9$ points from the
+round-0 supervised checkpoint (group-resampled 95\% CI
+$[-41.4,-22.0]$). At round ten, full minus static is $-16.7$ points
+(95\% CI $[-20.6,-13.0]$), with effects in both directions across seeds. Intervals retain the three seeds within bootstrap groups.
 Table~\ref{tab:cuda-replay} reports each endpoint.
 
 \begin{table}[h]
@@ -227,10 +223,10 @@ differences at round ten per seed.
 \label{fig:llm-empirical}
 \end{figure}
 
-\paragraph{Leaf localisation.} On failed episodes, $\pi_\tau(\ell)(1-s^{\mathrm G}_\ell)$
+\paragraph{Leaf localisation.} For incorrect episodes, $\pi_\tau(\ell)(1-s^{\mathrm G}_\ell)$
 selects a leaf for oracle replacement. We integrate uniform selection
-over eligible leaves. Localisation is 93.5\% versus 73.1\%; recovery is
-71.3\% versus 50.9\%. The human-labelled transfer measures localisation.
+over eligible leaves. The attribution and uniform methods localise 93.5\% and 73.1\% of
+cases, and recover 71.3\% and 50.9\%, respectively. The human-labelled transfer measures localisation.
 
 \paragraph{Compute grid.} We sweep $K\in\{1,2,3,6\}$,
 $B\in\{0,0.25,0.5,1\}$ and segment caps $1,2,3$. The 48 settings record
@@ -243,5 +239,4 @@ across 5,920 prompts using next-token logits.
 Five rank-eight head recipes reach 144/144 in every seed on frozen
 Qwen4 features. Full and static-tree replay start and end at 144/144.
 Full replay dips to 140 with growth from 36 to 46 leaves. Removing the
-quantile rule yields 143, 36 and 143 for seeds 13, 29 and 47. The ceiling
-limits the paired contrasts.
+quantile rule yields 143, 36 and 143 for seeds 13, 29 and 47. These contrasts cover a panel near its accuracy ceiling.

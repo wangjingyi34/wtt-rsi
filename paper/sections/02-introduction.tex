@@ -1,26 +1,26 @@
 \section{Introduction}
 \label{sec:intro}
 
-A tool-using agent can return the right answer after skipping a check, or make a valid tool call while exhausting a shared budget. An outcome label alone cannot distinguish these trajectories~\citep{lightman2023verify,li2026toolprmbench,fan2026agentprocessbench}. Self-improving loops that synthesise their own tasks~\citep{star2022,aksitov2024rest,agentgym2024} risk optimising rubric artefacts instead.
+A tool-using agent can answer correctly after skipping a check. It
+can also make a valid call that exhausts a budget needed by a later
+step. Process evaluation records these differences in how a task is
+solved~\citep{lightman2023verify,li2026toolprmbench,fan2026agentprocessbench}.
+When an agent generates its own training tasks, an independent
+outcome measure helps track progress across policy
+updates~\citep{star2022,aksitov2024rest,agentgym2024}.
 
-
-We introduce \method{}, an evaluation framework for recursive self-improvement
-(RSI) in tool-using agents. It links the criteria exercised by a trajectory
-to the training decisions they inform and the policy outcomes measured
-after an update.
+\method{} links the criteria exercised by an agent's trajectory to
+the curriculum and to independent evaluation of the updated policy.
 
 \paragraph{Contributions.}
 \begin{itemize}
 \item \textbf{World-task decision tree.} Typed, versioned edits preserve a
-weighted task hierarchy. The same path shares govern scoring, probe costs
-and curriculum priorities. Shared ancestry distinguishes isolated, joint
-and cross-branch evaluation.
-\item \textbf{GATES process scoring.} Conservative rubric evidence and
-budgeted probes feed critical-subtree vetoes and segment credit. We derive
-a margin-conditioned stability bound and compare admission decisions on
-the same perturbed evidence.
-\item \textbf{RSI evaluation protocol.} We measure scorer behaviour, report
-policy outcomes by task composition, and gate candidate edits on target
-gain and retention. A sealed outcome panel provides a reference for
-assessing an updated policy (Sections~\ref{sec:results}--\ref{sec:analysis}).
+weighted hierarchy. Path shares govern scores, probe costs and
+curriculum priorities. Ancestry defines the three task classes.
+\item \textbf{GATES process scoring.} The scorer combines conservative rubric
+evidence with budgeted probes, assigns segment credit and vetoes critical
+subtrees. We derive a stability bound and test admission on paired rewrites.
+\item \textbf{RSI evaluation protocol.} We report outcomes by task class,
+calibrate edits on target gain and retention, and assess the resulting
+policy on a fixed holdout.
 \end{itemize}

@@ -1,16 +1,16 @@
-A tool-using agent can score better against its own rubric while solving fewer
-tasks. We present \method{}, an RSI evaluation framework with three components:
-a versioned world-task decision tree, the \gates{} process scorer, and a
-policy evaluation protocol that tests targeted gains and retention on separate
-data. The tree defines which criteria a trajectory exercises and separates
-isolated, joint and cross-branch tasks. \gates{} combines conservative leaf
-evidence, priced perturbations and critical-subtree vetoes. We derive a
-margin-conditioned stability bound and exact credit identities. On 615
-AgentProcessBench traces, admission under paraphrase or reorder changes for
-$7.3\%$ of traces with \gates{} and $15.0\%$ with path-weighted mean scoring.
-The difference is smaller against an ungated scorer that shares robust
-evidence. In inventory replay, tree-guided selection outperforms uniform
-sampling. On matched policy updates, pooled success can hide a loss on
-cross-branch tasks. In a controlled ledger workflow, a calibrated edit improves held-out
-adjustment accuracy with fixed model weights and preserves outcomes on two existing branches. These results show
-how to assess a changing policy with fixed references.
+Tool-using agents need evaluation criteria that remain comparable across
+policy updates. We present \method{}, a framework for evaluating recursive
+self-improvement (RSI). A versioned world-task decision tree assigns
+criteria to isolated, joint and cross-branch tasks. The \gates{} scorer
+combines rubric judgments, budgeted perturbations and subtree vetoes.
+We derive a stability bound that depends on the distance to the veto
+threshold and give exact credit identities. An independent
+calibration panel tests target gains and retention before a tree edit
+is applied. On 615 AgentProcessBench traces, paraphrasing or reordering
+changes admission for $7.3\%$ of traces with \gates{}, $8.3\%$ with an
+ungated robust mean and $15.0\%$ with path-weighted mean scoring.
+Tree-guided selection improves on uniform sampling in inventory
+replay. In a controlled ledger workflow with frozen model weights,
+a calibrated split raises held-out adjustment accuracy by $33.75$
+percentage points and preserves every paired outcome on two existing
+task families.

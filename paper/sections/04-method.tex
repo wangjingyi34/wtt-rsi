@@ -4,18 +4,15 @@
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig1_overview.pdf}
-\caption{World-task measurement and RSI evaluation. The tree and scorer drive training; independent calibration checks admission and proposed edits. The sealed panel measures policy outcomes.}
+\caption{World-task measurement and RSI evaluation. Calibration checks admission and proposed edits. A fixed holdout measures policy outcomes.}
 \label{fig:overview}
 \end{figure*}
 
-Each round starts from logged tool interactions in a snapshot-versioned lake
-(Figure~\ref{fig:overview}). We project trajectories onto the exercised
-leaves of $T_t$ and assign path shares (Sections~\ref{sec:data-lake}
-and~\ref{sec:world-tree}). \gates{} computes the mixed and gated scores,
-the gate decision and segment credit (Section~\ref{sec:scoring}). Deficits
-propose new tasks and edits. Admission filters the proposed tasks, and
-post-training updates the policy on the admitted training set
-(Section~\ref{sec:rsi}). The evaluation protocol records admission behaviour, composition
-scores and edit decisions. A policy-level gate compares candidate
-updates with the pre-edit and fixed-tree policies on independent
-calibration data. The sealed holdout measures final outcomes.
+Each round starts from a snapshot of logged tool interactions
+(Figure~\ref{fig:overview}). Exercised leaves receive path shares
+(Sections~\ref{sec:data-lake} and~\ref{sec:world-tree}). \gates{}
+computes scores, vetoes and segment credit (Section~\ref{sec:scoring}).
+Leaf deficits guide task proposals and tree edits. Admitted tasks
+supply post-training data (Section~\ref{sec:rsi}). Independent
+calibration compares proposed updates with the pre-edit and fixed-tree
+policies. The holdout measures outcomes after the decision is fixed.

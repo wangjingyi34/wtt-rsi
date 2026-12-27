@@ -4,7 +4,7 @@
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.92\textwidth]{fig3_gates.pdf}
-\caption{\gates{} score construction. Rubric evidence and budgeted probes meet at the mixed leaf score, which feeds both credit assignment and critical-subtree admission.}
+\caption{\gates{} scoring. Rubric judgments and budgeted probes form a mixed leaf score for credit assignment and subtree vetoes.}
 \label{fig:gates}
 \end{figure*}
 
@@ -20,7 +20,7 @@ s^{\mathrm A}_\ell
 \end{aligned}
 \label{eq:adversarial}
 \end{equation}
-where $s(\ell,\tau\oplus\delta)$ is the probed leaf score. At fixed shares, changes confined to the affected leaves and within $[0,1]$ move the weighted score by at most $c(\delta)$. Also, $s^{\mathrm A}_\ell(B)$ is non-increasing in $B$ (Proposition~\ref{prop:adv}). Per-leaf minimisation makes $\{s^{\mathrm A}_\ell\}$ a lower envelope, not one shared probe's score.
+where $s(\ell,\tau\oplus\delta)$ is the probed leaf score. At fixed shares, changes confined to the affected leaves and within $[0,1]$ move the weighted score by at most $c(\delta)$. Also, $s^{\mathrm A}_\ell(B)$ is non-increasing in $B$ (Proposition~\ref{prop:adv}). Independent leaf minima make $\{s^{\mathrm A}_\ell\}$ a lower envelope over the feasible probe distributions.
 
 \paragraph{Mixing and Shapley credit.}
 Mixing $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$ yields tree score $S(\tau)=\sum_{\ell\in L(\tau)}\pi_\tau(\ell)s_\ell$ (Proposition~\ref{prop:lip}). For node $v$, exercised mass $m_v=\sum_{\ell\in L_\tau(v)}\pi_\tau(\ell)$ ($L_\tau(v)=L(v)\cap L(\tau)$) and normalised score $u_v$ are
@@ -46,10 +46,10 @@ Partition $L(\tau)$ into $m$ segments $\{L_i\}$ (each leaf to the first segment 
 \end{algorithm}
 
 \paragraph{Veto gate.}
-Vetoes apply strictly below $\theta$: $F(\tau)=\{v\ \mathrm{critical}:m_v>0,\ u_v<\theta\}$, $G=\mathbf{1}[F(\tau)=\emptyset]$, $s^{\mathrm G}_\ell=s_\ell\,\mathbf{1}[\ell\notin\bigcup_{v\in F(\tau)}L(v)]$, and $S^{\mathrm G}=\sum_{\ell\in L(\tau)}\pi_\tau(\ell)s^{\mathrm G}_\ell$ (note $u_v$ uses mixed $s_\ell$). Vetoing removes failed-subtree mass without compensating siblings: $S^{\mathrm G}\le S$ (equality iff the vetoed score contribution is zero) and $S^{\mathrm G}\le1-\Pi_F$ for vetoed share $\Pi_F$ (Proposition~\ref{prop:gate}).
+Vetoes apply strictly below $\theta$: $F(\tau)=\{v\ \mathrm{critical}:m_v>0,\ u_v<\theta\}$, $G=\mathbf{1}[F(\tau)=\emptyset]$, $s^{\mathrm G}_\ell=s_\ell\,\mathbf{1}[\ell\notin\bigcup_{v\in F(\tau)}L(v)]$, and $S^{\mathrm G}=\sum_{\ell\in L(\tau)}\pi_\tau(\ell)s^{\mathrm G}_\ell$. The gate zeroes the vetoed leaf scores and preserves the original shares. Thus $S^{\mathrm G}\le S$ (equality iff the vetoed score contribution is zero) and $S^{\mathrm G}\le1-\Pi_F$ for vetoed share $\Pi_F$ (Proposition~\ref{prop:gate}).
 
 \begin{proposition}[Gate stability under probe budgets]
 \label{prop:gate-stab}
 Fix $\pi_\tau$ and $s_\ell$. Suppose probe $\delta$ changes scores only on $A(\delta)\subseteq L(\tau)$ within $[0,1]$, and set $b_v(\delta)=\sum_{\ell\in A(\delta)\cap L_\tau(v)}\pi_\tau(\ell)/m_v$. If $|u_v-\theta|>b_v(\delta)$ for every active critical $v$ and every $\delta\in\mathrm{supp}(q)$, then the veto decisions are unchanged for those probes. For any such $q\in\mathcal{Q}_B$, $\E_q|S^{\mathrm G}(s_\delta)-S^{\mathrm G}(s)|\le\E_q[c(\delta)]\le B$.
 \end{proposition}
-\emph{Proof sketch.} $|u_{v,\delta}-u_v|\le b_v(\delta)$ and strict separation from $\theta$ preserve every veto decision, so score changes survive only on unvetoed leaves of $A(\delta)$ and sum to at most $c(\delta)$ (Appendix~\ref{app:proofs}). Without the margin, crossing $\theta$ can jump $S^{\mathrm G}$ from $0$ to $\theta+p\epsilon$ at price $p$ (counterexample in Appendix~\ref{app:proofs}). Fixed shares and leaf-local changes are required; complexity is in Appendix~\ref{app:counts} and the scorer profile variants are in Appendix~\ref{app:tree}.
+\emph{Proof sketch.} $|u_{v,\delta}-u_v|\le b_v(\delta)$ and strict separation from $\theta$ preserve every veto decision, so score changes survive only on unvetoed leaves of $A(\delta)$ and sum to at most $c(\delta)$ (Appendix~\ref{app:proofs}). Without the margin, crossing $\theta$ can jump $S^{\mathrm G}$ from $0$ to $\theta+p\epsilon$ at price $p$ (counterexample in Appendix~\ref{app:proofs}). The bound assumes fixed shares and leaf-local changes. Appendices~\ref{app:counts} and~\ref{app:tree} give the cost and scorer profiles.

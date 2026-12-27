@@ -1,7 +1,11 @@
 \section{Experiments}
 \label{sec:experiments}
 
-We evaluate score reliability on public APB traces, composition on synthetic inventory tasks, and curriculum transfer on public reading-comprehension and arithmetic benchmarks. The E1--E7 manifests record the inputs, configurations and outputs. The controlled restricted-choice experiments appear in Appendix~\ref{app:controlled}; the internal benchmark protocol is in Appendix~\ref{app:results}.
+The experiments cover process scoring on APB, task composition in
+inventory, and policy updates in reading comprehension and arithmetic.
+E1--E7 manifests pin the inputs, settings and outputs. Appendices~
+\ref{app:controlled} and~\ref{app:results} give the restricted-choice
+studies and internal evaluation protocol.
 
 \paragraph{Public traces and inventory tasks.}
 On 615 AgentProcessBench (APB) traces~\citep{fan2026agentprocessbench},
@@ -38,7 +42,8 @@ seeds 13, 29, 47 \\
 \end{table}
 
 \paragraph{Metrics and inference.}
-Pass is exact full-episode correctness; C-pass is exact pass on cross-branch compositions; $S^{\mathrm G}$ is the gated tree score. APB contrasts use paired resampling by query, stratified by domain (123 groups). The $48$ C items in the original policy study share 12 templates; we resample these templates for the C-pass contrasts and report the archived item-level analysis in the supplement. The $n=3$ loop intervals are descriptive. The admission follow-up uses 135 calibration traces from 27 disjoint APB query groups. It chooses $\theta$ by balanced accuracy, then measures calibration and ranking on the unchanged test groups (Appendix~\ref{app:followup}).
+Pass requires a fully correct episode. C-pass applies this rule to
+cross-branch tasks. $S^{\mathrm G}$ is the gated tree score. APB contrasts use paired resampling by query, stratified by domain (123 groups). The $48$ C items in the original policy study share 12 templates; we resample these templates for the C-pass contrasts and report the item-level analysis in Appendix~\ref{app:results}. The $n=3$ loop intervals are descriptive. The admission study uses 135 calibration traces from 27 disjoint APB query groups to choose $\theta$ by balanced accuracy. It measures calibration and ranking on the unchanged test groups (Appendix~\ref{app:followup}).
 
 \paragraph{Controlled suites.}
 The controlled inventory contains $432$ four-option episodes ($144$ test; target $\min(\text{request},\text{stock})$, no cross-line budget), Qwen3-0.6B judges ($K=6$ clean draws, $\theta$ calibrated on a calibration split), a Qwen2.5-0.5B-Instruct actor~\citep{qwen2024technical} trained by a $4$-option logit head or rank-$8$ LoRA on the last $4$ layers, five Qwen4-35B head recipes on frozen features, and a $10$-round replay ($24$ states/round, gate/median/novelty filters). The transfer study reaggregates released blind predictions of five external judges on $410$ APB test episodes ($192$ HotpotQA, $218$ $\tau^2$; query-id hash split) with $10{,}000$ query-group bootstraps.

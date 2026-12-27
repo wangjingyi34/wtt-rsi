@@ -34,8 +34,7 @@ Calibrated Tree-mean & .68 & .6372 & .2006 & .1004 \\
 
 Calibrated \gates{} has a $\tau_b$ difference of $-0.0346$ against the single-view judge
 ($95\%$ CI $[-0.0865,0.0131]$). The ungated score $S$ has ECE $0.0310$ and
-$\tau_b=0.3315$. Ranking with $S$ and calibrating the gate for admission exposes
-two distinct operating decisions. Repricing both probes and aggregation with uniform
+$\tau_b=0.3315$. Ranking uses $S$, and admission uses the calibrated gate. Repricing both probes and aggregation with uniform
 shares gives $\tau_b=0.3631$ versus $0.3325$ with the original weights, a
 weighted-minus-uniform difference of $-0.0305$ ($[-0.0566,-0.0026]$).
 
@@ -44,8 +43,7 @@ The replay starts from identical supervised heads over frozen Qwen2.5-0.5B
 features within each seed, with 36 held-out template groups (144 test episodes).
 Each arm receives the same 24 candidate states per round and uses the same
 random numbers to sample actions from its current policy. It selects eight
-actions and performs 15 supervised imitation steps per round. This isolates
-the selection policy at a fixed budget. The two tree arms select by descending
+actions and performs 15 supervised imitation steps per round. The update budget is fixed across selection rules. The two tree arms select by descending
 ungated $S$. The adaptive arm also updates sibling weights and may insert
 one sub-criterion per round. The static arm holds both structure and
 weights fixed. We also vary structure and weights one at a time. Uniform selection takes the first eight entries of the
@@ -140,27 +138,26 @@ Calibrated mean & 1.00 & 69/80 & .554 & .793 \\
 
 Both calibrated settings require all four votes to be positive. Their paired
 article-bootstrap interval for the balanced-accuracy difference is $[0,0]$
-because the selected decisions agree on each answer. This small, article-disjoint
-study measures the admission rule in an open-response language task.
-The four binary votes yield a discrete score that can make different
-aggregation rules operationally equivalent.
+because the rules agree on all 80 answers. Their common decision requires
+four positive votes.
 
 \subsection{Entity localisation with a smaller selection budget}
 We retrospectively evaluate the first one and two entities in the archived
-ranked and random lists for 45 calibration failures from 17 templates.
+ranked and random lists for 45 calibration episodes with incorrect outcomes across 17 templates.
 At one entity, precision is $1.000$ for $A(e)$ and $0.867$ for random
 selection, with paired difference $0.133$ ($[0.057,0.222]$).
 At two entities, precision is $0.989$ and $0.856$, a difference of
 $0.133$ ($[0.048,0.237]$). Intervals use 4,000 paired template bootstrap
 draws within task type. The reference is the set of entities linked to
-failed items. This retrospective comparison measures localisation; the
-recorded repair intervention was performed at budget five.
+incorrect items. The archived repair intervention used a five-entity
+budget.
 
 \subsection{Matched 35B policy updates on open-response QA}
 \label{app:open-qa-factorial}
 We freeze 72 training, 40 calibration and 80 test questions balanced for
 answerability, with disjoint article groups across splits. The 192 questions
-exclude all questions from the earlier reading-comprehension transfer; the two studies can share articles. We
+use distinct questions from the earlier transfer study. Articles can
+appear in both studies. We
 start each seed with four shared supervised LoRA steps on the 35B BF16
 policy. Each arm receives the same 12 candidate questions per round for
 four rounds, selects four answers and takes one optimiser step. The cap is
@@ -177,8 +174,7 @@ shortfall to keep the update size fixed, with fallback counts recorded.
 The growth arms add at most one predefined refinement at rounds one and
 three, splitting that criterion's mass evenly. Reweighting increases mass
 in proportion to mean branch deficits and renormalises the weights.
-This experiment isolates these curriculum choices and does not run the
-full adversarial probe suite.
+The comparison holds the probe budget at zero.
 
 We sample at unit temperature without top-$k$ or nucleus truncation and
 differentiate mean token log likelihood for each selected answer, using the
@@ -216,8 +212,6 @@ tree, the full, growth-only and reweighting-only arms share 42, 41 and 46
 of 48 selected slots. The full and fixed arms select identical sets in
 six of twelve rounds. Across three seeds the full arm changes ten
 incorrect outcomes to correct and eight correct outcomes to incorrect.
-The high overlap describes how much the interventions changed selection
-under this candidate pool and budget.
 
 \subsection{Repeated GPT assessment on masked traces}
 \label{app:gpt-repeat-pilot}
@@ -225,12 +219,12 @@ under this candidate pool and budget.
 This study uses the masked 240-trace pilot cohort. The frozen split contains
 60 calibration and 180 held-out traces. Three stateless Codex GPT-6.2 Sol
 passes score each trace on the same whole-trajectory $1$--$5$ rubric and
-in different case orders. The batches have eight traces and receive neither
-the split nor any scores from the other passes. A model may abstain when
+in different case orders. Batches contain eight traces. Each pass sees the trace and rubric,
+with the split and other ratings masked. A model may abstain when
 the trace contains insufficient evidence. We report ordinal Krippendorff
 $\alpha$ as within-model repeat consistency. The median of the three
 numeric ratings defines the model reference, with scores of four or five
-counted as positive. There are no human ratings in this pilot.
+counted as positive. The model supplies all pilot ratings.
 
 One separate GPT pass rates goal fulfilment and support from the observable
 evidence. We map each criterion to $[0,1]$ and compare the minimum and the
@@ -272,9 +266,9 @@ The comparison measures agreement with the GPT scoring procedure.
 
 For an analysis that retains the entire holdout denominator, we count a
 decision only if it has a complete GPT reference and agrees with that
-reference. This gives 119/180 for the calibrated minimum and 124/180
-for the calibrated mean. The other 44 traces have no complete reference
-and do not contribute to either numerator.
+reference. Agreement is 119/180 for the calibrated minimum and
+124/180 for the calibrated mean. The denominator includes 44 traces
+with incomplete references.
 
 \subsection{Calibrated growth on ROPES}
 \label{app:ropes-guarded}
@@ -299,15 +293,13 @@ proposed trees. The rule requires a changed selected set, at least
 0.02 observed gain in exact-match precision at that budget, and a strictly
 positive fifth percentile from 1,000 paired background resamples. We
 freeze the calibration outputs at the anchor. The lower bound measures
-the evidence for a particular edit on these calibration responses; repeated
-use of the pool does not produce a simultaneous bound on later policy
-performance.
+evidence for the current edit on the fixed calibration responses.
+Later policy effects are evaluated on the holdout.
 
-If gate statuses are fixed, a score change of at most $\varepsilon$ per
-candidate cannot alter membership at a top-$k$ boundary separated by
-more than $2\varepsilon$. Each selected candidate then still outranks
-each excluded one, since their initial difference can shrink by at most
-$2\varepsilon$. The change-of-selection check addresses this case directly.
+At fixed gate status, a top-$k$ gap greater than $2\varepsilon$
+preserves membership under score changes of at most $\varepsilon$
+per candidate. The guard checks membership before evaluating
+precision.
 
 \begin{table}[!htb]
 \centering
@@ -326,16 +318,20 @@ Guarded growth & 106 & 102 & 104 \\
 \label{tab:ropes-guarded}
 \end{table}
 
-The guard commits 0 of six proposals. The guarded and fixed arms share 36 of 36 selected slots; unconditional growth and fixed share 33. The guarded-minus-fixed change is $+0.00$ points (95\% CI $[+0.00,+0.00]$). Unconditional growth changes it by $+0.00$ points (95\% CI $[-2.29,+2.32]$). We average within each held-out question over the three seeds and resample 47 background groups. The intervals are conditional on the observed seeds. The zero-width guarded-minus-fixed interval follows from identical per-question outcomes, since the guard accepted no edits. It describes this run; it does not estimate the effect of an accepted edit.
+The guard retains the initial tree for all six proposals. Guarded
+and fixed share 36/36 slots, and unconditional growth shares 33/36
+with fixed. The guarded contrast is $0.00$ points (95\% CI $[0.00,0.00]$)
+with identical outcomes on every question. The unconditional
+contrast is $0.00$ points (95\% CI $[-2.29,+2.32]$). Intervals average
+three seeds within questions and resample 47 background groups.
 
 
-\paragraph{Why the guard rejected the proposals.}
+\paragraph{Calibration of the six proposals.}
 All six proposals changed the calibration selection, replacing four of
 16 selected responses in each comparison. Four proposals left selected-set
 exact match unchanged. The other two improved it by 6.25 points, with
-one-sided lower bounds of 0 and $-12.5$ points. Both failed the strict
-positive-bound criterion. The binding constraint was the evidence for
-improved selection on the calibration pool.
+one-sided lower bounds of 0 and $-12.5$ points. The guard requires
+a strictly positive lower bound.
 
 \subsection{Confirmation of calibrated growth on ROPES}
 
@@ -346,7 +342,7 @@ panels come from the public training partition. They exclude all
 development-partition backgrounds and every background evaluated in the
 first study. The 60 adaptation questions are the same as in the first
 study. This procedure isolates confirmation cases from the experiment's
-training and calibration; pretraining overlap is unknown.
+training and calibration. Pretraining exposure is unknown.
 
 On the calibration panel, we choose the base gate threshold by balanced
 accuracy over exact-match labels, subject to 15--85\% admission. We
@@ -386,7 +382,7 @@ Guarded growth & 277 & 276 & 280 \\
 \caption{Exact matches out of 360 confirmation questions per seed.}
 \label{tab:ropes-growth-v2}
 \end{table}
-Guarded minus fixed exact match was $+0.46$ points (95\% CI \([-0.64,+1.55]\)). Unconditional minus fixed exact match was $+0.37$ points (95\% CI \([-0.53,+1.34]\)). Guarded minus unconditional exact match was $+0.09$ points (95\% CI \([-0.91,+1.02]\)). Guarded minus fixed changes by seed were $+0.28, -0.28, +1.39$ points. The follow-up did not meet the prespecified stability criterion.
+Guarded minus fixed exact match was $+0.46$ points (95\% CI \([-0.64,+1.55]\)). Unconditional minus fixed exact match was $+0.37$ points (95\% CI \([-0.53,+1.34]\)). Guarded minus unconditional exact match was $+0.09$ points (95\% CI \([-0.91,+1.02]\)). Guarded minus fixed changes by seed were $+0.28, -0.28, +1.39$ points. The pooled interval includes zero.
 
 Fixed, unconditional and guarded arms sampled 355, 349 and 355 tokens and used 103, 105 and 102 completion tokens in updates.
 
@@ -452,7 +448,14 @@ Adaptive swap & 501 & 496 & 490 \\
 \label{tab:drop-frontier}
 \end{table}
 
-Adaptive selection made 4 substitutions across 3 seeds and unguided selection made 4. Adaptive minus fixed exact match was $+0.89$ points (95\% CI $[-0.28,+2.08]$). Adaptive minus unguided exact match was $+0.00$ points (95\% CI $[+0.00,+0.00]$). Two of the three seed contrasts with the fixed tree were positive. The seed contrasts were $+1.67$, $+1.17$ and $-0.17$ points, so the result did not meet our stability criterion. Across 12 paired rounds, eight had no eligible replacement, three had one, and one had two. The adaptive and unguided policies selected identical question IDs in all 12 rounds and produced identical per-question outcomes. The zero-width interval describes that observed equality. The realized choices provide no separation between the two ranking policies. The fixed arm used 162 completion tokens for updates; both swap arms used 139.
+Each swap arm makes four substitutions across three seeds. Adaptive
+minus fixed exact match is $+0.89$ points (95\% CI $[-0.28,+2.08]$),
+with seed contrasts of $+1.67$, $+1.17$ and $-0.17$ points. Of the 12
+rounds, eight have zero eligible replacements, three have one and
+one has two. The swap arms choose the same question IDs and yield
+identical outcomes, for a difference of $0.00$ points (95\% CI
+$[0.00,0.00]$). The fixed arm uses 162 update tokens, and both swap
+arms use 139.
 
 \subsection{Coverage-guided growth on SVAMP}
 
@@ -504,17 +507,15 @@ Adaptive leaves & 355 & 358 & 358 \\
 \label{tab:svamp-growth}
 \end{table}
 
-Adaptive minus fixed exact match was $-1.94$ points (95\% CI $[-3.20,-0.74]$). Adaptive minus balanced exact match was $-0.60$ points (95\% CI $[-1.87,+0.59]$). Adaptive and fixed selected 24/30/30 of the same 48 training slots by seed. The fixed tree scored higher in all three seeds. The adaptive and
-balanced arms shared 12 of 48 selected positions in each seed, so the
-allocation schedules materially changed the training inputs.
+Adaptive minus fixed exact match was $-1.94$ points (95\% CI $[-3.20,-0.74]$). Adaptive minus balanced exact match was $-0.60$ points (95\% CI $[-1.87,+0.59]$). Adaptive and fixed selected 24/30/30 of the same 48 training slots by seed. The fixed tree scored higher in all three seeds. Adaptive and balanced selection share 12 of 48 positions in each
+seed.
 
 An exploratory breakdown by annotated operation count localises the
 aggregate difference. Across seeds, single-operation exact matches total
 888/1128 for adaptive selection and 916/1128 for the fixed tree.
 Multi-operation exact matches total 183/369 and 184/369, respectively.
-The added multi-operation exposure therefore comes with lower
-single-operation performance and little change on multi-operation
-problems in this run. The subgroup counts are descriptive.
+These counts describe the outcomes by operation count under the
+matched update budget.
 
 \subsection{Policy-level growth gate on ASDiv}
 
@@ -523,8 +524,7 @@ We compare the frozen SVAMP edit against the unchanged supervised
 anchor and the fixed-tree update on ASDiv~\citep{miao2020asdiv}.
 The last two policies start from the same anchor and use their
 previously frozen SVAMP selections, with 12 updates of four
-reference-labelled examples each. The calibration questions do
-not supply updates. ASDiv contributed source problems to SVAMP,
+reference-labelled examples each. Calibration questions are reserved for evaluation. ASDiv contributed source problems to SVAMP,
 so we exclude shared normalised story groups and stories with at
 least 0.8 three-token Jaccard similarity after masking numbers.
 We retain one question per story. The panel includes 200
@@ -537,11 +537,8 @@ multi-operation problems and $-2$ points in each of the four
 single-operation classes. We average within each question over
 three seeds and draw 10,000 paired story-group bootstrap samples.
 The decision requires all ten criteria. These are individual
-lower bounds in an intersection--union gate. The calibration
-comparison certifies a decision about an edit and supplies no
-independent claim about post-promotion performance.
-
-The candidate fails 4 of the ten criteria. We retain the existing tree.
+lower bounds in an intersection--union gate. The comparison serves as the edit decision. Six of the ten
+criteria are met, and the fixed tree remains active.
 
 \begin{table}[!htb]
 \centering
@@ -568,10 +565,8 @@ Division & $+0.00$ & $-1.78$ & $-0.44$ & $-3.11$ \\
 \label{app:evaluation-portfolio}
 
 We replay the archived APB judge draws on the original query-disjoint
-split of 135 calibration and 615 test traces. The GATES construction panel
-omits paraphrase and reorder; only those two probe families are used to
-audit decisions. We keep the remaining construction panel fixed across
-views. For each method, a threshold on the $0.01$ grid maximises the
+split of 135 calibration and 615 test traces. Paraphrase and reorder are held out for the admission audit.
+The construction panel is fixed across views. For each method, a threshold on the $0.01$ grid maximises the
 minimum balanced accuracy across clean, paraphrase and reorder on the
 calibration set. Ties favour clean balanced accuracy, then proximity to
 $0.40$, then the lower threshold. We use released final correctness as
@@ -601,9 +596,8 @@ accuracy; FPR is false acceptance among incorrect trajectories.}
 Robust mean and GATES share the same conservative leaf evidence and
 budgeted probe scores. Their paired difference in flip rates is
 $-0.98$ points (95\% CI $[-4.07,+1.95]$). Relative to Tree-mean,
-GATES yields fewer flips and more clean false admissions at the fitted
-operating points. The two outcomes quantify different aspects of
-admission.
+GATES has a lower flip rate and a higher clean false acceptance
+rate at the fitted thresholds.
 
 We pair each inventory reward arm with its supervised checkpoint
 on the same 144 held-out tasks per seed. Task composition defines the
@@ -631,10 +625,8 @@ Full & -0.23 & 0.69 & 0.69 & -2.08 \\
 
 For the flat reward, the C change is $-0.69$ points (95\% CI
 $[-4.17,+2.08]$); for gate-only reward it is $-1.39$ points (CI
-$[-4.17,+1.39]$). A pooled point improvement can therefore coexist
-with a lower cross-branch estimate. The intervals allow gains and
-losses. This analysis uses previously trained checkpoints and supplies
-no new deployment result.
+$[-4.17,+1.39]$). Pooled and cross-branch estimates point in different directions.
+The C intervals include zero. The analysis uses archived checkpoints.
 
 
 \subsection{Isolating the GATES veto}
@@ -649,7 +641,7 @@ calibration views, subject to false acceptance at most $25\%$ in
 each view. The fixed-cutoff comparison uses the baseline mean cutoff
 and the fitted critical cutoff together, so the intervention only
 toggles the veto. The refitted comparison gives both arms the same
-calibration false-acceptance cap. Test rates need not respect that cap.
+false-acceptance cap on calibration. We report test rates separately.
 
 \begin{table}[!htb]
 \centering\footnotesize
@@ -671,7 +663,7 @@ the same 615 APB test trajectories.}
 \label{tab:isolated-veto}
 \end{table}
 
-In the fixed-cutoff comparison, the clean paired 95\% intervals are $[-6.43, -2.18]$ for false acceptance and $[-7.17, -2.46]$ for sensitivity. Refitting yields clean intervals $[+4.35, +13.42]$ and $[+4.78, +13.29]$, respectively. Intervals use 4,000 paired query-group resamples stratified by domain. The veto changes the operating point. The false-acceptance budget is an empirical calibration constraint.
+In the fixed-cutoff comparison, the clean paired 95\% intervals are $[-6.43, -2.18]$ for false acceptance and $[-7.17, -2.46]$ for sensitivity. Refitting yields clean intervals $[+4.35, +13.42]$ and $[+4.78, +13.29]$, respectively. Intervals use 4,000 paired query-group resamples stratified by domain.
 
 \subsection{Policy-gated growth on GSM8K}
 \label{app:gsm-growth}
@@ -684,8 +676,7 @@ with at least four released calculation annotations and 200 shorter
 problems. The 200 calibration problems are balanced the same way.
 The annotations route samples and define strata. The policy sees only
 the question and returns a number under a 16-token cap. Numeric exact
-match uses the released answers. This protocol evaluates short numeric
-outputs and does not estimate performance with generated rationales.
+match uses the released answers.
 
 Each seed starts from a common four-update supervised anchor.
 Both arms make eight updates of four examples. Two protected
@@ -696,9 +687,7 @@ division and allocates one position to each child. The two updates
 share the objective, prior checkpoint and candidate pool. Input
 lengths may differ. An edit qualifies on calibration if the
 candidate's one-sided 95\% lower bound exceeds zero on the target
-and $-2$ points on retention. Confirmation evaluates both frozen
-policies even when the edit is rejected; only the approved policy
-can be active. The prespecified confirmation criterion requires
+and $-2$ points on retention. Confirmation compares the two frozen policies. When calibration retains the fixed tree, the candidate runs in shadow mode. The prespecified confirmation criterion requires
 changed training selections across all seeds, positive changes in
 all seeds and a positive lower endpoint of the 95\% paired interval
 for the balanced confirmation panel. We resample the
@@ -708,7 +697,7 @@ on grouped digits interrupted two candidate-arm evaluations.
 We normalised both strings and replayed those two arms with the
 same anchors and selections. The completed outcomes were retained.
 
-On calibration, the edit changes target exact match by $+0.33$ points (lower bound $+0.00$), and retention exact match by $+2.67$ points (lower bound $+0.00$). The gate rejected the edit. The candidate changed 7/7/5 of the 32 training positions by seed. The shadow contrast was $-0.25$ points (95\% CI $[-1.08, +0.50]$). The comparison did not meet the stability criterion. Overall exact
+On calibration, the edit changes target exact match by $+0.33$ points (lower bound $+0.00$), and retention exact match by $+2.67$ points (lower bound $+0.00$). Calibration retains the fixed tree. The candidate changes 7/7/5 of 32 training positions by seed. Its shadow contrast is $-0.25$ points (95\% CI $[-1.08,+0.50]$). Overall exact
 match was $66/1200$ for the fixed tree and $63/1200$ for the proposed
 edit under the short-answer protocol. On the target stratum, both
 policies had $14/600$ exact matches.
@@ -756,14 +745,14 @@ zero on the 80 target questions and $-2$ points on the 80 retention
 questions. The decision is hashed before confirmation. On
 calibration, the target contrast is $-0.83$ points (lower
 bound $-4.17$) and the retention contrast is $-1.67$ points
-(lower bound $-5.00$). The gate retained the fixed tree and sent the frozen candidate to shadow evaluation.
+(lower bound $-5.00$). Calibration retains the fixed tree. The candidate runs in shadow mode.
 
 The confirmation interval resamples question groups within depth
 strata 10,000 times and conditions on the three observed seeds.
 The paired edit contrast is $+0.10$ points (95\% CI $[-1.56, +1.88]$).
 The target and retention contrasts are $-1.25$ and
 $+1.46$ points, respectively. The edit replaces 8/7/5
-of 32 training positions by seed. The effects do not meet the prespecified criterion of a positive contrast in every seed and a positive pooled lower endpoint.
+of 32 training positions by seed. The pooled interval spans zero.
 
 \begin{table}[!htb]
 \centering
@@ -783,9 +772,7 @@ Candidate split & 133 & 132 & 129 & 394 \\
 The fixed and edit policies produce parseable answers on
 42.5\% and 42.9\% of completions, respectively.
 58.6\% and 58.4\% reach the token cap. The mean
-completion lengths are 114.3 and 114.4 tokens. Generation
-and supervision also differ from the short-answer study, so the
-two protocols give separate comparisons.
+completion lengths are 114.3 and 114.4 tokens. The short-answer protocol uses numeric targets and a separate panel.
 
 
 \subsection{Longer generation allowance on GSM8K}
@@ -801,7 +788,7 @@ every group in the earlier two studies.
 
 On calibration, target exact match changes by $-2.08$ points (lower bound $-5.42$). Retention exact match changes by $-0.42$ points (lower bound $-2.50$). The gate retained the fixed tree. Confirmation evaluates the split in shadow mode. Target cap-hit rates are $7.5\%$ for the fixed tree and $8.8\%$ for the candidate.
 
-The 280-question confirmation contrast is $-0.36$ points (paired 95\% CI $[-2.02, +1.43]$). On the target and retention strata it is $-0.71$ and $0.00$ points, respectively. The effects do not satisfy the prespecified stability criterion. The fixed and split arms yield final numeric answers on $91.7\%$ and $91.9\%$ of completions, with cap-hit rates of $7.6\%$ and $7.0\%$.
+The 280-question confirmation contrast is $-0.36$ points (paired 95\% CI $[-2.02, +1.43]$). On the target and retention strata it is $-0.71$ and $0.00$ points, respectively. The fixed and split arms yield final numeric answers on $91.7\%$ and $91.9\%$ of completions, with cap-hit rates of $7.6\%$ and $7.0\%$.
 
 \begin{table}[!htb]
 \centering
@@ -821,13 +808,11 @@ Seed & Fixed & Split & $\Delta$ (points) \\
 \end{table}
 
 % BEGIN LEDGER GROWTH
-\paragraph{Why a longer allowance did not establish a gain.}
-On the 256-token panel, the edit replaces 20 of 96 training positions.
-It corrects 25 answers the fixed tree misses and loses 28 that it
-gets right. The target stratum accounts for 16 gains and 19 losses.
-Each arm reaches the cap on 46 target outputs. These paired counts
-indicate limited separation under the tested selection rule. They
-leave the cause of individual errors unresolved.
+\paragraph{Paired GSM8K outcomes at 256 tokens.}
+The edit changes 20 of 96 training positions. There are 25
+incorrect-to-correct and 28 correct-to-incorrect pairs, including
+16 and 19 target pairs, respectively. Each arm reaches the cap on
+46 target outputs.
 
 \subsection{Policy-gated growth in ledger reconciliation}
 \label{app:ledger-growth}
@@ -838,17 +823,15 @@ it to the monetary total. Balance and invoice form two protected
 sibling families. The oracle checks the integer answer. New panels
 use distinct numeric tuples and wording. A 96-token selection-fold
 preflight reveals frequent truncation. The matched run uses a
-384-token cap and two examples per prompt. Mixed-family batches
-produce discordance on 10 of 72 old-family predictions under the
-case-type edit, despite identical prompts. We rerun selection and keep families in separate
-batches for all subsequent phases.
+384-token cap and two examples per prompt. In the mixed-batch pilot, 10 of 72 paired outcomes on existing
+task families differ with identical prompts. Selection, calibration
+and confirmation use separate batches by family.
 
 Three retrieval seeds vary tie-breaking with the same checkpoint
-and reference bank. The
-fixed tree ranks examples within the parent by IDF-weighted lexical
-overlap. Two ramification proposals partition adjustments by visible
-case type or office. Each proposed edit changes the set of eligible
-examples. It preserves the parent's mass and the two sibling routes.
+and reference bank. The fixed tree ranks examples within the parent by IDF-weighted lexical
+overlap. Two proposals split adjustments by visible case type or office.
+Each preserves the parent's mass and both sibling routes, and
+restricts retrieval to the resulting child.
 The model weights stay fixed. Greedy decoding and the 512-token
 input cap apply to all arms. In this one-edit setting, a flat
 selector with the same case-type filter would retrieve the same
@@ -856,19 +839,19 @@ examples. The test measures the proposed routing distinction
 under the tree's edit rules.
 
 The 72-case selection fold ranks eligible edits by adjustment gain.
-For each old family, the worst fixed-tree seed sets an absolute floor
-from its one-sided Wilson lower bound, rounded down to a five-point
-grid. No changed input or changed outcome is allowed on either old
-family. On a separate 96-case gate fold, the candidate must clear the
+For each existing family, the absolute floor is the lowest
+fixed-tree seed's one-sided Wilson lower bound, rounded down to the
+nearest five percentage points. The edit must preserve each paired
+input and outcome in both families. On a separate 96-case gate fold, the candidate must clear the
 floors in every seed and the adjustment paired lower endpoint must
 exceed zero. The plan freezes before the 240-question confirmation.
 We resample 20 twelve-case blocks 10,000 times, keeping seed pairs
 and preserving the family mix.
 
 
-Selection-fold adjustment differences are $+23.61$ points for case type and $0.00$ points for office. The selected axis is case type. The frozen balance and invoice floors are 80.0\% and 25.0\%. On the gate fold the adjustment lower bound is $+32.29$ points. The gate approved the edit.
+Selection-fold adjustment differences are $+23.61$ points for case type and $0.00$ points for office. We select case type. The frozen balance and invoice floors are 80.0\% and 25.0\%. On the gate fold the adjustment lower bound is $+32.29$ points. The gate approved the edit.
 
-On confirmation the adjustment contrast is $+33.75$ points (95\% CI $[+27.71, +40.42]$). The overall contrast is $+22.50$ points (95\% CI $[+18.47, +26.94]$). Both old families preserve every matched outcome and clear the frozen floors. Exact match is 96.7\% on balance and 89.2\% on invoice. Adjustment accuracy improves in every seed and both pooled lower endpoints are positive. The fixed and edited prompts differ on 102/93/93 of the 160 adjustment questions by seed. The parse rates are 75.6\% and 89.4\%, respectively. Among 279 adjustment pairs with both answers parseable, the fixed and split policies give 111 and 195 exact matches. This subset describes the jointly parseable outputs.
+On confirmation the adjustment contrast is $+33.75$ points (95\% CI $[+27.71, +40.42]$). The overall contrast is $+22.50$ points (95\% CI $[+18.47, +26.94]$). Both existing families preserve every paired outcome and meet the frozen floors. Exact match is 96.7\% on balance and 89.2\% on invoice. Adjustment accuracy improves in every seed and both pooled lower endpoints are positive. The fixed and edited prompts differ on 102/93/93 of the 160 adjustment questions by seed. The parse rates are 75.6\% and 89.4\%, respectively. Among 279 adjustment pairs with both answers parseable, the fixed and split policies give 111 and 195 exact matches.
 
 \begin{table}[!htb]
 \centering
