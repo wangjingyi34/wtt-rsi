@@ -84,7 +84,8 @@ and lowers test ECE to $0.0701$ (paired change $-0.0217$, CI
 $[-0.0357,-0.0062]$), with balanced accuracy rising from $0.6364$ to
 $0.6530$ and admission from $29.6\%$ to $38.9\%$. The calibrated
 $\tau_b$ is $0.3396$ (change CI $[-0.0089,+0.0230]$). At the frozen
-setting, GATES ranks below the single-view judge ($0.3325$ vs. $0.3742$).
+cutoff, Kendall's $\tau_b$ is $0.3325$ for GATES and $0.3742$ for the
+single-view judge.
 
 \paragraph{Decision stability.}
 On 615 APB traces, paraphrasing or reordering changes admission for
@@ -106,9 +107,9 @@ examples per prompt and frozen 35B weights, the split gains $33.75$
 points on 160 held-out adjustment cases (CI $[27.71,40.42]$), with
 positive differences in each seed and all paired outcomes retained in
 both protected families. A flat case-type filter reproduces these
-selections on all 720 case--seed pairs; the tree contributes the
-versioned routing rule, protected family bounds and audit trail that
-make the split admissible (Appendix~\ref{app:ledger-growth}).
+selections on all 720 case--seed pairs. The tree records the routing
+rule, and calibration checks the protected family bounds before
+the split is applied (Appendix~\ref{app:ledger-growth}).
 
 \paragraph{Reward shaping and ten-round growth.}
 SFT raises C-pass from $0.8958$ to $0.9514$ ($+5.56$ points,

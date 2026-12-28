@@ -73,7 +73,7 @@ candidate on a copy and publishes the new object only after validation.
 \section{Derivations and Complexity}
 \label{app:counts}
 
-\paragraph{Template counts, seed tree.} Ops contains three tasks, and gold and eval contain four each, with four leaves per task. $|S|=12+16+16=44$. For a
+\paragraph{Template counts, seed tree.} Each task has four leaves. Ops contains three tasks, and gold and eval contain four each. $|S|=12+16+16=44$. For a
 task with $n$ leaves, joint templates are all subsets of size at least two:
 $2^n-1-n=11$, giving $11$ joint templates per task and $|J|=11\times11=121$
 over the $11$ tasks. Complex templates are subsets below a root minus those
@@ -154,7 +154,7 @@ family-level multiplicity correction.
 \section{Data Lake Schema Groups}
 \label{app:schema}
 
-\paragraph{Prompt digest.} The eval-case ingestion code lowercases the
+\paragraph{Prompt digest.} For each evaluation case, the ingestion code lowercases the
 extracted input-envelope prompt, collapses consecutive whitespace, trims
 the result and stores the uppercase hexadecimal SHA-256 digest. Missing prompts use the empty string and carry a status flag in
 the digest audit. The overlap flag checks trace and session IDs.

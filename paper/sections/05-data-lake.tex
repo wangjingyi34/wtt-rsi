@@ -1,7 +1,13 @@
 \section{Trajectory Data Lake}
 \label{sec:data-lake}
 
-The lake follows lakehouse storage--compute separation~\citep{armbrust2021lakehouse,iceberg2020} with SQL reads~\citep{trino2013} across three zones: \emph{raw} (verbatim prompts, tool I/O, generations), \emph{scored} (leaf judge draws, probe responses, Shapley credits, verifier labels) and \emph{curriculum} (admitted tasks in each class, tree snapshots $T_t$, admission receipts). Immutable Iceberg-style snapshots pin every score and admission to a \texttt{snapshot\_id} and \texttt{tree\_version}.
+The lake separates storage from compute~\citep{armbrust2021lakehouse,iceberg2020}
+and exposes three zones through SQL~\citep{trino2013}. The raw zone
+stores prompts, tool inputs and outputs, and generations. The scored
+zone stores judge draws, probe responses, Shapley credits and verifier
+labels. The curriculum zone stores admitted tasks, tree snapshots $T_t$
+and admission receipts. Immutable snapshots tie each score and
+admission to a \texttt{snapshot\_id} and \texttt{tree\_version}.
 
 Lineage keys keep surface variants together before splitting.
 Pool tags distinguish discovery records from fixed evaluation records.

@@ -8,7 +8,7 @@
 \label{fig:tree}
 \end{figure*}
 
-A world-task tree $T=(V,E,\kappa,w,\mathrm{crit},\mu)$ is a rooted forest with kind $\kappa(v)\in\{\textsc{root},\textsc{task},\textsc{branch},\textsc{step},\textsc{leaf}\}$, sibling weights $w(v)\in(0,1]$ summing to $1$ per parent, and per-leaf criterion $\mathrm{crit}(\ell)$ and entities $\mu(\ell)\neq\emptyset$ (Appendix~\ref{app:tree}). With ancestor path $P(\ell)$ excluding the root, path weight, subtree mass and episode share are
+We use a world-task tree to attach scoring criteria to task structure. Formally, $T=(V,E,\kappa,w,\mathrm{crit},\mu)$ is a rooted forest with kind $\kappa(v)\in\{\textsc{root},\textsc{task},\textsc{branch},\textsc{step},\textsc{leaf}\}$, sibling weights $w(v)\in(0,1]$ summing to $1$ per parent, and per-leaf criterion $\mathrm{crit}(\ell)$ and entities $\mu(\ell)\neq\emptyset$ (Appendix~\ref{app:tree}). With ancestor path $P(\ell)$ excluding the root, path weight, subtree mass and episode share are
 \begin{equation}
 \begin{aligned}
 W(\ell)&=\prod_{v\in P(\ell)} w_v,\quad
@@ -17,7 +17,7 @@ Z_\tau&=\sum_{\ell'\in L(\tau)}W(\ell'),
 \end{aligned}
 \label{eq:tree-weights}
 \end{equation}
-with $\pi_\tau(\ell)=W(\ell)/Z_\tau$ over the exercised leaves $L(\tau)$ and $M(\mathrm{root})=1$.
+The episode share is $\pi_\tau(\ell)=W(\ell)/Z_\tau$ over the exercised leaves $L(\tau)$. Each root has mass $1$.
 
 \paragraph{Seed and admissible edits.}
 Seed $T_0$ has $3$ roots (gold, eval, ops), $11$ task categories and $22$ branches of two steps each ($6$ levels, $124$ nodes, $44$ leaves; Figure~\ref{fig:tree}a). Five operators form $T_{t+1}=\mathrm{Edit}(T_t,\mathcal{G}_t)$: \textbf{ramify} splits a high-dispersion leaf into $k\ge2$ children with conditional weights $\alpha_j$ under a node retaining $w_\ell$; \textbf{insert-step} adds a step and leaf taking half a sibling's weight; \textbf{sprout} adds a leaf for an uncovered entity; \textbf{graft} attaches a subtree for an entity attributed over $\ge2$ tasks; \textbf{prune} collapses a subtree below a mass floor unexercised for two rounds (Figure~\ref{fig:tree}b). Every edit must satisfy \textbf{(I1)} depth gain $\le g$, \textbf{(I2)} net added leaves $\le\Delta n$, \textbf{(I3)} sibling sums $=1$, \textbf{(I4)} mass-preserving splits with added mass charged to $\Delta M$, and \textbf{(I5)} atomic commit. Under (I1)--(I5), splits preserve mass, net growth is bounded, and leaf count is nondecreasing in rounds without pruning (Propositions~\ref{prop:split}, \ref{prop:grow}, Appendix~\ref{app:proofs}). The structural projection for uniform insert-step (Table~\ref{tab:growth}) reaches $18$ levels and $308$ leaves at round $12$.

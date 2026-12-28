@@ -17,11 +17,11 @@ Admission requires
 \mathrm{AC}(\tau)=G(\tau)\,\mathbf{1}\bigl[S^{\mathrm G}(\tau)\ge q_{1-\alpha}\bigr]\,\mathbf{1}\bigl[\mathrm{nv}(\tau)\bigr],
 \label{eq:accept}
 \end{equation}
-The scored round pool defines $q_{1-\alpha}$. Novelty $\mathrm{nv}$
-checks lineage groups against training and holdout and caps repeat
-digests~\citep{alemohammad2024selfconsuming}. Admitted S tasks enter
-training, and J/C tasks enter adaptive validation. The holdout is
-reserved for outcome evaluation. Rows record the tree address,
+The round's score distribution sets $q_{1-\alpha}$. The novelty check
+$\mathrm{nv}$ compares lineage groups against training and holdout
+and limits repeated digests~\citep{alemohammad2024selfconsuming}.
+Admitted S tasks feed training. J/C tasks feed adaptive validation,
+and the fixed holdout measures policy outcomes. Rows record the tree address,
 lineage, score and snapshot. Appendix~\ref{app:e4} specifies the
 deployment quantile and novelty rules.
 

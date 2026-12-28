@@ -4,16 +4,16 @@
 \subsection{Threshold selection on AgentProcessBench}
 \label{app:cal-admission}
 
-The unit of independence is the query within each domain. We use the archived,
-disjoint calibration (135 traces, 27 queries) and test cohorts (615 traces,
-123 queries). We choose each threshold by binary balanced accuracy on the
-calibration cohort, using the final-step human label to define a positive case.
+We pair traces by query within each domain. The archived calibration
+cohort contains 135 traces from 27 queries, and the disjoint test cohort
+contains 615 traces from 123 queries. We choose each threshold to maximise
+calibration balanced accuracy, with the final-step human label defining
+a positive case.
 \gates{} uses the minimum score over active critical subtrees for admission.
 Tree-mean applies a separate threshold to its continuous trajectory score.
 Appendix values for the historical experiment retain $\theta=0.40$.
-The calibration sweep compares fixed settings on identical test queries.
-Intervals for the calibration contrasts use 2,000 paired query-group
-bootstrap draws, stratified by domain, with the selected thresholds held fixed.
+We apply the selected thresholds to the same test queries. The intervals
+use 2,000 paired bootstrap draws over query groups stratified by domain.
 
 \begin{table}[!htb]
 \centering
@@ -928,9 +928,9 @@ each utterance and resample utterances within intent for 2,000
 replicates. Intervals condition on the five seeds.
 
 \paragraph{Confirmation.}
-Neither calibration setting qualifies. The frozen shadow setting has
-target multiplier 1 and selects the same 308 training examples as the
-fixed tree in all five seeds. It shares 304--306 examples with flat
+Calibration retains the fixed tree. With the target multiplier frozen
+at 1, the shadow edit and the fixed tree select the same 308 training
+examples in all five seeds. It shares 304--306 examples with flat
 routing. Both tree arms score 61.26\% on the withdrawal target against
 61.51\% for flat, and 60.66\% overall against 60.39\% for flat.
 Table~\ref{tab:banking-growth} reports the paired contrasts. The

@@ -1,11 +1,11 @@
 \section{Controlled Experiment Details}
 \label{app:controlled}
 
-\paragraph{Inventory benchmark.} A state specifies a requested SKU, desired
-quantity and stock for each leaf. The oracle accepts exact SKU and
-$\min(\text{request},\text{stock})$. In policy evaluation, the four options
-are a solution and three alternatives formed by varying quantity and SKU
-in one leaf. The permutation is fixed by episode ID. The judge scores the original fixture trajectories, including multi-leaf
+\paragraph{Inventory benchmark.} Each leaf gives a requested SKU,
+quantity and available stock. The oracle requires the exact SKU and
+$\min(\text{request},\text{stock})$. The policy chooses from four
+options. Three vary quantity and SKU in one leaf of the correct
+solution. The episode ID fixes the option order. The judge scores the original fixture trajectories, including multi-leaf
 cases that exercise joint allocation. All 432 episodes belong
 to exact-template groups. The records contain source, tokenizer,
 weight and data hashes, plus option logits and per-leaf probabilities. The actor and judge inference used
@@ -28,8 +28,7 @@ substitute for DeepSeek-V3.2 in the held-out sensitivity comparison.
 We map $\{-1,0,1\}$ to $\{0,0.5,1\}$. A hash split of original query IDs
 puts 53 HotpotQA and 30 $\tau^2$ episodes in calibration and 192 and 218
 in test, after dropping respectively 5 and 2 episodes with incomplete
-predictions. Rank intervals resample whole query or template groups
-10,000 times. Results are paired contrasts.
+predictions. We report paired rank contrasts using 10,000 resamples of whole query or template groups.
 
 Performance is summarised in Table~\ref{tab:inventory-score}: $|\Delta|$ is the
 mean absolute shift over the 96 episodes with a feasible non-null rewording,
@@ -212,7 +211,7 @@ differences at round ten per seed.
 \begin{figure}[h]
 \centering
 \includegraphics[width=\columnwidth]{fig5_empirical.pdf}
-\caption{Paired rank contrasts and mean success.}
+\caption{Paired rank contrasts across task suites, mean success in controlled inventory replay, and paired differences for the CUDA LoRA study.}
 \label{fig:llm-empirical}
 \end{figure}
 

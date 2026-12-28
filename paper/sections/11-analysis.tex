@@ -2,11 +2,11 @@
 \label{sec:analysis}
 
 \paragraph{Scorer behaviour.}
-At $\theta=0.40$, all 180 inventory pool rounds pass the gate;
-quantile and novelty set admission while the scorer ranks continuously
-throughout the loop. On APB, the calibrated
-gate reaches balanced accuracy $0.6530$ against $0.6372$ for calibrated
-Tree-mean, and continuous-score ECE $0.0701$ against $0.1004$.
+At $\theta=0.40$, all 180 inventory pool rounds pass the gate, so
+quantile and novelty determine admission. On APB, the calibrated
+gate and calibrated Tree-mean achieve balanced accuracy of
+$0.6530$ and $0.6372$, respectively. Their continuous-score ECE is
+$0.0701$ and $0.1004$, respectively.
 
 \paragraph{Mechanism.}
 The dispersion term penalises disagreement among leaf judges.
@@ -55,5 +55,5 @@ process scoring and an independent calibration protocol for edits.
 The scorer reduces admission flips against Tree-mean and shows a
 sensitivity--false acceptance trade-off. Calibrated routing improves
 accuracy in controlled ledger tasks, where an equivalent flat
-filter makes the same selections. On public tasks, the matched
-comparisons do not establish a stable gain from tree growth.
+filter makes the same selections. On GSM8K, ASDiv and Banking77,
+independent calibration selects the fixed topology.

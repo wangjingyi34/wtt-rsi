@@ -8,7 +8,11 @@
 \label{fig:gates}
 \end{figure*}
 
-\gates{} scores trajectory $\tau$ on its exercised leaves $L(\tau)$ (Figure~\ref{fig:gates}, notation in Table~\ref{tab:notation} and Algorithm~\ref{alg:gates-body}).
+\gates{} combines evidence on the leaves $L(\tau)$ exercised by a
+trajectory $\tau$. It uses the resulting leaf scores to assign segment
+credit and check critical subtrees (Figure~\ref{fig:gates} and
+Algorithm~\ref{alg:gates-body}). Table~\ref{tab:notation} defines the
+notation.
 
 \paragraph{Evidence and priced adversary.}
 $K$ judgments per leaf yield mean $\bar s_\ell\in[0,1]$ and sample standard deviation $\hat\sigma_\ell$ ($0$ if $K=1$), and conservative evidence score $s^{\mathrm E}_\ell=\max\{0,\bar s_\ell-\beta\hat\sigma_\ell\}$ with dispersion weight $\beta\ge0$. Five replayable probes---paraphrase, reorder, distractor, tool corruption, truncation---form $\Delta(\tau)$ targeting leaf sets $A(\delta)$ at price $c(\delta)=\sum_{\ell\in A(\delta)}\pi_\tau(\ell)$. Over distributions $\mathcal{Q}_B=\{q:\E_q[c(\delta)]\le B\}$, the adversarial leaf score $s^{\mathrm A}_\ell$ has the following primal and dual forms~\citep{boyd2004convex}:

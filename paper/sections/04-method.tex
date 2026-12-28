@@ -4,15 +4,16 @@
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=\textwidth]{fig1_overview.pdf}
-\caption{World-task measurement and RSI evaluation. Calibration checks admission and proposed edits. A fixed holdout measures policy outcomes.}
+\caption{The world-task tree links trajectory scoring to curriculum selection. GATES scores the criteria exercised by each trajectory. Independent calibration checks admission and proposed edits, and the fixed holdout measures outcomes after the decision is frozen.}
 \label{fig:overview}
 \end{figure*}
 
-Each round starts from a snapshot of logged tool interactions
-(Figure~\ref{fig:overview}). Exercised leaves receive path shares
-(Sections~\ref{sec:data-lake} and~\ref{sec:world-tree}). \gates{}
-computes scores, vetoes and segment credit (Section~\ref{sec:scoring}).
-Leaf deficits guide task proposals and tree edits. Admitted tasks
-supply post-training data (Section~\ref{sec:rsi}). Independent
-calibration compares proposed updates with the pre-edit and fixed-tree
-policies. The holdout measures outcomes after the decision is fixed.
+Each round maps logged tool interactions to the tree leaves they
+exercise (Figure~\ref{fig:overview}; Sections~\ref{sec:data-lake}
+and~\ref{sec:world-tree}). The resulting path shares determine how
+\gates{} combines rubric and probe scores
+(Section~\ref{sec:scoring}). Leaf deficits then guide task generation
+and proposed tree edits. Admitted tasks supply post-training data
+(Section~\ref{sec:rsi}). Calibration compares each candidate with
+the pre-edit and fixed-tree policies. After that decision is fixed,
+the holdout measures policy outcomes.

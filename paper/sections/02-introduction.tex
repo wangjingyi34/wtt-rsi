@@ -1,38 +1,33 @@
 \section{Introduction}
 \label{sec:intro}
 
-A tool-using agent can answer correctly after skipping a check. It
-can also make a valid call that exhausts a budget needed by a later
-step. Process evaluation records these differences in how a task is
-solved~\citep{lightman2023verify,li2026toolprmbench,fan2026agentprocessbench}.
-When an agent generates its own training tasks, an independent
-outcome measure helps track progress across policy
-updates~\citep{star2022,aksitov2024rest,agentgym2024}.
+An agent can give the right answer after skipping a required check.
+Process scores and step-level benchmarks capture such differences
+in how an agent solves a task~\citep{lightman2023verify,li2026toolprmbench,fan2026agentprocessbench}.
+In self-training loops, these differences also affect which
+trajectories become future training examples~\citep{star2022,aksitov2024rest,agentgym2024}.
+Once the curriculum or rubric changes, a round-level score can
+reflect changes in both the policy and the criteria used to score it.
 
-\method{} links the criteria exercised by an agent's trajectory to
-the curriculum and to independent evaluation of the updated policy.
-In our experiments the link carries through to outcomes. The veto
-rule roughly halves admission churn relative to Tree-mean under rewriting;
-query-disjoint calibration lowers expected calibration error from
-$0.0918$ to $0.0701$; calibrated splitting raises adjustment accuracy
-by $33.75$ points in a controlled ledger workflow while keeping every
-protected outcome intact; and tree-guided selection beats uniform
-sampling in inventory replay. The panel also decides when growth is
-applied, admitting the ledger split and retaining the seed tree on
-arithmetic and reading-comprehension updates.
-Because criteria, curriculum and evaluation share one tree, each round
-leaves an inspectable record of what was measured and why.
+We use a versioned world-task decision tree to record how criteria
+map to trajectories and how those trajectories enter the curriculum.
+Each exercised leaf contributes a weighted score and records the
+criterion it measures. PaperBench uses hierarchical rubrics to score
+agent work~\citep{starace2025paperbench}. In \method{}, the same
+hierarchy also determines probe costs and curriculum priorities
+(Figure~\ref{fig:overview}).
 
-\paragraph{Contributions.}
-\begin{itemize}
-\item \textbf{World-task decision tree.} Typed, versioned edits preserve a
-weighted hierarchy. Path shares govern scores, probe costs and
-curriculum priorities. Ancestry defines the three task classes.
-\item \textbf{GATES process scoring.} The scorer combines conservative rubric
-evidence with budgeted probes, assigns segment credit and vetoes critical
-subtrees. We derive a stability bound and test admission on paired rewrites.
-\item \textbf{Calibrated RSI evaluation.} We track isolated, joint and
-cross-branch outcomes across policy updates, admit edits only when
-target gain and retention clear an independent panel, and evaluate the
-resulting policy on a fixed holdout.
-\end{itemize}
+On AgentProcessBench, critical-subtree admission roughly halves
+rewrite-induced flips relative to Tree-mean. On the controlled ledger
+task, a calibrated split improves adjustment accuracy by $33.75$
+points and preserves every paired outcome in the protected groups.
+In inventory replay, static tree-guided selection improves on uniform
+sampling by $31.25$ points at the same update budget.
+
+The tree bounds structural growth through typed edits and uses task
+ancestry to define the strata for scoring and outcome evaluation. \gates{} uses budgeted probes and
+critical-subtree vetoes to score trajectories, with exact identities
+for segment credit and a stability bound away from the veto threshold.
+The calibration panel uses target gains and retention to decide whether
+to apply an edit before assessing the resulting policy on a fixed
+holdout.
