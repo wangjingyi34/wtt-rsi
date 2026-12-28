@@ -9,13 +9,11 @@ gate reaches balanced accuracy $0.6530$ against $0.6372$ for calibrated
 Tree-mean, and continuous-score ECE $0.0701$ against $0.1004$.
 
 \paragraph{Mechanism.}
-Three properties drive the results: conservative evidence
-$\bar s_\ell-\beta\hat\sigma_\ell$ prices uncertainty within a leaf,
-the adversarial term caps how far a priced probe can move the score,
-and the veto removes a critical subtree outright instead of averaging
-it away. Proposition~\ref{prop:gate-stab} turns the third property into
-a margin condition: when the exercised aggregate clears the threshold
-by more than the probe's affected share, the veto decision cannot move.
+The dispersion term penalises disagreement among leaf judges.
+The adversarial term evaluates the worst expected leaf score under
+the probe budget. For fixed path shares and leaf-local changes,
+Proposition~\ref{prop:gate-stab} bounds the expected score change
+when every active veto remains on the same side of its threshold.
 
 \paragraph{When growth is applied.}
 The policy gate admits the ledger split and retains the fixed tree
@@ -52,13 +50,10 @@ After oracle item repair & 0.6514 & rec. 1.00 & n/a & 45 \\
 \section{Conclusion}
 \label{sec:conclusion}
 
-\method{} couples a versioned world-task decision tree, the \gates{}
-scorer and a calibration protocol for testing edits before deployment. On public traces the veto cuts admission churn
-under rewriting, query-disjoint calibration improves probability
-accuracy, and calibrated splitting adds $33.75$ points of adjustment
-accuracy in a controlled ledger workflow while keeping every paired
-outcome in the protected families. In inventory and matched-update
-replays, tree-guided selection outperforms uniform selection, and
-per-class profiles distinguish gains that pooled scores hide. Across
-public tasks, the matched comparisons delimit when the tested
-growth rules change selection and improve accuracy.
+\method{} combines a versioned world-task decision tree, \gates{}
+process scoring and an independent calibration protocol for edits.
+The scorer reduces admission flips against Tree-mean and shows a
+sensitivity--false acceptance trade-off. Calibrated routing improves
+accuracy in controlled ledger tasks, where an equivalent flat
+filter makes the same selections. On public tasks, the matched
+comparisons do not establish a stable gain from tree growth.

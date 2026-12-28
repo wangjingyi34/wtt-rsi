@@ -83,15 +83,15 @@ Table~\ref{tab:e1}. Query-disjoint calibration selects $\theta=0.35$
 and lowers test ECE to $0.0701$ (paired change $-0.0217$, CI
 $[-0.0357,-0.0062]$), with balanced accuracy rising from $0.6364$ to
 $0.6530$ and admission from $29.6\%$ to $38.9\%$. The calibrated
-$\tau_b$ is $0.3396$ (change CI $[-0.0089,+0.0230]$), so calibration
-sharpens the probability scale without disturbing the ranking.
+$\tau_b$ is $0.3396$ (change CI $[-0.0089,+0.0230]$). At the frozen
+setting, GATES ranks below the single-view judge ($0.3325$ vs. $0.3742$).
 
 \paragraph{Decision stability.}
 On 615 APB traces, paraphrasing or reordering changes admission for
 $7.3\%$ under the critical-subtree rule, against $15.0\%$ for Tree-mean
 and $8.3\%$ for an ungated robust mean. The paired reduction against
-Tree-mean is $7.64$ points (CI for the reduction $[3.74,11.54]$),
-halving the fraction of decisions that a rewrite can flip.
+Tree-mean is $7.64$ points (CI $[3.74,11.54]$). Versus the
+ungated robust mean, the reduction is $0.98$ points (CI $[-1.95,4.07]$).
 
 \paragraph{Veto ablation.}
 At the same cutoff, vetoes reduce clean false acceptance by $4.14$
