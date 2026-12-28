@@ -8,7 +8,7 @@
 \label{fig:tree}
 \end{figure*}
 
-We use a world-task tree to attach scoring criteria to task structure. Formally, $T=(V,E,\kappa,w,\mathrm{crit},\mu)$ is a rooted forest with kind $\kappa(v)\in\{\textsc{root},\textsc{task},\textsc{branch},\textsc{step},\textsc{leaf}\}$, sibling weights $w(v)\in(0,1]$ summing to $1$ per parent, and per-leaf criterion $\mathrm{crit}(\ell)$ and entities $\mu(\ell)\neq\emptyset$ (Appendix~\ref{app:tree}). With ancestor path $P(\ell)$ excluding the root, path weight, subtree mass and episode share are
+A world-task tree attaches scoring criteria to task structure. Formally, $T=(V,E,\kappa,w,\mathrm{crit},\mu)$ is a rooted forest with kind $\kappa(v)\in\{\textsc{root},\textsc{task},\textsc{branch},\textsc{step},\textsc{leaf}\}$, sibling weights $w(v)\in(0,1]$ summing to $1$ per parent, and per-leaf criterion $\mathrm{crit}(\ell)$ and entities $\mu(\ell)\neq\emptyset$ (Appendix~\ref{app:tree}). With ancestor path $P(\ell)$ excluding the root, path weight, subtree mass and episode share are
 \begin{equation}
 \begin{aligned}
 W(\ell)&=\prod_{v\in P(\ell)} w_v,\quad

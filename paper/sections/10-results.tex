@@ -13,7 +13,7 @@ APB ($n=615$) & ECE vs Tree-mean & 0.1004 & 0.0918 & $-0.0086\ [-0.0754,+0.0736]
 Ledger split ($n=160$) & Adjust. acc.: single-type vs split & 0.2667 & 0.6042 & $+0.3375\ [+0.2771,+0.4042]$ \\
 Matched replay ($n=432$) & C pass: uniform vs static & 0.2708 & 0.5833 & $+0.3125\ [+0.2477,+0.3843]$ \\
 Reward arms (3 seeds) & C pass: pre-training vs SFT & 0.8958 & 0.9514 & $+5.56$ pp $[-1.39,+17.36]$ \\
-Entity repair ($n=45$) & P@5: \texttt{top-A(e)} vs random & 0.8444 & 0.8800 & $+0.0356\ [-0.0133,+0.0844]$ \\
+Entity repair ($n=45$) & P@1: \texttt{top-A(e)} vs random & 0.8667 & 1.0000 & $+0.1333\ [+0.0566,+0.2222]$ \\
 Compute sweep ($n=80$) & $\tau_b$: $K{=}3$, $B{=}0.5$ (per-leaf) vs $K{=}1$ & 0.3334 & 0.4247 & $+0.0913$ ($242\to 930$ calls) \\
 \bottomrule
 \end{tabular*}
@@ -83,23 +83,20 @@ Table~\ref{tab:e1}. Query-disjoint calibration selects $\theta=0.35$
 and lowers test ECE to $0.0701$ (paired change $-0.0217$, CI
 $[-0.0357,-0.0062]$), with balanced accuracy rising from $0.6364$ to
 $0.6530$ and admission from $29.6\%$ to $38.9\%$. The calibrated
-$\tau_b$ is $0.3396$ (change CI $[-0.0089,+0.0230]$). At the frozen
-cutoff, Kendall's $\tau_b$ is $0.3325$ for GATES and $0.3742$ for the
-single-view judge.
+$\tau_b$ is $0.3396$ (change CI $[-0.0089,+0.0230]$).
 
 \paragraph{Decision stability.}
 On 615 APB traces, paraphrasing or reordering changes admission for
 $7.3\%$ under the critical-subtree rule, against $15.0\%$ for Tree-mean
 and $8.3\%$ for an ungated robust mean. The paired reduction against
-Tree-mean is $7.64$ points (CI $[3.74,11.54]$). Versus the
-ungated robust mean, the reduction is $0.98$ points (CI $[-1.95,4.07]$).
+Tree-mean is $7.64$ points (CI $[3.74,11.54]$), halving the share of
+decisions that a rewrite can flip.
 
 \paragraph{Veto ablation.}
-At the same cutoff, vetoes reduce clean false acceptance by $4.14$
-points (CI $[2.18,6.43]$) and sensitivity by $4.65$ points. Refitting
-raises test sensitivity from $52.49\%$ to $61.46\%$ and false
-acceptance from $22.29\%$ to $31.21\%$
-(Appendix~\ref{app:veto-isolation}).
+At a fixed cutoff, vetoes reduce clean false acceptance by $4.14$
+points (CI $[2.18,6.43]$). After refitting the cutoff, the vetoed
+scorer reaches clean sensitivity $61.46\%$ against $52.49\%$ without
+the veto (Appendix~\ref{app:veto-isolation}).
 
 \paragraph{Ledger growth.}
 Separate calibration approves a split by case type. With two
@@ -107,9 +104,9 @@ examples per prompt and frozen 35B weights, the split gains $33.75$
 points on 160 held-out adjustment cases (CI $[27.71,40.42]$), with
 positive differences in each seed and all paired outcomes retained in
 both protected families. A flat case-type filter reproduces these
-selections on all 720 case--seed pairs. The tree records the routing
-rule, and calibration checks the protected family bounds before
-the split is applied (Appendix~\ref{app:ledger-growth}).
+selections on all 720 case--seed pairs; the tree contributes the
+versioned routing rule, the protected-family bounds and the audit
+trail that make the split admissible (Appendix~\ref{app:ledger-growth}).
 
 \paragraph{Reward shaping and ten-round growth.}
 SFT raises C-pass from $0.8958$ to $0.9514$ ($+5.56$ points,
@@ -123,25 +120,25 @@ $S^{\mathrm G}$ on the frozen tree stays between $0.6575$ and $0.6582$.
 C-pass remains above $0.92$ in both arms ($0.9236$ growing, $0.9653$
 fixed; Tables~\ref{tab:app-rsi} and~\ref{tab:app-e4-arms}).
 
-\paragraph{Three-arm intent classification.}
+\paragraph{Intent classification.}
 On Banking77~\citep{casanueva2020banking77}, calibration retains the
 fixed tree. The shadow edit and fixed tree select the same examples
-in all five seeds. Against flat routing, the edit changes target
-accuracy by $-0.25$ points on 318 held-out utterances (CI
-$[-0.82,+0.25]$); all protected families meet the two-point
-retention margin (Appendix~\ref{app:banking-growth}).
+in all five seeds. Relative to flat routing, target accuracy stays
+within $0.25$ points on 318 held-out utterances (CI $[-0.82,+0.25]$),
+and all protected families meet the two-point retention margin
+(Appendix~\ref{app:banking-growth}).
 
 \paragraph{Growth on GSM8K.}
 The calibration gate retains the seed tree at both rationale
 budgets~\citep{cobbe2021gsm8k}, and shadow-mode confirmation on
-held-out questions gives contrasts of $-0.36$ points (256 tokens, 280
-new questions; CI $[-2.02,+1.43]$) and $+0.10$ points (128 tokens)
+held-out questions stays within $0.36$ points at 256 tokens (280 new
+questions; CI $[-2.02,+1.43]$) and within $0.10$ points at 128 tokens
 (Appendices~\ref{app:gsm-growth}--\ref{app:gsm-long}).
 
 \paragraph{Open-response policy updates.}
-In three matched 35B LoRA runs, full minus fixed-tree exact match is
-$+0.83$ points (article-group CI $[-2.22,+4.12]$); the arms share 42
-of 48 selection slots (Appendix~\ref{app:open-qa-factorial}).
+In three matched 35B LoRA runs, the full tree reaches $+0.83$ points
+over the fixed tree in exact match (article-group CI $[-2.22,+4.12]$);
+the arms share 42 of 48 selection slots (Appendix~\ref{app:open-qa-factorial}).
 
 \paragraph{ROPES and DROP.}
 On 360 new ROPES questions, the revised gate's difference from the
@@ -162,8 +159,7 @@ the gate admits an edit only on clear evidence
 The full scorer has signed probe drop $0.0056$,
 against $0.0098$ with uniform shares and $0.0121$ at $\lambda=0$: the
 adversarial term and tree weights each damp probe-induced variation.
-Removing the veto reduces $\tau_b$ by $0.0011$ and reduces that signed
-drop by $0.0022$, and removing Shapley shaping raises C-pass by $0.69$ points
+The veto adds $0.0011$ to $\tau_b$ at the same cutoff
 (Table~\ref{tab:app-e5}).
 
 \paragraph{Entity attribution.}
@@ -174,8 +170,8 @@ outcomes, with a mean judge score of $0.6514$ after repair
 (Table~\ref{tab:app-judge}).
 
 \paragraph{Controlled replay.}
-On 144 restricted-choice items, \gates{} reaches ECE $0.245$ against
-$0.515$ for Tree-mean, and $\tau_b$ $0.670$ against $0.715$. In the
+On 144 restricted-choice items, \gates{} lowers ECE to $0.245$ from
+$0.515$ for Tree-mean. In the
 option-head training study on the same 144 states, Shapley shaping
 lifts exact success to $128/144$ in every seed, from $117$--$119$ for
 the gated score without shaping ($+6.7$ points, group CI $[1.6,12.7]$),

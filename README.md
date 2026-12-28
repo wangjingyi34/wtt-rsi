@@ -12,7 +12,7 @@ decision procedure certifies the ledger split, the inventory-loop edits
 and the retained seed trees on public arithmetic and reading-comprehension
 updates. The revision refreshes the abstract, introduction, results,
 analysis, limitations and conclusion, keeps every reported number tied to
-the frozen evidence, and regenerates the review manuscript (31 pages), the
+the frozen evidence, and regenerates the review manuscript (32 pages), the
 reading copies and all archives.
 
 A follow-up strength pass (2026-12-28) surfaces the most informative
@@ -23,9 +23,14 @@ $S^{\mathrm G}$ stays between 0.6575 and 0.6582; Shapley shaping reaches
 128/144 in every seed in the controlled option-head study; a three-view
 per-leaf setting raises $\tau_b$ by 0.0913 at 930 calls on the compute
 grid; and the deployment summary reports the largest-gain compute point.
-The manuscript remains 31 pages with the body ending on page 8. A final
-copy-edit pass reconciles British spelling and tightens sentence structure
-across body and appendix without changing any number or table.
+The manuscript is 32 pages with the body ending on page 8 and the
+supporting material starting on page 11. This release adds a five-seed
+Banking77 shadow study (43 tables in total), tightens the abstract and
+introduction, and keeps the body within the eight-page budget. A follow-up
+audit drops a redundant contributions paragraph, moves the summary table's
+entity row to the one-entity budget cited in the text, shortens the abstract
+to 146 words, and keeps every number tied to its source file. A final
+copy-edit pass reconciles British spelling across body and appendix.
 
 ## ACL 2027 submission package
 
@@ -272,7 +277,7 @@ python3 -m experiments.fill_paper_from_results --check           # OK
 (cd paper && make distclean && make && python3 verify_layout.py)  # LAYOUT CHECK: OK
 ```
 
-The standalone LaTeX archive builds to the same 31-page manuscript, and the
+The standalone LaTeX archive builds to the same 32-page manuscript, and the
 combined software and data archive passes the same tests after extraction.
 Release checksums are recorded in `releases/acl2027/SHA256SUMS.txt`.
 

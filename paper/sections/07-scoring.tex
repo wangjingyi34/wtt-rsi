@@ -8,11 +8,10 @@
 \label{fig:gates}
 \end{figure*}
 
-\gates{} combines evidence on the leaves $L(\tau)$ exercised by a
-trajectory $\tau$. It uses the resulting leaf scores to assign segment
-credit and check critical subtrees (Figure~\ref{fig:gates} and
-Algorithm~\ref{alg:gates-body}). Table~\ref{tab:notation} defines the
-notation.
+\gates{} scores a trajectory $\tau$ on its exercised leaves $L(\tau)$.
+The resulting leaf scores feed segment credit and critical-subtree
+checks (Figure~\ref{fig:gates} and Algorithm~\ref{alg:gates-body});
+Table~\ref{tab:notation} defines the notation.
 
 \paragraph{Evidence and priced adversary.}
 $K$ judgments per leaf yield mean $\bar s_\ell\in[0,1]$ and sample standard deviation $\hat\sigma_\ell$ ($0$ if $K=1$), and conservative evidence score $s^{\mathrm E}_\ell=\max\{0,\bar s_\ell-\beta\hat\sigma_\ell\}$ with dispersion weight $\beta\ge0$. Five replayable probes---paraphrase, reorder, distractor, tool corruption, truncation---form $\Delta(\tau)$ targeting leaf sets $A(\delta)$ at price $c(\delta)=\sum_{\ell\in A(\delta)}\pi_\tau(\ell)$. Over distributions $\mathcal{Q}_B=\{q:\E_q[c(\delta)]\le B\}$, the adversarial leaf score $s^{\mathrm A}_\ell$ has the following primal and dual forms~\citep{boyd2004convex}:
@@ -24,7 +23,7 @@ s^{\mathrm A}_\ell
 \end{aligned}
 \label{eq:adversarial}
 \end{equation}
-where $s(\ell,\tau\oplus\delta)$ is the probed leaf score. At fixed shares, changes confined to the affected leaves that keep scores in $[0,1]$ move the weighted score by at most $c(\delta)$. Also, $s^{\mathrm A}_\ell(B)$ is non-increasing in $B$ (Proposition~\ref{prop:adv}). Independent leaf minima make $\{s^{\mathrm A}_\ell\}$ a lower envelope over the feasible probe distributions.
+where $s(\ell,\tau\oplus\delta)$ is the probed leaf score. At fixed shares, changes confined to the affected leaves that keep scores in $[0,1]$ move the weighted score by at most $c(\delta)$. Also, $s^{\mathrm A}_\ell(B)$ is non-increasing in $B$ (Proposition~\ref{prop:adv}).
 
 \paragraph{Mixing and Shapley credit.}
 Mixing $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$ yields tree score $S(\tau)=\sum_{\ell\in L(\tau)}\pi_\tau(\ell)s_\ell$ (Proposition~\ref{prop:lip}). For node $v$ with exercised mass $m_v=\sum_{\ell\in L_\tau(v)}\pi_\tau(\ell)$ ($L_\tau(v)=L(v)\cap L(\tau)$), the normalised score $u_v$ is

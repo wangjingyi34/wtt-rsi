@@ -1,15 +1,16 @@
 Evaluating a tool-using agent across policy updates requires criteria
-that can be traced across revisions. We measure recursive self-improvement (RSI) with \method{}, which uses
-a versioned world-task decision tree to link exercised criteria to
-curriculum selection and group tasks by composition. The \gates{} scorer combines rubric
-judgments with budgeted perturbations and vetoes critical subtrees
-that fall below a threshold. We bound the score change away from the
+that can be traced across revisions. We measure recursive self-improvement (RSI) with \method{}, whose
+versioned world-task decision tree links criteria to curriculum
+selection and groups tasks by composition. The \gates{} scorer combines rubric
+judgments with budgeted perturbations and critical-subtree vetoes. We bound the score change away from the
 veto threshold and give exact identities for segment credit.
-Independent calibration tests target gains and retention before each
-proposed edit is applied. On 615 AgentProcessBench traces,
+Independent calibration tests target gains and retention before applying
+each edit. On 615 AgentProcessBench traces,
 paraphrasing or reordering changes admission for $7.3\%$ of traces
 under the critical-subtree rule, compared with $8.3\%$ for an ungated
 robust mean and $15.0\%$ for a path-weighted mean. In a controlled
-ledger workflow with frozen model weights, a calibrated split raises
-held-out adjustment accuracy by $33.75$ percentage points and
-preserves every paired outcome on two existing task families.
+ledger workflow with frozen weights, a calibrated split raises
+held-out adjustment accuracy by $33.75$ points and preserves every
+paired outcome on two task families.
+Tree-guided selection outperforms uniform sampling by $31.25$ points in
+inventory replay.
