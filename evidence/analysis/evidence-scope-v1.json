@@ -8,6 +8,12 @@
     "evidence_tier": "retrospective_public_benchmark",
     "result": "evidence/analysis/apb-calibrated-admission-v1.json"
   },
+  "banking77_three_arm_growth": {
+    "calibration": "evidence/analysis/banking77-growth-calibration.json",
+    "confirmation": "evidence/analysis/banking77-growth-confirmation.json",
+    "evidence_tier": "public_intent_classification_cpu_shadow_confirmation",
+    "frozen_plan": "evidence/analysis/banking77-growth-plan.json"
+  },
   "equal_budget_tree_selection": {
     "evidence_tier": "controlled_restricted_choice_replay",
     "result": "evidence/analysis/matched-tree-factorial-v2.json"

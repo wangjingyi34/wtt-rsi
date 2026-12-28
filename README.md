@@ -275,3 +275,16 @@ python3 -m experiments.fill_paper_from_results --check           # OK
 The standalone LaTeX archive builds to the same 31-page manuscript, and the
 combined software and data archive passes the same tests after extraction.
 Release checksums are recorded in `releases/acl2027/SHA256SUMS.txt`.
+
+## Banking77 matched-routing follow-up
+
+The five-seed calibration rejected the proposed withdrawal split. On 3,050
+independent test utterances the frozen shadow variant and fixed tree selected
+identical examples. Against flat routing the shadow target difference was
+−0.25 percentage points (95% CI [−0.82, +0.25]); all four protected families
+cleared the two-point retention margin. The result is for a CPU intent
+classification study.
+
+- [Reproduction steps](experiments/BANKING77_GROWTH.md)
+- [Frozen calibration plan](evidence/analysis/banking77-growth-plan.json)
+- [Held-out results](evidence/analysis/banking77-growth-confirmation.json)

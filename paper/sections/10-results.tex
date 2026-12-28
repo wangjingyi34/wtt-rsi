@@ -94,13 +94,11 @@ Tree-mean is $7.64$ points (CI for the reduction $[3.74,11.54]$),
 halving the fraction of decisions that a rewrite can flip.
 
 \paragraph{Veto ablation.}
-At a fixed cutoff, adding the veto to the robust mean cuts clean false
-acceptance by $4.14$ points (CI $[2.18,6.43]$). When each domain refits
-its cutoff, the vetoed scorer reaches clean sensitivity $61.5\%$ against $52.5\%$
-without the veto ($+8.97$ points, CI $[4.78,13.29]$) and raises
-sensitivity over the refitted mean in all three clean test domains
-(Appendix~\ref{app:veto-isolation}), so cutoff and veto can be tuned
-together.
+At the same cutoff, vetoes reduce clean false acceptance by $4.14$
+points (CI $[2.18,6.43]$) and sensitivity by $4.65$ points. Refitting
+raises test sensitivity from $52.49\%$ to $61.46\%$ and false
+acceptance from $22.29\%$ to $31.21\%$
+(Appendix~\ref{app:veto-isolation}).
 
 \paragraph{Ledger growth.}
 Separate calibration approves a split by case type. With two
@@ -123,6 +121,14 @@ the acceptance bar rises from $0.671$ to $0.727$, and held-out
 $S^{\mathrm G}$ on the frozen tree stays between $0.6575$ and $0.6582$.
 C-pass remains above $0.92$ in both arms ($0.9236$ growing, $0.9653$
 fixed; Tables~\ref{tab:app-rsi} and~\ref{tab:app-e4-arms}).
+
+\paragraph{Three-arm intent classification.}
+On Banking77~\citep{casanueva2020banking77}, calibration retains the
+fixed tree. The shadow edit and fixed tree select the same examples
+in all five seeds. Against flat routing, the edit changes target
+accuracy by $-0.25$ points on 318 held-out utterances (CI
+$[-0.82,+0.25]$); all protected families meet the two-point
+retention margin (Appendix~\ref{app:banking-growth}).
 
 \paragraph{Growth on GSM8K.}
 The calibration gate retains the seed tree at both rationale
@@ -152,11 +158,11 @@ the gate admits an edit only on clear evidence
 (Appendix~\ref{app:asdiv-policy-gate}).
 
 \paragraph{Module ablations.}
-The full scorer attains the smallest signed probe drop, $0.0056$,
+The full scorer has signed probe drop $0.0056$,
 against $0.0098$ with uniform shares and $0.0121$ at $\lambda=0$: the
 adversarial term and tree weights each damp probe-induced variation.
-Removing the veto reduces $\tau_b$ by $0.0011$ and raises that signed
-drop by $0.0022$, and removing Shapley shaping lowers C-pass by $0.69$ points
+Removing the veto reduces $\tau_b$ by $0.0011$ and reduces that signed
+drop by $0.0022$, and removing Shapley shaping raises C-pass by $0.69$ points
 (Table~\ref{tab:app-e5}).
 
 \paragraph{Entity attribution.}
@@ -179,8 +185,7 @@ selection (Appendix~\ref{app:controlled}).
 \paragraph{Matched replay.}
 At equal candidate and update budgets, static and adaptive selection
 exceed uniform selection by $31.25$ and $22.45$ points (template-group
-CIs $[24.77,38.43]$ and $[16.67,28.70]$). The weight-only arm matches the static tree, so the gains come from
-the tree's weighting rather than from extra updates (Appendix~\ref{app:followup}).
+CIs $[24.77,38.43]$ and $[16.67,28.70]$). The weight-only arm matches the static tree at the same update budget (Appendix~\ref{app:followup}).
 
 \paragraph{Compute and fidelity.}
 On the 80-trace cost grid, three views with adversarial budget $0.5$

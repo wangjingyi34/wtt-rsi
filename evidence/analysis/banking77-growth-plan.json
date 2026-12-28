@@ -1,0 +1,15 @@
+{
+  "accepted": false,
+  "boost": 1,
+  "budget": 308,
+  "calibration_sha256": "4d8a337ebe9c53b75de9a1f939f6004d2d0313307ff26ae5888451887535e87e",
+  "protocol_sha256": "19828c91cfa555b6f3ab04a673d3e0c0238b75ff4edd5170d0ce129f05e26482",
+  "seeds": [
+    13,
+    29,
+    47,
+    61,
+    79
+  ],
+  "train_sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b"
+}

@@ -50,3 +50,12 @@ The source distribution is licensed [CC BY-NC 4.0](https://creativecommons.org/l
 The GSM8K growth study uses the original MIT-licensed [GSM8K release](https://github.com/openai/grade-school-math).
 The study artifacts retain question digests, cohort metadata, selected IDs and verified outcome bits.
 The benchmark questions and model weights come from their original distributions.
+
+## Banking77
+
+The matched intent-classification study uses the [Banking77 release](https://github.com/PolyAI-LDN/task-specific-datasets/tree/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+See [Casanueva et al. (2020)](https://aclanthology.org/2020.nlp4convai-1.5/).
+The records released here contain normalized utterance hashes, intent labels,
+selections, paired correctness bits and derived statistics. The original
+utterances are available from the upstream dataset.

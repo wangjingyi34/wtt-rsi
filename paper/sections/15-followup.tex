@@ -886,3 +886,73 @@ Wins and losses count changes in correctness after the split.}
 \label{tab:ledger-growth}
 \end{table}
 % END LEDGER GROWTH
+
+\subsection{Matched Growth on Banking77}
+\label{app:banking-growth}
+
+We use the official splits of Banking77~\citep{casanueva2020banking77}.
+We group exact duplicates by lowercased word-and-digit sequences, exclude
+groups with conflicting labels, and remove test groups present in
+training. This leaves 3,050 test utterances. We use official intent
+labels as the independent exact-match verifier for all three arms.
+
+\paragraph{Shared selection and model.}
+The 77 intent labels form leaves in five families. Cash withdrawal is
+the target. Card, transfers, top-up and other intents are protected.
+Ten utterances per intent from official train form a calibration set
+shared across seeds. In each seed, eight separate utterances per intent
+fit a multinomial naive Bayes classifier on word unigrams and bigrams.
+Twelve more per intent estimate leaf deficits. All arms rank the
+remaining candidates within each intent by the same base classifier's
+per-token top-two log-score margin and select exactly 308 examples for
+refitting. A leaf's priority is one plus its discovery error count,
+optionally multiplied for target leaves.
+
+\paragraph{Three arms and frozen gate.}
+Fixed and adaptive route each slot to a child with the largest sum of
+leaf priorities divided by one plus its allocated slots, then repeat
+until reaching a leaf. The fixed tree retains the initial topology.
+The adaptive edit inserts two branches for withdrawal fees or exchange
+rates and for withdrawal execution, without changing leaf masses. The
+flat arm allocates directly by the same leaf priorities, including the
+same target multiplier and candidate order. On calibration, we compare
+target multipliers 1 and 2 under five seeds (13, 29, 47, 61, 79).
+A split requires a positive one-sided paired 95\% lower bound
+against both comparators on the target, and a lower bound of at least
+$-2$ percentage points on each protected family against both. If neither
+setting qualifies, the one maximising the smaller target lower bound
+is frozen for a shadow test. We average paired seed differences for
+each utterance and resample utterances within intent for 2,000
+replicates. Intervals condition on the five seeds.
+
+\paragraph{Confirmation.}
+Neither calibration setting qualifies. The frozen shadow setting has
+target multiplier 1 and selects the same 308 training examples as the
+fixed tree in all five seeds. It shares 304--306 examples with flat
+routing. Both tree arms score 61.26\% on the withdrawal target against
+61.51\% for flat, and 60.66\% overall against 60.39\% for flat.
+Table~\ref{tab:banking-growth} reports the paired contrasts. The
+protected-family lower bounds against the fixed tree are zero and
+all four clear the retention margin against flat routing. The tested
+split leaves the training sample unchanged relative to fixed routing.
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Family & $n$ & vs fixed & vs flat (95\% CI) \\
+\midrule
+Withdrawal & 318 & 0.00 & $-0.25\ [-0.82,+0.25]$ \\
+Card & 956 & 0.00 & $+0.27\ [+0.04,+0.50]$ \\
+Transfers & 358 & 0.00 & $+0.11\ [-0.34,+0.61]$ \\
+Top-up & 383 & 0.00 & $-0.16\ [-0.52,+0.21]$ \\
+Other & 1,035 & 0.00 & $+0.64\ [+0.43,+0.87]$ \\
+All & 3,050 & 0.00 & $+0.27\ [+0.14,+0.41]$ \\
+\bottomrule
+\end{tabular}
+\caption{Banking77 shadow edit minus comparator in percentage points.
+Every paired difference against the fixed tree is zero.}
+\label{tab:banking-growth}
+\end{table}
