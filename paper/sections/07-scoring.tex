@@ -20,15 +20,15 @@ s^{\mathrm A}_\ell
 \end{aligned}
 \label{eq:adversarial}
 \end{equation}
-where $s(\ell,\tau\oplus\delta)$ is the probed leaf score. At fixed shares, changes confined to the affected leaves and within $[0,1]$ move the weighted score by at most $c(\delta)$. Also, $s^{\mathrm A}_\ell(B)$ is non-increasing in $B$ (Proposition~\ref{prop:adv}). Independent leaf minima make $\{s^{\mathrm A}_\ell\}$ a lower envelope over the feasible probe distributions.
+where $s(\ell,\tau\oplus\delta)$ is the probed leaf score. At fixed shares, changes confined to the affected leaves that keep scores in $[0,1]$ move the weighted score by at most $c(\delta)$. Also, $s^{\mathrm A}_\ell(B)$ is non-increasing in $B$ (Proposition~\ref{prop:adv}). Independent leaf minima make $\{s^{\mathrm A}_\ell\}$ a lower envelope over the feasible probe distributions.
 
 \paragraph{Mixing and Shapley credit.}
-Mixing $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$ yields tree score $S(\tau)=\sum_{\ell\in L(\tau)}\pi_\tau(\ell)s_\ell$ (Proposition~\ref{prop:lip}). For node $v$, exercised mass $m_v=\sum_{\ell\in L_\tau(v)}\pi_\tau(\ell)$ ($L_\tau(v)=L(v)\cap L(\tau)$) and normalised score $u_v$ are
+Mixing $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$ yields tree score $S(\tau)=\sum_{\ell\in L(\tau)}\pi_\tau(\ell)s_\ell$ (Proposition~\ref{prop:lip}). For node $v$ with exercised mass $m_v=\sum_{\ell\in L_\tau(v)}\pi_\tau(\ell)$ ($L_\tau(v)=L(v)\cap L(\tau)$), the normalised score $u_v$ is
 \begin{equation}
 u_v=\frac{1}{m_v}\sum_{\ell\in L_\tau(v)}\pi_\tau(\ell)\,s_\ell\quad(m_v>0).
 \label{eq:gate-agg}
 \end{equation}
-Partition $L(\tau)$ into $m$ segments $\{L_i\}$ (each leaf to the first segment relying on it), $L(A)=\bigcup_{i\in A}L_i$, with coalition value $v(A)=\sum_{\ell\in L(A)}W_A(\ell)s_\ell$, where $W_A(\ell)=W(\ell)/\sum_{\ell'\in L(A)}W(\ell')$ and $v(\emptyset)=0$. Segment Shapley credit $\varphi_i=\E_\sigma[v(A^\sigma_i\cup\{i\})-v(A^\sigma_i)]$ over uniform permutations $\sigma$ is efficient: $\sum_i\varphi_i=v(N)=S(\tau)$ because $L(N)=L(\tau)$ and $Z_\tau=\sum_{\ell\in L(\tau)}W(\ell)$. Exact enumeration uses $2^m$ coalitions for $m\le8$, else unbiased $T_{\mathrm{sh}}$-permutation sampling.
+Partition $L(\tau)$ into $m$ segments $\{L_i\}$ (each leaf assigned to the first segment relying on it), $L(A)=\bigcup_{i\in A}L_i$, with coalition value $v(A)=\sum_{\ell\in L(A)}W_A(\ell)s_\ell$, where $W_A(\ell)=W(\ell)/\sum_{\ell'\in L(A)}W(\ell')$ and $v(\emptyset)=0$. Segment Shapley credit $\varphi_i=\E_\sigma[v(A^\sigma_i\cup\{i\})-v(A^\sigma_i)]$ over uniform permutations $\sigma$ is efficient: $\sum_i\varphi_i=v(N)=S(\tau)$ because $L(N)=L(\tau)$ and $Z_\tau=\sum_{\ell\in L(\tau)}W(\ell)$. Exact enumeration uses $2^m$ coalitions for $m\le8$, else unbiased $T_{\mathrm{sh}}$-permutation sampling.
 
 \begin{algorithm}[!t]
 \caption{\gates{} scoring of trajectory $\tau$}
@@ -50,6 +50,6 @@ Vetoes apply strictly below $\theta$: $F(\tau)=\{v\ \mathrm{critical}:m_v>0,\ u_
 
 \begin{proposition}[Gate stability under probe budgets]
 \label{prop:gate-stab}
-Fix $\pi_\tau$ and $s_\ell$. Suppose probe $\delta$ changes scores only on $A(\delta)\subseteq L(\tau)$ within $[0,1]$, and set $b_v(\delta)=\sum_{\ell\in A(\delta)\cap L_\tau(v)}\pi_\tau(\ell)/m_v$. If $|u_v-\theta|>b_v(\delta)$ for every active critical $v$ and every $\delta\in\mathrm{supp}(q)$, then the veto decisions are unchanged for those probes. For any such $q\in\mathcal{Q}_B$, $\E_q|S^{\mathrm G}(s_\delta)-S^{\mathrm G}(s)|\le\E_q[c(\delta)]\le B$.
+Fix $\pi_\tau$ and $s_\ell$. Suppose probe $\delta$ changes scores only on $A(\delta)\subseteq L(\tau)$ and keeps them within $[0,1]$, and set $b_v(\delta)=\sum_{\ell\in A(\delta)\cap L_\tau(v)}\pi_\tau(\ell)/m_v$. If $|u_v-\theta|>b_v(\delta)$ for every active critical $v$ and every $\delta\in\mathrm{supp}(q)$, then the veto decisions are unchanged for those probes. For any such $q\in\mathcal{Q}_B$, $\E_q|S^{\mathrm G}(s_\delta)-S^{\mathrm G}(s)|\le\E_q[c(\delta)]\le B$.
 \end{proposition}
 \emph{Proof sketch.} $|u_{v,\delta}-u_v|\le b_v(\delta)$ and strict separation from $\theta$ preserve every veto decision, so score changes survive only on unvetoed leaves of $A(\delta)$ and sum to at most $c(\delta)$ (Appendix~\ref{app:proofs}). Without the margin, crossing $\theta$ can jump $S^{\mathrm G}$ from $0$ to $\theta+p\epsilon$ at price $p$ (counterexample in Appendix~\ref{app:proofs}). The bound assumes fixed shares and leaf-local changes. Appendices~\ref{app:counts} and~\ref{app:tree} give the cost and scorer profiles.

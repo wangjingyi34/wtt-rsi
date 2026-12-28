@@ -105,8 +105,8 @@ SQuAD~2.0 development set~\citep{rajpurkar2018squad2}. A deterministic
 article hash assigns disjoint cohorts: 40 questions from 13 articles for calibration
 and 80 from 22 articles for test. We run Qwen4-35B-A3B FP8 on one Hygon DCU.
 The model generates a short span or a stand-alone \texttt{UNANSWERABLE}
-response. We evaluate normalized exact match: lowercasing, punctuation and
-article removal, and whitespace normalization. The model sees the passage
+response. We evaluate normalised exact match: lowercasing, punctuation and
+article removal, and whitespace normalisation. The model sees the passage
 and question, while the reference answers enter exact-match evaluation.
 
 We evaluate the proposed answer with the same checkpoint. Two criteria ask
@@ -160,7 +160,7 @@ start each seed with four shared supervised LoRA steps on the 35B BF16
 policy. Each arm receives the same 12 candidate questions per round for
 four rounds, selects four answers and takes one optimiser step. The cap is
 20 new tokens per rollout; actual sequence lengths are retained in the
-artifact. We reuse the same initial LoRA per seed and reset the optimiser
+artefact. We reuse the same initial LoRA per seed and reset the optimiser
 for each arm.
 
 The score uses two passage-based criteria and label-order swaps with a
@@ -180,7 +180,7 @@ exact token IDs including a sampled EOS. We weight each mean by the
 answer reward minus the mean reward of all 12 candidates. Each round
 applies one such update before any subsequent policy change. The answer keys are used for anchor supervision
 on train and to measure outcome validity on calibration and test. Test
-evaluation uses one normalized exact-match verifier throughout.
+evaluation uses one normalised exact-match verifier throughout.
 
 \begin{table}[!htb]
 \centering
@@ -280,7 +280,7 @@ exact match against the released answers.
 
 For each of three seeds, the 35B BF16 LoRA arms share an SFT anchor and
 perform three rounds with 12 candidate questions, four selections and one
-optimizer step per round, at a 16-token generation cap. All arms hold the
+optimiser step per round, at a 16-token generation cap. All arms hold the
 original rubric branch weights fixed. Growth adds a fixed refinement to
 the branch with the largest weighted deficit. Both growth arms consider
 one proposal after each of the first two rounds. Guarded growth compares
@@ -345,14 +345,14 @@ accuracy over exact-match labels, subject to 15--85\% admission. We
 compare both refinement orders and three child masses. An edit must
 increase pooled correctness by at least two out of 144 selected
 responses and increase precision for at least two seeds. We freeze the
-configuration that maximizes calibration precision, with ties resolved
+configuration that maximises calibration precision, with ties resolved
 by fewer accepted edits, then smaller child mass, then support first.
 
 The confirmation arms share four supervised anchor updates and use
 12 candidates, four selections and one policy update in each of three
 rounds. The generation cap is 16 tokens. The unconditional arm applies
 both scheduled edits, the guarded arm applies the approved subset, and
-the fixed arm preserves the initial tree. We score normalized exact
+the fixed arm preserves the initial tree. We score normalised exact
 match against the released answers. The primary estimate averages the
 paired question differences over seeds 13, 29 and 47. The interval
 resamples the 182 background groups 10,000 times with common draws
@@ -417,13 +417,13 @@ it changes at least one third of calibration pools, improves pooled
 selected-set precision, and improves precision in at least two
 seeds. Confirmation compares three seeds, each with a shared
 four-update supervised anchor. Each arm runs four rounds with
-12 candidates, four selections and one optimizer step per round.
+12 candidates, four selections and one optimiser step per round.
 The generation cap is 16 tokens. Each interval uses 10,000 paired
 passage-group bootstrap draws after averaging the differences over
 the three seeds within each question. The intervals reflect
 uncertainty across passages conditional on those seeds.
 
-The support refinement qualified. The base threshold was $0.75$, the child weight $0.75$, and the margin $0.20$. Calibration precision changed by +3.47 points, with swaps in 47.2\% of calibration pools.
+The support refinement qualified under this rule. The base threshold was $0.75$, the child weight $0.75$, and the margin $0.20$. Calibration precision changed by +3.47 points, with swaps in 47.2\% of calibration pools.
 
 \begin{table}[!htb]
 \centering
@@ -481,7 +481,7 @@ two candidates per child and parent. The budget is 48 selected
 training examples per arm, counting repeat exposures. The numeric
 verifier and the sequence-mean supervised objective are shared.
 
-Calibration approved splits for addition, division, multiplication, subtraction. The confirmation compares the three arms over 323 story groups. We form 10,000 paired template-group resamples after averaging within each question over seeds.
+Calibration approved splits for addition, division, multiplication and subtraction. The confirmation compares the three arms over 323 story groups. We form 10,000 paired template-group resamples after averaging within each question over seeds.
 
 \begin{table}[!htb]
 \centering
@@ -499,7 +499,7 @@ Adaptive leaves & 355 & 358 & 358 \\
 \label{tab:svamp-growth}
 \end{table}
 
-Adaptive and fixed selected 24/30/30 of the same 48 training slots by
+Adaptive and fixed arms selected 24/30/30 of the same 48 training slots by
 seed, and adaptive and balanced share 12 of 48 positions.
 Table~\ref{tab:svamp-growth} reports exact numerical matches for the three
 arms, and the policy gate in Appendix~\ref{app:asdiv-policy-gate} carries
@@ -558,7 +558,7 @@ are excluded from the fixed probe construction panel. We use these
 rewrites on calibration queries for threshold selection and on
 different test queries for the admission audit. Each $0.01$-grid
 threshold maximises minimum balanced accuracy across the three views
-on calibration. Critical-subtree admission thresholds the minimum
+on calibration. Critical-subtree admission applies a threshold to the minimum
 active critical score; it omits the separate robust-mean cutoff used
 in the next subsection. Ties favour clean balanced accuracy, then proximity to
 $0.40$, then the lower threshold. We use released final correctness as
@@ -613,8 +613,8 @@ Full & -0.23 & 0.69 & 0.69 & -2.08 \\
 \label{tab:composition-profile}
 \end{table}
 
-Cross-branch C changes are small and their intervals cover zero: $-0.69$
-points for the flat reward (95\% CI $[-4.17,+2.08]$) and $-1.39$ points
+For cross-branch C, exact success changes by $-0.69$
+points for the flat reward (95\% CI $[-4.17,+2.08]$) and by $-1.39$ points
 for the gate-only reward (CI $[-4.17,+1.39]$). The analysis uses archived
 checkpoints.
 

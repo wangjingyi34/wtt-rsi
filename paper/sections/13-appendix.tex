@@ -53,8 +53,8 @@ is stratified by profile.
 
 \paragraph{Relation to task hierarchies.} A hierarchical task network encodes
 decompositions for planning over legal orderings. Our tree represents
-weighted measurement criteria and admits edits under (I1)--(I5).
-The policy plans the task.
+weighted measurement criteria and admits edits under (I1)--(I5);
+the policy plans the task.
 
 \section{Growth Operators and Admissibility Check}
 \label{app:growth}
@@ -73,8 +73,7 @@ candidate on a copy and publishes the new object only after validation.
 \section{Derivations and Complexity}
 \label{app:counts}
 
-\paragraph{Template counts, seed tree.} Ops has three tasks with four leaves
-each, gold and eval four tasks with four leaves each. $|S|=12+16+16=44$. For a
+\paragraph{Template counts, seed tree.} Ops contains three tasks, and gold and eval contain four each, with four leaves per task. $|S|=12+16+16=44$. For a
 task with $n$ leaves, joint templates are all subsets of size at least two:
 $2^n-1-n=11$, giving $11$ joint templates per task and $|J|=11\times11=121$
 over the $11$ tasks. Complex templates are subsets below a root minus those
@@ -187,7 +186,7 @@ are unavailable.
 The deployment-proxy runs use 16 Hygon DCUs and public benchmark
 data (Table~\ref{tab:experiments}). The \texttt{dlrsi.manifest/v2}
 records pin snapshots, tree versions, parameter hashes and code
-commits. \texttt{check\_results.py} verifies CSV rows and artifact
+commits. \texttt{check\_results.py} verifies CSV rows and artefact
 hashes offline. The Opus 5.5 reference cells are unmeasured, and
 gap closed (GC) requires a measured $M_{\mathrm{ref}}$.
 Appendix~\ref{app:controlled} reports the controlled fixtures.
@@ -199,7 +198,7 @@ number of segment groups, and \texttt{per-leaf} uses one per leaf.
 \subsection{Run Provenance and Experiment Matrix}
 \label{app:manifests}
 
-Table~\ref{tab:experiments} maps the seven deployment-proxy studies to their substrates and tables. E1--E7 in Table~\ref{tab:manifests} identify the runs in the archive under \texttt{evidence/deployment/E*/}, in manifest IDs and in result CSV names. Table~\ref{tab:manifests} lists their pinned run manifests (\texttt{dlrsi.manifest/v2}, \texttt{kind=deployment}); all seven were aggregated by the code at commit \texttt{4db1431293d2} (full SHA-1 recorded in each manifest JSON). Each manifest JSON records the parameter hash, tree version, snapshot identifier, code commit and SHA-256 of every listed artifact, and \texttt{check\_results.py} verifies the artifact hashes and result cells offline.
+Table~\ref{tab:experiments} maps the seven deployment-proxy studies to their substrates and tables. E1--E7 in Table~\ref{tab:manifests} identify the runs in the archive under \texttt{evidence/deployment/E*/}, in manifest IDs and in result CSV names. Table~\ref{tab:manifests} lists their pinned run manifests (\texttt{dlrsi.manifest/v2}, \texttt{kind=deployment}); all seven were aggregated by the code at commit \texttt{4db1431293d2} (full SHA-1 recorded in each manifest JSON). Each manifest JSON records the parameter hash, tree version, snapshot identifier, code commit and SHA-256 of every listed artefact, and \texttt{check\_results.py} verifies the artefact hashes and result cells offline.
 
 \begin{table}[!htb]
 \centering
@@ -250,7 +249,7 @@ E7 & Cost & $K,B,m$ grid & Latency, tokens, marginal gain (\ref{tab:app-e7}) \\
 \subsection{Scorer Comparison on AgentProcessBench}
 \label{app:e1}
 
-\paragraph{Substrate and references.} All 615 AgentProcessBench test trajectories (HotpotQA 195, $\tau^2$ 220, BFCL 200) are projected onto trees by \texttt{e1-proj-v2}, which assigns branch share $0.5$ to the terminal step and splits the remaining $0.5$ uniformly among process leaves ($1$--$8$ leaves per trace). The local Qwen4-35B-A3B FP8 process judge is queried by digit-token logit expectations over grades 1--5 mapped linearly to $[0,1]$, across $K=6$ of the 10 rubric view templates in \texttt{PRM\_VIEW\_IDS} (\texttt{canonical} through \texttt{neutral\_evaluator}; view 0 is canonical). Human step labels $y\in\{0,0.5,1\}$ define $\mathrm{process\_reference}=\mathrm{mean}(y)$ for Kendall $\tau_b$ and Spearman $\rho$, and $\mathrm{gate\_ref}=\mathbf{1}[\mathrm{final\_human}=1]$ for 10-bin ECE. Flat averages per-leaf means, SC-mean averages medians, Rubric uses pass-fractions ($s\geq0.5$), the single-view process judge (archive key \texttt{PRM}) averages view-0 draws uniformly, Tree-mean averages leaf means by path shares $\pi_\tau$, and \gates{} applies Section~\ref{sec:scoring} ($\beta=0.5$), Eq.~\ref{eq:adversarial} ($\lambda=0.5, B=0.5$ over a precomputed pool containing the cost-$0$ null probe plus five typed perturbations priced by path share, Section~\ref{sec:scoring}) and critical vetoes at $\theta=0.40$ on the mixed score $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$.
+\paragraph{Substrate and references.} All 615 AgentProcessBench test trajectories (HotpotQA 195, $\tau^2$ 220, BFCL 200) are projected onto trees by \texttt{e1-proj-v2}, which assigns branch share $0.5$ to the terminal step and splits the remaining $0.5$ uniformly among process leaves ($1$--$8$ leaves per trace). The local Qwen4-35B-A3B FP8 process judge is queried by digit-token logit expectations over grades 1--5 mapped linearly to $[0,1]$, across $K=6$ of the 10 rubric view templates in \texttt{PRM\_VIEW\_IDS} (\texttt{canonical} through \texttt{neutral\_evaluator}; view 0 is canonical). Human step labels $y\in\{0,0.5,1\}$ define $\mathrm{process\_reference}=\mathrm{mean}(y)$ for Kendall $\tau_b$ and Spearman $\rho$, and $\mathrm{gate\_ref}=\mathbf{1}[\mathrm{final\_human}=1]$ for 10-bin ECE. Flat averages per-leaf means, SC-mean averages medians, Rubric uses pass-fractions ($s\geq0.5$), the single-view process judge (archive key \texttt{PRM}) averages view-0 draws uniformly, Tree-mean averages leaf means by path shares $\pi_\tau$, and \gates{} applies Section~\ref{sec:scoring} ($\beta=0.5$), Eq.~\ref{eq:adversarial} ($\lambda=0.5, B=0.5$ over a precomputed pool containing the cost-$0$ null probe plus five typed perturbations priced by path share) and critical vetoes at $\theta=0.40$ on the mixed score $s_\ell=(1-\lambda)s^{\mathrm E}_\ell+\lambda s^{\mathrm A}_\ell$.
 
 \paragraph{Probe evaluation and findings.} We replace clean draws on targeted leaves while holding path shares and the perturbation panel fixed. The lower envelope is unchanged, and the weight $1-\lambda$ damps clean-score variation while the veto set is fixed. The mean absolute shift of \gates{} is 0.0295 (single-view 0.0459, Tree-mean 0.0404). We pair methods within each query and resample whole queries within domain (4,000 draws). The $\tau_b$ contrast against Tree-mean is $+0.0017\ [-0.0231,+0.0271]$. The ECE contrasts against Rubric and Tree-mean are $-0.0826\ [-0.1480,+0.0120]$ and $-0.0086\ [-0.0754,+0.0736]$. Intervals resample query groups within domain. At $\theta=0.40$, gate pass is 0.2959 and the human-positive fraction is 0.4894.
 
@@ -530,7 +529,7 @@ $K$ & $B$ & calls & p50/p95 s & $\tau_b$ & $\Delta\tau_b$/1k \\
 
 \paragraph{Grid and measurement.} All 48 grid points $(K,B,m)\in\{1,3,5,9\}\times\{0,0.25,0.5,1.0\}\times\{4,8,\mathrm{per-leaf}\}$ are run on the first 80 APB test trajectories scored by the Qwen4-35B-A3B FP8 judge; these are 39 HotpotQA query groups. Segment grouping partitions projected leaves into $g=\min(m,|L|)$ contiguous equal-size groups (each parent step is critical; each group is one critical segment leaf). Group shares are summed original $W$ weights normalised over groups and group text concatenates leaf texts truncated to 5,000 characters. Because projections have at most 8 leaves, $m=8$ and per-leaf coincide exactly (giving identical $\tau_b$ and call counts). Clean draws score each group under the first $K$ of 10 rubric templates ($K=1$ uses only canonical view 0). Probes re-score target groups whose cost $\sum_{\ell\in A}\pi_\ell\leq B+10^{-12}$ once at view 0 and hold non-target groups at their clean means; because each segment is a singleton critical leaf, $u$ equals its mixed leaf score and vetoes apply per segment at $\theta=0.40$. $\tau_b$ is Kendall $\tau_b$ of full \gates{} $S^{\mathrm G}$ on this segment tree ($\beta=0.5,\lambda=0.5,\theta=0.40$) against $\mathrm{process\_reference}$ on these 80 traces. This sweep uses a different sample and score from the 615-trace ungated PRM or Tree-mean.
 
-\paragraph{Latency and frontier.} Call and token counts in \texttt{E7\_cost.csv} are totals summed over 80 trajectories. p50 and p95 are the order statistics at index $\lfloor q\cdot79\rfloor$ of the 80 per-trajectory scoring wall times, measured with six trajectories scored concurrently and up to 12 concurrent judge requests per trajectory on one local vLLM FP8 server on a single DCU (cache-warm). Marginal gain is $(\tau_b-\tau_b^{\mathrm{base}})/\max((\mathrm{calls}-\mathrm{calls}^{\mathrm{base}})/1000,10^{-6})$ relative to the same-$m$ $(K=1,B=0)$ baseline ($0$ at baseline). Across the grid $\tau_b\in[0.3334,0.4285]$. At $m=8$ and per-leaf, baseline $\tau_b$ is 0.3334 with 242 calls; at $m=4$, baseline $\tau_b$ is 0.3709 with 216 calls because many traces have fewer than four leaves. The best point $(K,B,m)=(9,0.5,4)$ (bold $\tau_b$ only) reaches $\tau_b=0.4285$ ($\Delta\tau_b=+0.0576$ over same-$m$ baseline) by raising total calls from 216 to 2146 ($\approx9.9\times$) and p50 latency from 0.85s to 5.97s, with marginal gain $0.0298$ $\tau_b$ per 1k extra calls. Multi-view consensus contributes most of the fidelity gain while additional probe budget adds calls with diminishing returns. Prompt and completion token totals are recorded in \texttt{results/E7\_cost.csv}.
+\paragraph{Latency and frontier.} Call and token counts in \texttt{E7\_cost.csv} are totals summed over 80 trajectories. p50 and p95 are the order statistics at index $\lfloor q\cdot79\rfloor$ of the 80 per-trajectory scoring wall times, measured with six trajectories scored concurrently and up to 12 concurrent judge requests per trajectory on one local vLLM FP8 server on a single DCU (cache-warm). Marginal gain is $(\tau_b-\tau_b^{\mathrm{base}})/\max((\mathrm{calls}-\mathrm{calls}^{\mathrm{base}})/1000,10^{-6})$ relative to the same-$m$ $(K=1,B=0)$ baseline ($0$ at baseline). Across the grid $\tau_b\in[0.3334,0.4285]$. At $m=8$ and per-leaf, baseline $\tau_b$ is 0.3334 with 242 calls; at $m=4$, baseline $\tau_b$ is 0.3709 with 216 calls because many traces have fewer than four leaves. The best point $(K,B,m)=(9,0.5,4)$ (bold $\tau_b$ only) reaches $\tau_b=0.4285$ ($\Delta\tau_b=+0.0576$ over same-$m$ baseline) by raising total calls from 216 to 2146 ($\approx9.9\times$) and p50 latency from 0.85\,s to 5.97\,s, with marginal gain $0.0298$ $\tau_b$ per 1k extra calls. Multi-view consensus contributes most of the fidelity gain while additional probe budget adds calls with diminishing returns. Prompt and completion token totals are recorded in \texttt{results/E7\_cost.csv}.
 
 \section{Configuration}
 \label{app:config}
@@ -751,7 +750,7 @@ ops  & \texttt{ds\_feedback\_cases\_v1}&   3,418 & 18 \\
 
 \paragraph{The enumerator reproduces Table~\ref{tab:growth}.} The released
 enumerator derives $|S|$, $|J|$ and $|C|$ from subtree leaf counts through
-$A(v)=2^{|L(v)|}-1-\sum_{u\in\mathrm{ch}(v)}\big(2^{|L(u)|}-1\big)$ directly from the subtree sizes. Building $T_0$ and applying the uniform insert-step schedule
+$A(v)=2^{|L(v)|}-1-\sum_{u\in\mathrm{ch}(v)}\big(2^{|L(u)|}-1\big)$. Building $T_0$ and applying the uniform insert-step schedule
 for twelve rounds, it returns, for every $r\in\{0,\dots,12\}$, the levels, node
 and leaf counts, $|J|$ and $\log_{10}|C|$ printed in Table~\ref{tab:growth}: all
 thirteen rows agree with the closed forms in Section~\ref{sec:world-tree}. As a

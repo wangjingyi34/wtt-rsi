@@ -23,7 +23,9 @@ $S^{\mathrm G}$ stays between 0.6575 and 0.6582; Shapley shaping reaches
 128/144 in every seed in the controlled option-head study; a three-view
 per-leaf setting raises $\tau_b$ by 0.0913 at 930 calls on the compute
 grid; and the deployment summary reports the largest-gain compute point.
-The manuscript remains 31 pages with the body ending on page 8.
+The manuscript remains 31 pages with the body ending on page 8. A final
+copy-edit pass reconciles British spelling and tightens sentence structure
+across body and appendix without changing any number or table.
 
 ## ACL 2027 submission package
 

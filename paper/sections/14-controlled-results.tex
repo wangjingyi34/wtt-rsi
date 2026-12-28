@@ -3,8 +3,8 @@
 
 \paragraph{Inventory benchmark.} A state specifies a requested SKU, desired
 quantity and stock for each leaf. The oracle accepts exact SKU and
-$\min(\text{request},\text{stock})$. In policy evaluation, four positions
-contain a solution and three alternatives formed by varying quantity and SKU
+$\min(\text{request},\text{stock})$. In policy evaluation, the four options
+are a solution and three alternatives formed by varying quantity and SKU
 in one leaf. The permutation is fixed by episode ID. The judge scores the original fixture trajectories, including multi-leaf
 cases that exercise joint allocation. All 432 episodes belong
 to exact-template groups. The records contain source, tokenizer,
@@ -77,7 +77,7 @@ formatted tool actions and selects a single option with next-token logits.
 We evaluate 48 states of each S/J/C type, along with 252 matched constituent
 states. The conditional composition results are J 12/20 and C 9/14.
 Mean exercised leaf counts are 1.00/2.42/2.83, and mean categorical success
-variances are .164/.189/.189 for S/J/C.
+variances are 0.164/0.189/0.189 for S/J/C.
 These proportions describe suites that differ in both the
 alternatives and the number of exercised leaves.
 
@@ -129,7 +129,7 @@ Gated with Shapley shaping & 128 & 128 & 128 \\
 
 \paragraph{CUDA attention LoRA replication.}
 We also update rank-eight query and value adapters in the final four
-attention blocks on RTX 6000D cards. This updates 90,112 parameters inside the
+attention blocks on RTX 6000D cards. This trains 90,112 parameters inside the
 policy. Each seed uses 60 supervised steps followed by 80 updates per matched
 reward arm, batch 16, learning rate $5\times10^{-4}$, and the preceding KL
 coefficient. All methods retain the same four-choice space and training
@@ -146,17 +146,16 @@ action per state and filters by gate, median and state--action novelty.
 The adaptive tree can add one stock-limit criterion per round and
 rescale sibling weights by observed deficits. New criterion evidence
 is provided by the inventory checker. The head takes 15 imitation steps
-on admitted actions. Replay thresholds the shaped reward, admits all task
+on admitted actions. Replay applies a threshold to the shaped reward, admits all task
 types for imitation and uses zero deficit for unobserved children. The
 deployment design uses gated scores, separates S from J/C and updates weights when sibling sets are fully observed. The test
 states are reserved for evaluation. Endpoints appear in Table~\ref{tab:llm-replay} and
 full curves in Figure~\ref{fig:llm-empirical}. Scorer ablation yields
-$\tau_b=.709$ without dispersion, $.706$ without probes, $.670$
-under uniform weights, and $.707$ without veto. The other four
-ablations correspond to removing shaping, or tree growth, novelty
-and the quantile. The run preserves earlier admission receipts in the
+$\tau_b=0.709$ without dispersion, $0.706$ without probes, $0.670$
+under uniform weights, and $0.707$ without veto. The other four
+ablations remove shaping, tree growth, novelty and the quantile. The run preserves earlier admission receipts in the
 in-memory ledger, which tests prefix preservation. At round 10, gains measured by the fixed flat proxy exceed
-gains measured by the outcome oracle by $.256/.179/.251$ for the three full
+gains measured by the outcome oracle by $0.256/0.179/0.251$ for the three full
 runs. The evidence records round-wise dependence, weight response, admission
 counts and quantiles.
 

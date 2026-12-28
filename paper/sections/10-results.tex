@@ -74,7 +74,7 @@ Tree-mean & 0.4002 & 0.3354 & 0.2248 & 0.0694 & 0.1050 & 0.1565 \\
 \label{sec:results}
 
 Tables~\ref{tab:deploy-main}--\ref{tab:app-e1-domain} summarise the
-deployment-proxy and APB results. Reported CIs are at the 95\% level.
+deployment-proxy and APB results. All reported intervals are at the 95\% confidence level.
 
 \paragraph{Probe sensitivity and calibration.}
 At the frozen threshold, \gates{} reaches ECE $0.0918$ and a mean
@@ -96,7 +96,7 @@ halving the fraction of decisions that a rewrite can flip.
 \paragraph{Veto ablation.}
 At a fixed cutoff, adding the veto to the robust mean cuts clean false
 acceptance by $4.14$ points (CI $[2.18,6.43]$). When each domain refits
-its cutoff, the veto reaches clean sensitivity $61.5\%$ against $52.5\%$
+its cutoff, the vetoed scorer reaches clean sensitivity $61.5\%$ against $52.5\%$
 without the veto ($+8.97$ points, CI $[4.78,13.29]$) and raises
 sensitivity over the refitted mean in all three clean test domains
 (Appendix~\ref{app:veto-isolation}), so cutoff and veto can be tuned
@@ -106,8 +106,8 @@ together.
 Separate calibration approves a split by case type. With two
 examples per prompt and frozen 35B weights, the split gains $33.75$
 points on 160 held-out adjustment cases (CI $[27.71,40.42]$), with
-positive differences in each seed. All paired outcomes are retained
-in both protected families. A flat case-type filter reproduces these
+positive differences in each seed and all paired outcomes retained in
+both protected families. A flat case-type filter reproduces these
 selections on all 720 case--seed pairs; the tree contributes the
 versioned routing rule, protected family bounds and audit trail that
 make the split admissible (Appendix~\ref{app:ledger-growth}).
@@ -137,26 +137,26 @@ $+0.83$ points (article-group CI $[-2.22,+4.12]$); the arms share 42
 of 48 selection slots (Appendix~\ref{app:open-qa-factorial}).
 
 \paragraph{ROPES and DROP.}
-On 360 new ROPES questions, the revised gate's difference from fixed
-is $+0.46$ points (CI $[-0.64,+1.55]$), with 33 of 36 shared selection
-slots (Appendix~\ref{app:ropes-growth-v2}). On 600 single-number
-DROP questions~\citep{dua2019drop}, adaptive minus fixed selection
-changes exact match by $+0.89$ points (CI $[-0.28,+2.08]$;
-Appendix~\ref{app:drop-frontier}).
+On 360 new ROPES questions, the revised gate's difference from the
+fixed tree is $+0.46$ points (CI $[-0.64,+1.55]$), with 33 of 36 shared
+selection slots (Appendix~\ref{app:ropes-growth-v2}). On 600
+single-number DROP questions~\citep{dua2019drop}, adaptive minus
+fixed-tree selection changes exact match by $+0.89$ points (CI
+$[-0.28,+2.08]$; Appendix~\ref{app:drop-frontier}).
 
 \paragraph{ASDiv calibration.}
 On 500 external ASDiv problems~\citep{miao2020asdiv}, the matched
 candidate changes multi-operation exact match by $+0.50$ points; the
-one-sided lower bound of $-1.33$ keeps the fixed tree, so the gate
-admits an edit only on clear evidence
+one-sided lower confidence bound of $-1.33$ keeps the fixed tree, so
+the gate admits an edit only on clear evidence
 (Appendix~\ref{app:asdiv-policy-gate}).
 
 \paragraph{Module ablations.}
 The full scorer attains the smallest signed probe drop, $0.0056$,
 against $0.0098$ with uniform shares and $0.0121$ at $\lambda=0$: the
 adversarial term and tree weights each damp probe-induced variation.
-Removing the veto reduces $\tau_b$ by $0.0011$ and raises that drop by
-$0.0022$, and removing Shapley shaping lowers C-pass by $0.69$ points
+Removing the veto reduces $\tau_b$ by $0.0011$ and raises that signed
+drop by $0.0022$, and removing Shapley shaping lowers C-pass by $0.69$ points
 (Table~\ref{tab:app-e5}).
 
 \paragraph{Entity attribution.}
@@ -168,7 +168,7 @@ outcomes, with a mean judge score of $0.6514$ after repair
 
 \paragraph{Controlled replay.}
 On 144 restricted-choice items, \gates{} reaches ECE $0.245$ against
-$0.515$ for Tree-mean, with $\tau_b$ $0.670$ and $0.715$. In the
+$0.515$ for Tree-mean, and $\tau_b$ $0.670$ against $0.715$. In the
 option-head training study on the same 144 states, Shapley shaping
 lifts exact success to $128/144$ in every seed, from $117$--$119$ for
 the gated score without shaping ($+6.7$ points, group CI $[1.6,12.7]$),
@@ -179,13 +179,11 @@ selection (Appendix~\ref{app:controlled}).
 \paragraph{Matched replay.}
 At equal candidate and update budgets, static and adaptive selection
 exceed uniform selection by $31.25$ and $22.45$ points (template-group
-CIs $[24.77,38.43]$ and $[16.67,28.70]$). Reweighting alone matches
-the static tree, so the gains come from the tree's weighting rather
-than from extra updates (Appendix~\ref{app:followup}).
+CIs $[24.77,38.43]$ and $[16.67,28.70]$). The weight-only arm matches the static tree, so the gains come from
+the tree's weighting rather than from extra updates (Appendix~\ref{app:followup}).
 
 \paragraph{Compute and fidelity.}
 On the 80-trace cost grid, three views with adversarial budget $0.5$
-raise per-leaf $\tau_b$ from $0.3334$ with one view to $0.4247$ for
-$930$ against $242$ judge calls ($+0.0913$), at a median latency of
-$2.0$\,s; the grid maximum is $0.4285$ at $2{,}146$ calls
-(Table~\ref{tab:app-e7}).
+raise per-leaf $\tau_b$ from $0.3334$ at $242$ judge calls to $0.4247$
+at $930$ calls ($+0.0913$), at a median latency of $2.0$\,s; the grid
+maximum is $0.4285$ at $2{,}146$ calls (Table~\ref{tab:app-e7}).
