@@ -4,6 +4,10 @@ WTT-RSI versions a task hierarchy alongside the evidence used to evaluate
 tool-using trajectories. GATES combines noisy leaf judgments, fixed-budget
 perturbation probes, path weights, segment credit and vetoes.
 
+## 中文论文讲解
+
+[27 页可编辑 PowerPoint](docs/rsi-talk/wtt-rsi-deep-dive-zh.pptx)介绍世界任务决策树、GATES 评分和 RSI 评估能力体系，含库存、付款、账务和 Banking77 案例。[讲稿目录、构建与验算](docs/rsi-talk/README.md)。
+
 **Current release (calibrated-gate revision).** The manuscript is titled
 *Calibrated World-Task Decision Trees for Measuring Recursive
 Self-Improvement*. An independent calibration panel admits a tree edit
