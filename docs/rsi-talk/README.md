@@ -1,6 +1,6 @@
 # RSI 论文深度讲解
 
-[下载可编辑 PowerPoint](wtt-rsi-deep-dive-zh.pptx)
+[下载 27 页精简版](wtt-rsi-deep-dive-zh.pptx) · [40 页融合中文版与原图翻译源码](fusion/README.md)
 
 讲解从工具轨迹入手，依次介绍世界任务决策树、GATES 评分和 RSI 评估能力体系。演示稿有 27 页，包含讲稿备注、原生 PowerPoint 图形和表格。正文安排如下。
 

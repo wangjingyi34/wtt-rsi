@@ -6,7 +6,7 @@ perturbation probes, path weights, segment credit and vetoes.
 
 ## 中文论文讲解
 
-[27 页可编辑 PowerPoint](docs/rsi-talk/wtt-rsi-deep-dive-zh.pptx)介绍世界任务决策树、GATES 评分和 RSI 评估能力体系，含库存、付款、账务和 Banking77 案例。[讲稿目录、构建与验算](docs/rsi-talk/README.md)。
+[下载 40 页融合中文版 PowerPoint](docs/rsi-talk/fusion/wtt-rsi-fusion-zh.pptx)。含库存、付款、账务和 Banking77 案例，论文图 1–5 采用原版式中文标签。[融合版源文件与复现说明](docs/rsi-talk/fusion/README.md) · [27 页精简版](docs/rsi-talk/wtt-rsi-deep-dive-zh.pptx)。
 
 **Current release (calibrated-gate revision).** The manuscript is titled
 *Calibrated World-Task Decision Trees for Measuring Recursive
